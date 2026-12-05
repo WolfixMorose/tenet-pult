@@ -5,101 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#141416">
-<title>TENET Пульт</title>
+<meta name="theme-color" content="#111216">
+<title>TENET T4L Пульт</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 16px; background: #141416; color: #f3f3f5; max-width: 520px; margin-inline: auto; }
-  h1 { font-size: 22px; margin: 0; }
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .card { background: #202024; border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #2e2e34; }
-  .status { font-size: 14px; color: #c9c9d1; line-height: 1.45; margin-bottom: 10px; }
+  :root { --bg:#111216; --card:#1b1d24; --border:#2b2e3a; --gold:#c5ab8b; --gold-dim:rgba(197,171,139,0.16); --red:#d64545; --green:#3ecf8e; --text:#f4f5f8; --muted:#9499ad; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 14px 14px 40px; background: var(--bg); color: var(--text); max-width: 520px; margin-inline: auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .title-wrap { display: flex; align-items: center; gap: 10px; }
+  .logo-badge { background: var(--gold-dim); border: 1px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 12px; padding: 5px 8px; border-radius: 8px; letter-spacing: 1px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; }
+  .card { background: var(--card); border-radius: 18px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .status-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
+  .pill-online { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; background: rgba(62,207,142,0.14); color: var(--green); }
+  .pill-sleep { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; background: rgba(255,183,77,0.14); color: #ffb74d; }
+  .countdown { font-size: 15px; font-weight: 700; color: var(--gold); margin: 6px 0 4px; }
+  .last-res { font-size: 12.5px; color: var(--muted); }
+  .warmup-banner { background: linear-gradient(135deg, rgba(214,69,69,0.22), rgba(197,171,139,0.18)); border: 1px solid var(--gold); border-radius: 14px; padding: 11px 12px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
   .row { display: flex; gap: 8px; }
-  button { border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  .row-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { border: none; border-radius: 12px; padding: 11px 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.15s; color: var(--text); }
   button:active { transform: scale(0.97); }
-  .btn-main { background: #b7a086; color: #141416; flex: 1; }
-  .btn-sec { background: #2d2d35; color: #f3f3f5; flex: 1; }
-  .btn-red { background: #c93b3b; color: #fff; flex: 1; }
-  .btn-del { background: transparent; color: #ff6b6b; padding: 8px; }
+  .btn-gold { background: var(--gold); color: #121316; flex: 1; font-weight: 700; }
+  .btn-sec { background: #262934; color: var(--text); flex: 1; }
+  .btn-fire { background: linear-gradient(135deg, #d64545, #b83232); color: #fff; flex: 1.2; }
+  .btn-stop { background: rgba(214,69,69,0.16); color: #ff7b7b; border: 1px solid rgba(214,69,69,0.4); flex: 0.8; }
+  .chip { background: #252833; color: var(--text); padding: 8px 11px; border-radius: 10px; font-size: 12.5px; flex: 1; text-align: center; border: 1px solid transparent; }
+  .chip.active { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .sec-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; font-weight: 700; }
   input[type="text"], input[type="password"], input[type="time"], input[type="date"] {
-    width: 100%; background: #141416; color: #fff; border: 1px solid #3a3a44; border-radius: 10px; padding: 11px; font-size: 16px; margin-bottom: 10px;
+    width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 16px; margin-bottom: 10px;
   }
+  .seg { display: flex; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; gap: 4px; }
+  .seg div { flex: 1; text-align: center; padding: 9px 6px; border-radius: 9px; font-size: 13px; cursor: pointer; color: var(--muted); font-weight: 600; }
+  .seg div.active { background: var(--gold); color: #111216; font-weight: 700; }
   .days { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 12px; }
-  .day-chip { flex: 1; text-align: center; padding: 9px 0; border-radius: 10px; background: #141416; border: 1px solid #3a3a44; font-size: 13px; cursor: pointer; }
-  .day-chip.active { background: #b7a086; color: #141416; border-color: #b7a086; font-weight: 700; }
-  .timer-item { display: flex; justify-content: space-between; align-items: center; }
-  .time-big { font-size: 30px; font-weight: 700; letter-spacing: 0.5px; }
-  .time-sub { font-size: 13px; color: #a5a5b0; margin-top: 2px; }
-  .switch { position: relative; width: 50px; height: 28px; display: inline-block; margin-inline: 10px; }
+  .day-chip { flex: 1; text-align: center; padding: 9px 0; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 12.5px; cursor: pointer; }
+  .day-chip.active { background: var(--gold); color: #111216; border-color: var(--gold); font-weight: 700; }
+  .timer-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .timer-card.disabled { opacity: 0.48; }
+  .time-line { display: flex; align-items: baseline; gap: 8px; }
+  .time-big { font-size: 29px; font-weight: 800; letter-spacing: 0.5px; }
+  .badge-20 { background: rgba(214,69,69,0.2); color: #ff8585; border: 1px solid rgba(214,69,69,0.45); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px; }
+  .badge-10 { background: #262934; color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 7px; }
+  .timer-label { font-size: 13.5px; font-weight: 600; color: var(--gold); margin-top: 2px; }
+  .time-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .switch { position: relative; width: 48px; height: 27px; display: inline-block; margin-inline: 8px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
-  .slider { position: absolute; inset: 0; background: #3a3a44; border-radius: 28px; transition: 0.2s; }
-  .slider:before { content: ""; position: absolute; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
-  input:checked + .slider { background: #b7a086; }
-  input:checked + .slider:before { transform: translateX(22px); }
-  .hidden { display: none; }
+  .slider { position: absolute; inset: 0; background: #323644; border-radius: 28px; transition: 0.2s; }
+  .slider:before { content: ""; position: absolute; height: 21px; width: 21px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  input:checked + .slider { background: var(--gold); }
+  input:checked + .slider:before { transform: translateX(21px); }
+  .btn-del { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 16px; }
+  .hist-item { font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid var(--border); color: #cfd3e0; }
+  .hist-item:last-child { border-bottom: none; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<div class="top">
-  <h1>🚗 TENET T4L</h1>
-  <button class="btn-sec" style="flex:0" onclick="toggleId('setupCard')">⚙️ Связь</button>
-</div>
-
-<div class="card">
-  <div class="status" id="statusBox">Загрузка статуса...</div>
-  <div class="row">
-    <button class="btn-sec" onclick="loadCloud()">🔄 Обновить</button>
-    <button class="btn-red" onclick="triggerStartNow()">🚀 Завести сейчас</button>
+<div class="header">
+  <div class="title-wrap">
+    <span class="logo-badge">T4L</span>
+    <h1>Автозапуск</h1>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button class="btn-sec" style="flex:0;padding:8px 11px" onclick="toggleId('histCard')">📜</button>
+    <button class="btn-sec" style="flex:0;padding:8px 11px" onclick="toggleId('setupCard')">⚙️</button>
   </div>
 </div>
 
+<!-- Главная карточка статуса и прямого старта -->
+<div class="card">
+  <div class="status-head">
+    <span id="onlineBadge" class="pill-sleep">⏳ Проверка...</span>
+    <span id="syncBtn" style="cursor:pointer;color:var(--muted);font-size:12px" onclick="loadCloud()">🔄 Обновить</span>
+  </div>
+  <div class="countdown" id="nextCountdown">Загрузка расписания...</div>
+  <div class="last-res" id="lastResultTxt">Последний итог: —</div>
+
+  <div id="warmupBox" class="warmup-banner hidden">
+    <span id="warmupTxt">🔥 Прогрев 1/2...</span>
+    <button class="btn-sec" style="flex:0;padding:6px 10px;font-size:12px" onclick="sendManual('CANCEL_SECOND')">Отменить 2-й</button>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <button class="btn-gold" onclick="confirmManual('START_1', 'Запустить двигатель сейчас на 10 минут (1 цикл)?')">🚀 Старт 10м</button>
+    <button class="btn-fire" onclick="confirmManual('START_2', 'Запустить двойной прогрев 20 минут (2×10 мин с безопасной паузой)?')">🔥 Старт 20м</button>
+    <button class="btn-stop" onclick="confirmManual('STOP_ENGINE', 'Заглушить работающий двигатель сейчас?')">🛑 Стоп</button>
+  </div>
+</div>
+
+<!-- Настройки связи с GitHub -->
 <div class="card hidden" id="setupCard">
-  <div style="font-weight:700;margin-bottom:8px">Подключение к GitHub Gist</div>
+  <div class="sec-label">Связь с домашним ПК (GitHub Gist)</div>
   <input type="text" id="gistId" placeholder="GIST_ID">
   <input type="password" id="ghToken" placeholder="GITHUB_TOKEN (ghp_...)">
-  <button class="btn-main" style="width:100%" onclick="saveCreds()">Сохранить</button>
+  <button class="btn-gold" style="width:100%" onclick="saveCreds()">Сохранить подключение</button>
 </div>
 
-<div class="row" style="margin-bottom:12px">
-  <button class="btn-main" onclick="toggleId('weeklyForm')">+ По дням недели</button>
-  <button class="btn-main" onclick="toggleId('dateForm')">+ На дату и время</button>
+<!-- История срабатываний -->
+<div class="card hidden" id="histCard">
+  <div class="sec-label">Журнал последних запусков</div>
+  <div id="histList">Записей пока нет</div>
 </div>
 
-<div class="card hidden" id="weeklyForm">
-  <div style="font-weight:700;margin-bottom:8px">Новый таймер по дням недели</div>
-  <input type="time" id="wTime" value="07:15">
-  <div class="days" id="daysRow"></div>
-  <button class="btn-main" style="width:100%" onclick="addWeekly()">Добавить будильник</button>
+<!-- Быстрый таймер "Через N минут" + Отгул/Пауза -->
+<div class="card">
+  <div class="sec-label">⚡ Быстрый разовый старт (20 мин прогрева)</div>
+  <div class="row" style="margin-bottom:10px">
+    <button class="chip" onclick="quickTimer(15)">+15 мин</button>
+    <button class="chip" onclick="quickTimer(30)">+30 мин</button>
+    <button class="chip" onclick="quickTimer(45)">+45 мин</button>
+    <button class="chip" onclick="quickTimer(60)">+1 час</button>
+  </div>
+  <div class="row">
+    <button id="skipBtn" class="chip" onclick="toggleSkipTomorrow()">⏭ Пропустить завтра</button>
+    <button id="pauseBtn" class="chip" onclick="togglePauseAll()">⏸ Режим отпуска</button>
+  </div>
 </div>
 
-<div class="card hidden" id="dateForm">
-  <div style="font-weight:700;margin-bottom:8px">Разовый запуск на дату</div>
-  <input type="date" id="dDate">
-  <input type="time" id="dTime" value="07:15">
-  <button class="btn-main" style="width:100%" onclick="addSpecific()">Добавить на дату</button>
+<!-- Кнопка открытия конструктора таймера -->
+<button class="btn-gold" style="width:100%;margin-bottom:12px;padding:13px" onclick="openEditor(null)">+ Добавить будильник</button>
+
+<!-- Универсальный редактор / создание таймера -->
+<div class="card hidden" id="editorCard">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <span style="font-weight:700;font-size:15px" id="editorTitle">Новый будильник</span>
+    <span style="cursor:pointer;color:var(--muted)" onclick="closeEditor()">✕ Закрыть</span>
+  </div>
+
+  <input type="text" id="edLabel" placeholder="Название (напр. Утро на работу)">
+
+  <div class="seg">
+    <div id="tabWeekly" class="active" onclick="setEdType('WEEKLY')">По дням недели</div>
+    <div id="tabDate" onclick="setEdType('SPECIFIC_DATE')">Точная дата</div>
+  </div>
+
+  <input type="date" id="edDate" class="hidden">
+  <input type="time" id="edTime" value="07:00">
+
+  <div class="sec-label">Длительность прогрева</div>
+  <div class="seg">
+    <div id="cyc1" onclick="setEdCycles(1)">⏱ 10 мин (1 пуск)</div>
+    <div id="cyc2" class="active" onclick="setEdCycles(2)">🔥 20 мин (2×10 мин)</div>
+  </div>
+
+  <div id="weeklyBlock">
+    <div class="row" style="margin-bottom:8px">
+      <button class="chip" onclick="presetDays([1,2,3,4,5])">Будни</button>
+      <button class="chip" onclick="presetDays([6,7])">Выходные</button>
+      <button class="chip" onclick="presetDays([1,2,3,4,5,6,7])">Все дни</button>
+    </div>
+    <div class="days" id="daysRow"></div>
+  </div>
+
+  <button class="btn-gold" style="width:100%" onclick="saveEditor()">💾 Сохранить будильник</button>
 </div>
 
+<!-- Список всех будильников -->
 <div id="timersList"></div>
 
 <script>
 const dayNames = [[1,"Пн"],[2,"Вт"],[3,"Ср"],[4,"Чт"],[5,"Пт"],[6,"Сб"],[7,"Вс"]];
+let state = {
+  pauseAll: false, skipDate: "", startNow: false, manualAction: "",
+  lastSeenUnix: 0, pcStatus: "Нет данных", activeWarmup: "", lastResult: "—",
+  history: [], timers: []
+};
+
+let editingId = null;
+let edType = "WEEKLY";
+let edCycles = 2;
 let selectedDays = new Set([1,2,3,4,5]);
-let state = { startNow: false, pcStatus: "Нет связи", lastResult: "—", timers: [] };
 
-function renderDayChips() {
-  const box = document.getElementById("daysRow");
-  box.innerHTML = "";
-  dayNames.forEach(([n, lbl]) => {
-    const d = document.createElement("div");
-    d.className = "day-chip" + (selectedDays.has(n) ? " active" : "");
-    d.textContent = lbl;
-    d.onclick = () => { selectedDays.has(n) ? selectedDays.delete(n) : selectedDays.add(n); renderDayChips(); };
-    box.appendChild(d);
-  });
+function pad(n) { return String(n).padStart(2, "0"); }
+function tomorrowStr() {
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 }
-
 function toggleId(id) { document.getElementById(id).classList.toggle("hidden"); }
+
+function normalizeState(s) {
+  s.timers = Array.isArray(s.timers) ? s.timers : (s.timers ? [s.timers] : []);
+  s.timers.forEach(t => {
+    t.daysOfWeek = Array.isArray(t.daysOfWeek) ? t.daysOfWeek : (t.daysOfWeek ? [t.daysOfWeek] : []);
+    if (!t.cycles) t.cycles = 1;
+    if (!t.label) t.label = "";
+  });
+  s.history = Array.isArray(s.history) ? s.history : (s.history ? [s.history] : []);
+  return s;
+}
 
 function saveCreds() {
   localStorage.setItem("tenet_gist", document.getElementById("gistId").value.trim());
@@ -113,63 +209,138 @@ async function loadCloud() {
   const t = localStorage.getItem("tenet_token") || "";
   if (!g || !t) { document.getElementById("setupCard").classList.remove("hidden"); return; }
   try {
-    const r = await fetch(`https://api.github.com/gists/${g}`, {
+    const r = await fetch(`https://api.github.com/gists/${g}?t=${Date.now()}`, {
       headers: { "Authorization": `Bearer ${t}`, "Accept": "application/vnd.github+json" },
       cache: "no-store"
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
-    state = JSON.parse(j.files["tenet_schedule.json"].content);
-    if (!state.timers) state.timers = [];
+    state = normalizeState(JSON.parse(j.files["tenet_schedule.json"].content));
     renderUI();
   } catch (e) {
-    document.getElementById("statusBox").textContent = "Ошибка связи: " + e.message;
+    document.getElementById("nextCountdown").textContent = "Ошибка связи: " + e.message;
   }
 }
 
-async function pushCloud(newState) {
+async function pushCloud(mutatorFn) {
   const g = localStorage.getItem("tenet_gist") || "";
   const t = localStorage.getItem("tenet_token") || "";
-  newState.timers.sort((a,b) => (a.hour*60+a.minute) - (b.hour*60+b.minute));
-  state = newState;
-  renderUI();
+  if (!g || !t) return alert("Сначала настройте связь с GitHub!");
   try {
-    const freshResp = await fetch(`https://api.github.com/gists/${g}`, {
+    const fresh = await fetch(`https://api.github.com/gists/${g}?t=${Date.now()}`, {
       headers: { "Authorization": `Bearer ${t}` }, cache: "no-store"
     });
-    if (freshResp.ok) {
-      const fj = JSON.parse((await freshResp.json()).files["tenet_schedule.json"].content);
-      state.pcStatus = fj.pcStatus || state.pcStatus;
-      state.lastResult = fj.lastResult || state.lastResult;
+    if (fresh.ok) {
+      const remote = normalizeState(JSON.parse((await fresh.json()).files["tenet_schedule.json"].content));
+      state.pcStatus = remote.pcStatus || state.pcStatus;
+      state.lastResult = remote.lastResult || state.lastResult;
+      state.lastSeenUnix = remote.lastSeenUnix || state.lastSeenUnix;
+      state.activeWarmup = remote.activeWarmup || "";
+      state.history = remote.history;
     }
+    mutatorFn(state);
+    state.timers.sort((a,b) => (a.hour*60 + a.minute) - (b.hour*60 + b.minute));
+    renderUI();
+
     await fetch(`https://api.github.com/gists/${g}`, {
       method: "PATCH",
       headers: { "Authorization": `Bearer ${t}`, "Content-Type": "application/json" },
       body: JSON.stringify({ files: { "tenet_schedule.json": { content: JSON.stringify(state, null, 2) } } })
     });
-    renderUI();
-  } catch (e) { alert("Ошибка отправки: " + e.message); }
+  } catch (e) { alert("Ошибка сохранения: " + e.message); }
+}
+
+function computeNextLocal() {
+  if (state.pauseAll) return "⏸ Все автозапуски на паузе (режим отпуска)";
+  const now = new Date();
+  let best = null, bestTimer = null;
+
+  for (const t of state.timers) {
+    if (!t.isEnabled) continue;
+    let cand = null;
+    if (t.type === "SPECIFIC_DATE") {
+      const dt = new Date(t.year, t.month - 1, t.dayOfMonth, t.hour, t.minute, 0);
+      const dStr = `${t.year}-${pad(t.month)}-${pad(t.dayOfMonth)}`;
+      if (dt > now && dStr !== state.skipDate) cand = dt;
+    } else {
+      for (let off = 0; off <= 8; off++) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off, t.hour, t.minute, 0);
+        const iso = dt.getDay() === 0 ? 7 : dt.getDay();
+        const dStr = `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+        if (t.daysOfWeek.includes(iso) && dt > now && dStr !== state.skipDate) { cand = dt; break; }
+      }
+    }
+    if (cand && (!best || cand < best)) { best = cand; bestTimer = t; }
+  }
+  if (!best) return "Нет активных запусков в расписании";
+  const diffMin = Math.max(1, Math.round((best - now) / 60000));
+  const hrs = Math.floor(diffMin / 60), mins = diffMin % 60;
+  const left = hrs > 0 ? `${hrs} ч ${mins} мин` : `${mins} мин`;
+  const cycTxt = (bestTimer.cycles || 1) >= 2 ? "🔥 20 мин" : "10 мин";
+  return `След. старт через ${left} (${pad(best.getDate())}.${pad(best.getMonth()+1)} в ${pad(best.getHours())}:${pad(best.getMinutes())} • ${cycTxt})`;
 }
 
 function renderUI() {
-  document.getElementById("statusBox").innerHTML =
-    `<b>${state.pcStatus || "Ожидание ПК..."}</b><br>Последний итог: ${state.lastResult || "—"}` +
-    (state.startNow ? `<br><span style="color:#ffb74d">⏳ Команда «Завести сейчас» ждёт ПК (до 1 мин)...</span>` : "");
+  const badge = document.getElementById("onlineBadge");
+  const ageSec = state.lastSeenUnix ? (Date.now()/1000 - state.lastSeenUnix) : 999999;
+  if (ageSec < 160) {
+    badge.className = "pill-online";
+    badge.textContent = "🟢 ПК на связи";
+  } else {
+    badge.className = "pill-sleep";
+    badge.textContent = "🌙 ПК спит / ждёт таймер";
+  }
+
+  document.getElementById("nextCountdown").textContent = computeNextLocal();
+  let extraAct = "";
+  if (state.manualAction === "START_1") extraAct = " • ⏳ Отправляем старт (10м)...";
+  if (state.manualAction === "START_2") extraAct = " • ⏳ Отправляем двойной старт (20м)...";
+  if (state.manualAction === "STOP_ENGINE") extraAct = " • ⏳ Отправляем остановку ДВС...";
+  document.getElementById("lastResultTxt").textContent = `${state.lastResult || "—"}${extraAct}`;
+
+  const wb = document.getElementById("warmupBox");
+  if (state.activeWarmup) {
+    wb.classList.remove("hidden");
+    document.getElementById("warmupTxt").textContent = state.activeWarmup;
+  } else {
+    wb.classList.add("hidden");
+  }
+
+  const tmr = tomorrowStr();
+  const skipBtn = document.getElementById("skipBtn");
+  const isSkipping = state.skipDate === tmr;
+  skipBtn.className = "chip" + (isSkipping ? " active" : "");
+  skipBtn.textContent = isSkipping ? `⏭ Завтра пропуск (${tmr.slice(8)}.${tmr.slice(5,7)})` : "⏭ Пропустить завтра";
+
+  const pauseBtn = document.getElementById("pauseBtn");
+  pauseBtn.className = "chip" + (state.pauseAll ? " active" : "");
+  pauseBtn.textContent = state.pauseAll ? "⏸ На паузе (включить)" : "⏸ Режим отпуска";
+
+  const hBox = document.getElementById("histList");
+  hBox.innerHTML = state.history.length
+    ? state.history.map(line => `<div class="hist-item">${line}</div>`).join("")
+    : "Записей пока нет";
 
   const list = document.getElementById("timersList");
   list.innerHTML = "";
   state.timers.forEach(tm => {
-    const pad = n => String(n).padStart(2, "0");
     const sub = tm.type === "WEEKLY"
       ? dayNames.filter(([n]) => tm.daysOfWeek.includes(n)).map(([,l]) => l).join(", ")
-      : `Дата: ${pad(tm.dayOfMonth)}.${pad(tm.month)}.${tm.year} (разовый)`;
+      : `Разовый: ${pad(tm.dayOfMonth)}.${pad(tm.month)}.${tm.year}`;
+    const cBadge = (tm.cycles || 1) >= 2
+      ? `<span class="badge-20">🔥 20 мин (2×10)</span>`
+      : `<span class="badge-10">⏱ 10 мин</span>`;
 
     const card = document.createElement("div");
-    card.className = "card timer-item";
+    card.className = "card timer-card" + (!tm.isEnabled || state.pauseAll ? " disabled" : "");
     card.innerHTML = `
-      <div>
-        <div class="time-big">${pad(tm.hour)}:${pad(tm.minute)}</div>
-        <div class="time-sub">${sub}</div>
+      <div class="edit-zone" style="flex:1">
+        <div class="time-line">
+          <span class="time-big">${pad(tm.hour)}:${pad(tm.minute)}</span>
+          ${cBadge}
+        </div>
+        ${tm.label ? `<div class="timer-label">${tm.label}</div>` : ""}
+        <div class="time-sub">${sub} • ✏️ изм.</div>
       </div>
       <div style="display:flex;align-items:center">
         <label class="switch">
@@ -178,51 +349,133 @@ function renderUI() {
         </label>
         <button class="btn-del">✕</button>
       </div>`;
+
+    card.querySelector(".edit-zone").onclick = () => openEditor(tm);
     card.querySelector("input").onchange = (e) => {
-      tm.isEnabled = e.target.checked; pushCloud(state);
+      pushCloud(s => { const x = s.timers.find(i => i.id === tm.id); if (x) x.isEnabled = e.target.checked; });
     };
     card.querySelector(".btn-del").onclick = () => {
-      state.timers = state.timers.filter(x => x.id !== tm.id); pushCloud(state);
+      if (confirm(`Удалить будильник ${pad(tm.hour)}:${pad(tm.minute)}?`)) {
+        pushCloud(s => { s.timers = s.timers.filter(i => i.id !== tm.id); });
+      }
     };
     list.appendChild(card);
   });
 }
 
-function addWeekly() {
-  if (!selectedDays.size) return alert("Выберите хотя бы один день!");
-  const [h, m] = document.getElementById("wTime").value.split(":").map(Number);
-  state.timers.push({
-    id: crypto.randomUUID(), hour: h, minute: m, isEnabled: true,
-    type: "WEEKLY", daysOfWeek: Array.from(selectedDays), year: 2026, month: 12, dayOfMonth: 1
+function renderDayChips() {
+  const box = document.getElementById("daysRow");
+  box.innerHTML = "";
+  dayNames.forEach(([n, lbl]) => {
+    const d = document.createElement("div");
+    d.className = "day-chip" + (selectedDays.has(n) ? " active" : "");
+    d.textContent = lbl;
+    d.onclick = () => { selectedDays.has(n) ? selectedDays.delete(n) : selectedDays.add(n); renderDayChips(); };
+    box.appendChild(d);
   });
-  document.getElementById("weeklyForm").classList.add("hidden");
-  pushCloud(state);
 }
 
-function addSpecific() {
-  const dv = document.getElementById("dDate").value;
-  if (!dv) return alert("Выберите дату!");
-  const [y, mo, d] = dv.split("-").map(Number);
-  const [h, m] = document.getElementById("dTime").value.split(":").map(Number);
-  state.timers.push({
-    id: crypto.randomUUID(), hour: h, minute: m, isEnabled: true,
-    type: "SPECIFIC_DATE", daysOfWeek: [], year: y, month: mo, dayOfMonth: d
-  });
-  document.getElementById("dateForm").classList.add("hidden");
-  pushCloud(state);
+function presetDays(arr) { selectedDays = new Set(arr); renderDayChips(); }
+
+function setEdType(tp) {
+  edType = tp;
+  document.getElementById("tabWeekly").className = tp === "WEEKLY" ? "active" : "";
+  document.getElementById("tabDate").className = tp === "SPECIFIC_DATE" ? "active" : "";
+  document.getElementById("weeklyBlock").classList.toggle("hidden", tp !== "WEEKLY");
+  document.getElementById("edDate").classList.toggle("hidden", tp !== "SPECIFIC_DATE");
 }
 
-function triggerStartNow() {
-  if (confirm("Запустить двигатель TENET T4L сейчас через домашний ПК?")) {
-    state.startNow = true; pushCloud(state);
+function setEdCycles(c) {
+  edCycles = c;
+  document.getElementById("cyc1").className = c === 1 ? "active" : "";
+  document.getElementById("cyc2").className = c === 2 ? "active" : "";
+}
+
+function openEditor(tm) {
+  document.getElementById("editorCard").classList.remove("hidden");
+  if (!tm) {
+    editingId = null;
+    document.getElementById("editorTitle").textContent = "Новый будильник";
+    document.getElementById("edLabel").value = "";
+    document.getElementById("edTime").value = "07:00";
+    document.getElementById("edDate").valueAsDate = new Date();
+    selectedDays = new Set([1,2,3,4,5]);
+    setEdType("WEEKLY");
+    setEdCycles(2);
+  } else {
+    editingId = tm.id;
+    document.getElementById("editorTitle").textContent = `Редактирование ${pad(tm.hour)}:${pad(tm.minute)}`;
+    document.getElementById("edLabel").value = tm.label || "";
+    document.getElementById("edTime").value = `${pad(tm.hour)}:${pad(tm.minute)}`;
+    document.getElementById("edDate").value = `${tm.year}-${pad(tm.month)}-${pad(tm.dayOfMonth)}`;
+    selectedDays = new Set(tm.daysOfWeek || [1,2,3,4,5]);
+    setEdType(tm.type || "WEEKLY");
+    setEdCycles(tm.cycles || 1);
   }
+  renderDayChips();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeEditor() { document.getElementById("editorCard").classList.add("hidden"); }
+
+function saveEditor() {
+  const [h, m] = document.getElementById("edTime").value.split(":").map(Number);
+  const lbl = document.getElementById("edLabel").value.trim();
+  let y = 2026, mo = 12, d = 7;
+  if (edType === "WEEKLY" && !selectedDays.size) return alert("Выберите хотя бы один день недели!");
+  if (edType === "SPECIFIC_DATE") {
+    const dv = document.getElementById("edDate").value;
+    if (!dv) return alert("Укажите дату!");
+    [y, mo, d] = dv.split("-").map(Number);
+  }
+
+  pushCloud(s => {
+    const obj = {
+      id: editingId || crypto.randomUUID(),
+      label: lbl, hour: h, minute: m, cycles: edCycles, isEnabled: true,
+      type: edType, daysOfWeek: Array.from(selectedDays), year: y, month: mo, dayOfMonth: d
+    };
+    const idx = s.timers.findIndex(x => x.id === editingId);
+    if (idx >= 0) s.timers[idx] = obj; else s.timers.push(obj);
+  });
+  closeEditor();
+}
+
+function quickTimer(minsFromNow) {
+  const dt = new Date(Date.now() + minsFromNow * 60000);
+  pushCloud(s => {
+    s.timers.push({
+      id: crypto.randomUUID(),
+      label: `Быстрый старт (+${minsFromNow}м)`,
+      hour: dt.getHours(), minute: dt.getMinutes(), cycles: 2, isEnabled: true,
+      type: "SPECIFIC_DATE", daysOfWeek: [],
+      year: dt.getFullYear(), month: dt.getMonth() + 1, dayOfMonth: dt.getDate()
+    });
+  });
+}
+
+function toggleSkipTomorrow() {
+  const tmr = tomorrowStr();
+  pushCloud(s => { s.skipDate = (s.skipDate === tmr) ? "" : tmr; });
+}
+
+function togglePauseAll() {
+  pushCloud(s => { s.pauseAll = !s.pauseAll; });
+}
+
+function confirmManual(act, msg) {
+  if (confirm(msg)) sendManual(act);
+}
+
+function sendManual(act) {
+  pushCloud(s => { s.manualAction = act; s.startNow = false; });
 }
 
 document.getElementById("gistId").value = localStorage.getItem("tenet_gist") || "";
 document.getElementById("ghToken").value = localStorage.getItem("tenet_token") || "";
-document.getElementById("dDate").valueAsDate = new Date();
 renderDayChips();
 loadCloud();
+setInterval(loadCloud, 15000);
 </script>
 </body>
 </html>
