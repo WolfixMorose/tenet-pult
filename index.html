@@ -20,7 +20,7 @@
   .pill-online { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; background: rgba(62,207,142,0.14); color: var(--green); }
   .pill-sleep { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; background: rgba(255,183,77,0.14); color: #ffb74d; }
   .pill-weather { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; background: var(--blue-dim); color: var(--blue); cursor: pointer; border: 1px solid rgba(88,166,255,0.35); }
-  .countdown { font-size: 14.5px; font-weight: 700; color: var(--gold); margin: 4px 0; line-height: 1.35; }
+  .countdown { font-size: 14px; font-weight: 700; color: var(--gold); margin: 4px 0; line-height: 1.4; }
   .cal-banner { font-size: 12px; color: #8ab4f8; margin-bottom: 4px; }
   .last-res { font-size: 12.5px; color: var(--muted); }
   .warmup-banner { background: linear-gradient(135deg, rgba(214,69,69,0.22), rgba(197,171,139,0.18)); border: 1px solid var(--gold); border-radius: 14px; padding: 10px 12px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
@@ -39,7 +39,7 @@
     width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 15px; margin-bottom: 9px;
   }
   .seg { display: flex; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; gap: 4px; }
-  .seg div { flex: 1; text-align: center; padding: 8px 4px; border-radius: 9px; font-size: 12.5px; cursor: pointer; color: var(--muted); font-weight: 600; }
+  .seg div { flex: 1; text-align: center; padding: 8px 4px; border-radius: 9px; font-size: 12px; cursor: pointer; color: var(--muted); font-weight: 600; }
   .seg div.active { background: var(--gold); color: #111216; font-weight: 700; }
   .days { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
   .day-chip { flex: 1; text-align: center; padding: 9px 0; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 12.5px; cursor: pointer; }
@@ -47,20 +47,22 @@
   .timer-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
   .timer-card.disabled { opacity: 0.46; }
   .time-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .time-big { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+  .time-big { font-size: 26px; font-weight: 800; letter-spacing: 0.3px; }
+  .badge-dep { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(197,171,139,0.4); font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
   .badge-auto { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(88,166,255,0.45); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px; }
   .badge-20 { background: rgba(214,69,69,0.2); color: #ff8585; border: 1px solid rgba(214,69,69,0.45); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px; }
   .badge-10 { background: #262934; color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 7px; }
   .badge-rf { background: rgba(62,207,142,0.13); color: var(--green); font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
-  .timer-label { font-size: 13.5px; font-weight: 600; color: var(--gold); margin-top: 2px; }
-  .time-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .timer-label { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 3px; }
+  .calc-sub { font-size: 12px; color: var(--blue); margin-top: 3px; font-weight: 600; }
+  .time-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .switch { position: relative; width: 46px; height: 26px; display: inline-block; margin-inline: 6px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .slider { position: absolute; inset: 0; background: #323644; border-radius: 28px; transition: 0.2s; }
   .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
   input:checked + .slider { background: var(--gold); }
   input:checked + .slider:before { transform: translateX(20px); }
-  .check-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13.5px; }
+  .check-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13px; }
   .city-res { padding: 9px 10px; background: var(--bg); border-radius: 10px; margin-bottom: 6px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); }
   .btn-del { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 16px; }
   .hist-item { font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid var(--border); color: #cfd3e0; }
@@ -73,7 +75,7 @@
 <div class="header">
   <div class="title-wrap">
     <span class="logo-badge">T4L</span>
-    <h1>Smart Пульт</h1>
+    <h1>Smart Выезд</h1>
   </div>
   <div style="display:flex;gap:6px">
     <button class="btn-sec" style="flex:0;padding:8px 10px" onclick="toggleId('frostCard')">❄️</button>
@@ -82,11 +84,11 @@
   </div>
 </div>
 
-<!-- Статус ПК, погода и ручное управление -->
+<!-- Статус ПК, погода и прямой пуск -->
 <div class="card">
   <div class="status-head">
     <span id="onlineBadge" class="pill-sleep">⏳ Связь...</span>
-    <span id="weatherBadge" class="pill-weather" onclick="toggleId('frostCard')">❄️ Указать город</span>
+    <span id="weatherBadge" class="pill-weather" onclick="toggleId('frostCard')">❄️ Погода...</span>
     <span style="cursor:pointer;color:var(--muted);font-size:12px" onclick="loadCloud();refreshWeather();">🔄</span>
   </div>
 
@@ -100,61 +102,74 @@
   </div>
 
   <div class="row" style="margin-top:12px">
-    <button class="btn-frost" onclick="confirmManual('START_AUTO', 'Запустить двигатель в режиме ❄️ Умный мороз (длительность по погоде)?')">❄️ Авто</button>
-    <button class="btn-gold" onclick="confirmManual('START_1', 'Запустить на 10 минут (1 цикл)?')">🚀 10м</button>
-    <button class="btn-fire" onclick="confirmManual('START_2', 'Запустить на 20 минут (2×10 мин)?')">🔥 20м</button>
+    <button class="btn-frost" onclick="confirmManual('START_AUTO', 'Запустить двигатель сейчас (длительность по текущей погоде и осадкам)?')">❄️ Авто</button>
+    <button class="btn-gold" onclick="confirmManual('START_1', 'Запустить сейчас на 10 минут?')">🚀 10м</button>
+    <button class="btn-fire" onclick="confirmManual('START_2', 'Запустить сейчас на 20 минут (2×10)?')">🔥 20м</button>
     <button class="btn-stop" onclick="confirmManual('STOP_ENGINE', 'Заглушить работающий двигатель?')">🛑 Стоп</button>
   </div>
 </div>
 
-<!-- Настройки "Умного мороза" и города -->
+<!-- Настройки погодного интеллекта -->
 <div class="card hidden" id="frostCard">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <span style="font-weight:700;font-size:15px">❄️ Настройки «Умного мороза»</span>
+    <span style="font-weight:700;font-size:15px">❄️ Погодный интеллект</span>
     <span style="cursor:pointer;color:var(--muted)" onclick="toggleId('frostCard')">✕</span>
   </div>
 
-  <div class="sec-label">Ваш город (для точного термометра)</div>
-  <div class="row" style="margin-bottom:8px">
-    <input type="text" id="cityQuery" placeholder="Например: Екатеринбург" style="margin-bottom:0">
+  <div class="sec-label">Точка погоды (по умолчанию Скандинавские высоты)</div>
+  <div class="row" style="margin-bottom:6px">
+    <input type="text" id="cityQuery" placeholder="Город или Скандинавские высоты" style="margin-bottom:0">
+    <button class="btn-sec" style="flex:0.45" onclick="setSkandiPreset()">🏠 Дом</button>
     <button class="btn-gold" style="flex:0.45" onclick="searchCity()">Найти</button>
   </div>
   <div id="cityResults"></div>
 
-  <div class="sec-label" style="margin-top:8px">Правила для режима «❄️ Авто»</div>
+  <div class="sec-label" style="margin-top:8px">Условия прогрева к посадке в авто</div>
   <div class="row">
     <div style="flex:1">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">20 мин (2×10), если ≤ (°C):</div>
-      <input type="number" id="wDoubleBelow" value="-10">
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">2 цикла (за 22м), если ≤ (°C):</div>
+      <input type="number" id="wDoubleBelow" value="-8">
     </div>
     <div style="flex:1">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Не греть, если теплее (°C):</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Не греть, если > (°C):</div>
       <input type="number" id="wSkipAbove" value="10">
     </div>
   </div>
 
   <div class="check-row">
-    <span>Не заводить в тёплую погоду (экономия)</span>
+    <span>🌬 Учитывать ледяной ветер и влажность</span>
+    <label class="switch"><input type="checkbox" id="wWindChill" checked><span class="slider"></span></label>
+  </div>
+  <div class="check-row">
+    <span>🌨 20 мин прогрева в снегопад и ледяной дождь</span>
+    <label class="switch"><input type="checkbox" id="wSnowBoost" checked><span class="slider"></span></label>
+  </div>
+  <div class="check-row">
+    <span>🌤 Не заводить в тёплую погоду (экономия)</span>
     <label class="switch"><input type="checkbox" id="wSkipEnable" checked><span class="slider"></span></label>
+  </div>
+  <div class="check-row">
+    <span>☀️ Летом охлаждать салон в жару (≥ +25 °C)</span>
+    <label class="switch"><input type="checkbox" id="wSummerCool" checked><span class="slider"></span></label>
   </div>
 
   <hr style="border:none;border-top:1px solid var(--border);margin:8px 0">
   <div class="check-row">
-    <span>🌙 Ночной прогрев АКБ (10 мин в мороз)</span>
-    <label class="switch"><input type="checkbox" id="wNightEnable"><span class="slider"></span></label>
+    <span>🌙 Ночной прогрев АКБ (10 мин в лютый мороз)</span>
+    <label class="switch"><input type="checkbox" id="wNightEnable" checked><span class="slider"></span></label>
   </div>
   <div class="row">
     <div style="flex:1">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Если ночью ≤ (°C):</div>
-      <input type="number" id="wNightBelow" value="-25">
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Если ночью ≤ (°C):</div>
+      <input type="number" id="wNightBelow" value="-24">
     </div>
     <div style="flex:1">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Час проверки ночью:</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Час проверки:</div>
       <input type="number" id="wNightHour" min="0" max="6" value="3">
     </div>
   </div>
 
-  <button class="btn-gold" style="width:100%;margin-top:6px" onclick="saveWeatherSettings()">💾 Сохранить настройки мороза</button>
+  <button class="btn-gold" style="width:100%;margin-top:6px" onclick="saveWeatherSettings()">💾 Сохранить условия</button>
 </div>
 
 <!-- Связь с GitHub -->
@@ -171,14 +186,14 @@
   <div id="histList">Записей пока нет</div>
 </div>
 
-<!-- Быстрый таймер и Отгул -->
+<!-- Быстрый выход к машине и Отгул -->
 <div class="card">
-  <div class="sec-label">⚡ Быстрый старт через N минут (❄️ по морозу)</div>
+  <div class="sec-label">🚶 Сяду в машину через... (умный старт к выходу)</div>
   <div class="row" style="margin-bottom:10px">
-    <button class="chip" onclick="quickTimer(15)">+15 мин</button>
-    <button class="chip" onclick="quickTimer(30)">+30 мин</button>
-    <button class="chip" onclick="quickTimer(45)">+45 мин</button>
-    <button class="chip" onclick="quickTimer(60)">+1 час</button>
+    <button class="chip" onclick="quickDeparture(15)">15 мин</button>
+    <button class="chip" onclick="quickDeparture(25)">25 мин</button>
+    <button class="chip" onclick="quickDeparture(40)">40 мин</button>
+    <button class="chip" onclick="quickDeparture(60)">1 час</button>
   </div>
   <div class="row">
     <button id="skipBtn" class="chip" onclick="toggleSkipTomorrow()">⏭ Пропустить завтра</button>
@@ -186,16 +201,22 @@
   </div>
 </div>
 
-<button class="btn-gold" style="width:100%;margin-bottom:12px;padding:13px" onclick="openEditor(null)">+ Добавить будильник</button>
+<button class="btn-gold" style="width:100%;margin-bottom:12px;padding:13px" onclick="openEditor(null)">+ Добавить время выезда</button>
 
-<!-- Редактор будильника -->
+<!-- Редактор выезда / будильника -->
 <div class="card hidden" id="editorCard">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <span style="font-weight:700;font-size:15px" id="editorTitle">Новый будильник</span>
+    <span style="font-weight:700;font-size:15px" id="editorTitle">Время посадки в авто</span>
     <span style="cursor:pointer;color:var(--muted)" onclick="closeEditor()">✕ Закрыть</span>
   </div>
 
-  <input type="text" id="edLabel" placeholder="Название (напр. Утро на работу)">
+  <input type="text" id="edLabel" placeholder="Название (напр. Выезд на работу)">
+
+  <div class="sec-label">Как считать указанное время?</div>
+  <div class="seg">
+    <div id="modeDep" class="active" onclick="setEdTimeMode('DEPARTURE')">🚗 Когда сяду в авто</div>
+    <div id="modeStart" onclick="setEdTimeMode('START')">🔑 Время пуска ДВС</div>
+  </div>
 
   <div class="seg">
     <div id="tabWeekly" class="active" onclick="setEdType('WEEKLY')">По дням недели</div>
@@ -203,13 +224,13 @@
   </div>
 
   <input type="date" id="edDate" class="hidden">
-  <input type="time" id="edTime" value="07:00">
+  <input type="time" id="edTime" value="07:20">
 
-  <div class="sec-label">Режим прогрева</div>
+  <div class="sec-label">Режим подготовки авто</div>
   <div class="seg">
-    <div id="cyc0" class="active" onclick="setEdCycles(0)">❄️ Авто (мороз)</div>
+    <div id="cyc0" class="active" onclick="setEdCycles(0)">🧠 По погоде и снегу</div>
     <div id="cyc1" onclick="setEdCycles(1)">⏱ 10 мин</div>
-    <div id="cyc2" onclick="setEdCycles(2)">🔥 20 мин (2×10)</div>
+    <div id="cyc2" onclick="setEdCycles(2)">🔥 20 мин</div>
   </div>
 
   <div id="weeklyBlock">
@@ -226,50 +247,51 @@
     </div>
   </div>
 
-  <button class="btn-gold" style="width:100%" onclick="saveEditor()">💾 Сохранить будильник</button>
+  <button class="btn-gold" style="width:100%" onclick="saveEditor()">💾 Сохранить</button>
 </div>
 
 <div id="timersList"></div>
 
 <script>
-// Официальный Производственный календарь РФ (Постановления Правительства РФ № 1466 и № 1187)
 const RU_HOLIDAY_WEEKDAYS = new Set([
   "2026-12-31",
   "2027-01-01","2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08",
-  "2027-02-22","2027-02-23",
-  "2027-03-08",
-  "2027-05-03","2027-05-10",
-  "2027-06-14",
-  "2027-11-04","2027-11-05",
-  "2027-12-31"
+  "2027-02-22","2027-02-23","2027-03-08","2027-05-03","2027-05-10",
+  "2027-06-14","2027-11-04","2027-11-05","2027-12-31"
 ]);
-const RU_WORK_SATURDAYS = new Set([
-  "2027-02-20"
-]);
+const RU_WORK_SATURDAYS = new Set(["2027-02-20"]);
+const SNOW_ICE_CODES = new Set([56, 57, 66, 67, 71, 73, 75, 77, 85, 86]);
+
+const DEFAULT_WEATHER = {
+  city: "Скандинавские высоты", lat: 60.1997, lon: 30.0061,
+  skipWarmEnabled: true, skipAboveTemp: 10, doubleBelowTemp: -8,
+  useWindChill: true, boostOnSnowIce: true, coolSummerEnabled: true, coolAboveTemp: 25,
+  nightGuardEnabled: true, nightBelowTemp: -24, nightHour: 3,
+  lastTemp: null, lastAppTemp: null, lastWind: null, lastWCode: 0
+};
 
 const dayNames = [[1,"Пн"],[2,"Вт"],[3,"Ср"],[4,"Чт"],[5,"Пт"],[6,"Сб"],[7,"Вс"]];
-let liveTemp = null;
+let liveMeteo = null;
 let state = {
   pauseAll: false, skipDate: "", startNow: false, manualAction: "",
   lastSeenUnix: 0, pcStatus: "Нет данных", activeWarmup: "", lastResult: "—",
-  weather: { city: "", lat: 0, lon: 0, skipWarmEnabled: true, skipAboveTemp: 10, doubleBelowTemp: -10, nightGuardEnabled: false, nightBelowTemp: -25, nightHour: 3, lastTemp: null },
+  weather: Object.assign({}, DEFAULT_WEATHER),
   history: [], timers: []
 };
 
-let editingId = null, edType = "WEEKLY", edCycles = 0, selectedDays = new Set([1,2,3,4,5]);
+let editingId = null, edType = "WEEKLY", edTimeMode = "DEPARTURE", edCycles = 0, selectedDays = new Set([1,2,3,4,5]);
 
 function pad(n) { return String(n).padStart(2, "0"); }
 function fmtDateKey(dt) { return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`; }
 function tomorrowStr() { const d = new Date(); d.setDate(d.getDate() + 1); return fmtDateKey(d); }
 function toggleId(id) { document.getElementById(id).classList.toggle("hidden"); }
 
-// Эффективный день недели с учётом Производственного календаря РФ
 function getEffectiveIsoDay(dt, useRuCal) {
   const rawIso = dt.getDay() === 0 ? 7 : dt.getDay();
   if (!useRuCal) return rawIso;
   const key = fmtDateKey(dt);
-  if (rawIso <= 5 && RU_HOLIDAY_WEEKDAYS.has(key)) return 7; // Гос. праздник в будни -> выходной
-  if (rawIso >= 6 && RU_WORK_SATURDAYS.has(key)) return 5;   // Рабочая суббота -> по графику Пятницы
+  if (rawIso <= 5 && RU_HOLIDAY_WEEKDAYS.has(key)) return 7;
+  if (rawIso >= 6 && RU_WORK_SATURDAYS.has(key)) return 5;
   return rawIso;
 }
 
@@ -277,29 +299,79 @@ function normalizeState(s) {
   s.timers = Array.isArray(s.timers) ? s.timers : (s.timers ? [s.timers] : []);
   s.timers.forEach(t => {
     t.daysOfWeek = Array.isArray(t.daysOfWeek) ? t.daysOfWeek : (t.daysOfWeek ? [t.daysOfWeek] : []);
-    if (t.cycles === undefined || t.cycles === null) t.cycles = 1;
+    if (t.cycles === undefined || t.cycles === null) t.cycles = 0;
     if (t.useRuCalendar === undefined) t.useRuCalendar = true;
+    if (!t.timeMode) t.timeMode = "START";
     if (!t.label) t.label = "";
   });
   s.history = Array.isArray(s.history) ? s.history : (s.history ? [s.history] : []);
-  s.weather = Object.assign({
-    city: "", lat: 0, lon: 0, skipWarmEnabled: true, skipAboveTemp: 10,
-    doubleBelowTemp: -10, nightGuardEnabled: false, nightBelowTemp: -25, nightHour: 3, lastTemp: null
-  }, s.weather || {});
+  s.weather = Object.assign({}, DEFAULT_WEATHER, s.weather || {});
+  if (!s.weather.city) { s.weather.city = "Скандинавские высоты"; s.weather.lat = 60.1997; s.weather.lon = 30.0061; }
   return s;
+}
+
+function weatherIcon(code, temp) {
+  if ([66,67,56,57].includes(code)) return "🧊";
+  if ([71,73,75,77,85,86].includes(code)) return "🌨";
+  if (temp !== null && temp >= 25) return "☀️";
+  return "❄️";
+}
+
+// Умный расчёт: сколько циклов и за сколько минут до посадки заводить авто сейчас
+function evaluateSmartPlan(configuredCycles) {
+  const w = state.weather;
+  const temp = liveMeteo ? liveMeteo.temp : w.lastTemp;
+  const appT = liveMeteo ? liveMeteo.appTemp : w.lastAppTemp;
+  const code = liveMeteo ? liveMeteo.wCode : (w.lastWCode || 0);
+  const snow = liveMeteo ? liveMeteo.snow : 0;
+
+  if (configuredCycles === 1) return { cycles: 1, leadMin: 11, reason: "фиксир. 10 мин" };
+  if (configuredCycles === 2) return { cycles: 2, leadMin: 22, reason: "фиксир. 20 мин" };
+
+  if (temp === null || temp === undefined) return { cycles: 1, leadMin: 11, reason: "по умолчанию 10 мин" };
+  if (w.coolSummerEnabled && temp >= (w.coolAboveTemp || 25)) {
+    return { cycles: 1, leadMin: 11, reason: `☀️ жара +${temp}°C → охлаждение` };
+  }
+  if (w.skipWarmEnabled && temp > w.skipAboveTemp) {
+    return { cycles: 0, leadMin: 0, reason: `🌤 тепло +${temp}°C → пропуск` };
+  }
+  if (temp <= w.doubleBelowTemp) {
+    return { cycles: 2, leadMin: 22, reason: `❄️ мороз ${temp}°C → 2×10 мин` };
+  }
+  if (w.boostOnSnowIce && temp <= 1.0 && (SNOW_ICE_CODES.has(code) || snow >= 0.05)) {
+    return { cycles: 2, leadMin: 22, reason: `🌨 снег/гололёд (${temp}°C) → 2×10 мин` };
+  }
+  if (w.useWindChill && appT !== null && appT !== undefined && appT <= (w.doubleBelowTemp - 2)) {
+    return { cycles: 2, leadMin: 22, reason: `🌬 ветер (ощущ. ${appT}°C) → 2×10 мин` };
+  }
+  return { cycles: 1, leadMin: 11, reason: `⏱ ${temp > 0 ? "+" : ""}${temp}°C → 10 мин` };
 }
 
 async function refreshWeather() {
   const w = state.weather;
   if (!w || (!w.lat && !w.lon)) return;
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m&timezone=auto`);
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,apparent_temperature,wind_speed_10m,snowfall,weather_code&wind_speed_unit=ms&timezone=auto`);
     if (r.ok) {
-      const j = await r.json();
-      liveTemp = j.current.temperature_2m;
+      const c = (await r.json()).current;
+      liveMeteo = {
+        temp: Math.round(c.temperature_2m * 10) / 10,
+        appTemp: Math.round(c.apparent_temperature * 10) / 10,
+        wind: Math.round(c.wind_speed_10m * 10) / 10,
+        snow: c.snowfall || 0,
+        wCode: c.weather_code || 0
+      };
       renderUI();
     }
   } catch (_) {}
+}
+
+function setSkandiPreset() {
+  state.weather.city = "Скандинавские высоты";
+  state.weather.lat = 60.1997;
+  state.weather.lon = 30.0061;
+  document.getElementById("cityQuery").value = "Скандинавские высоты";
+  document.getElementById("cityResults").innerHTML = `<div style="font-size:12px;color:var(--green);margin-bottom:6px">✓ Точные координаты 60.1997, 30.0061 выбраны (нажмите Сохранить внизу)</div>`;
 }
 
 async function searchCity() {
@@ -310,29 +382,30 @@ async function searchCity() {
   try {
     const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=ru&format=json`);
     const j = await r.json();
-    if (!j.results || !j.results.length) { box.innerHTML = `<div style="font-size:12px;color:#ff8585">Город не найден</div>`; return; }
+    if (!j.results || !j.results.length) { box.innerHTML = `<div style="font-size:12px;color:#ff8585">Не найдено (для КП нажмите кнопку 🏠 Дом)</div>`; return; }
     box.innerHTML = "";
     j.results.forEach(item => {
       const d = document.createElement("div");
       d.className = "city-res";
-      d.textContent = `📍 ${item.name}${item.admin1 ? ", " + item.admin1 : ""} (${item.country || ""})`;
+      d.textContent = `📍 ${item.name}${item.admin1 ? ", " + item.admin1 : ""}`;
       d.onclick = () => {
-        state.weather.city = item.name;
-        state.weather.lat = item.latitude;
-        state.weather.lon = item.longitude;
+        state.weather.city = item.name; state.weather.lat = item.latitude; state.weather.lon = item.longitude;
         document.getElementById("cityQuery").value = item.name;
-        box.innerHTML = `<div style="font-size:12px;color:var(--green);margin-bottom:6px">✓ Выбран: ${item.name} (нажмите Сохранить внизу)</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--green);margin-bottom:6px">✓ Выбран: ${item.name}</div>`;
       };
       box.appendChild(d);
     });
-  } catch (e) { box.innerHTML = "Ошибка поиска"; }
+  } catch (_) { box.innerHTML = "Ошибка поиска"; }
 }
 
 function saveWeatherSettings() {
   pushCloud(s => {
     s.weather.doubleBelowTemp = Number(document.getElementById("wDoubleBelow").value);
     s.weather.skipAboveTemp = Number(document.getElementById("wSkipAbove").value);
+    s.weather.useWindChill = document.getElementById("wWindChill").checked;
+    s.weather.boostOnSnowIce = document.getElementById("wSnowBoost").checked;
     s.weather.skipWarmEnabled = document.getElementById("wSkipEnable").checked;
+    s.weather.coolSummerEnabled = document.getElementById("wSummerCool").checked;
     s.weather.nightGuardEnabled = document.getElementById("wNightEnable").checked;
     s.weather.nightBelowTemp = Number(document.getElementById("wNightBelow").value);
     s.weather.nightHour = Number(document.getElementById("wNightHour").value);
@@ -344,10 +417,13 @@ function saveWeatherSettings() {
 
 function syncFrostInputs() {
   const w = state.weather;
-  document.getElementById("cityQuery").value = w.city || "";
+  document.getElementById("cityQuery").value = w.city || "Скандинавские высоты";
   document.getElementById("wDoubleBelow").value = w.doubleBelowTemp;
   document.getElementById("wSkipAbove").value = w.skipAboveTemp;
+  document.getElementById("wWindChill").checked = w.useWindChill !== false;
+  document.getElementById("wSnowBoost").checked = w.boostOnSnowIce !== false;
   document.getElementById("wSkipEnable").checked = !!w.skipWarmEnabled;
+  document.getElementById("wSummerCool").checked = w.coolSummerEnabled !== false;
   document.getElementById("wNightEnable").checked = !!w.nightGuardEnabled;
   document.getElementById("wNightBelow").value = w.nightBelowTemp;
   document.getElementById("wNightHour").value = w.nightHour;
@@ -372,7 +448,7 @@ async function loadCloud() {
     const j = await r.json();
     state = normalizeState(JSON.parse(j.files["tenet_schedule.json"].content));
     syncFrostInputs();
-    if (liveTemp === null && state.weather.city) refreshWeather();
+    if (!liveMeteo) refreshWeather();
     renderUI();
   } catch (e) {
     document.getElementById("nextCountdown").textContent = "Ошибка связи: " + e.message;
@@ -394,7 +470,6 @@ async function pushCloud(mutatorFn) {
       state.lastSeenUnix = remote.lastSeenUnix || state.lastSeenUnix;
       state.activeWarmup = remote.activeWarmup || "";
       state.history = remote.history;
-      if (remote.weather && remote.weather.lastTemp !== null) state.weather.lastTemp = remote.weather.lastTemp;
     }
     mutatorFn(state);
     state.timers.sort((a,b) => (a.hour*60 + a.minute) - (b.hour*60 + b.minute));
@@ -408,41 +483,43 @@ async function pushCloud(mutatorFn) {
   } catch (e) { alert("Ошибка сохранения: " + e.message); }
 }
 
-function describeAutoDecision(temp) {
-  const w = state.weather;
-  if (temp === null || temp === undefined) return "❄️ Авто";
-  if (w.skipWarmEnabled && temp > w.skipAboveTemp) return `❄️ Авто (сейчас пропуск >+${w.skipAboveTemp}°C)`;
-  if (temp <= w.doubleBelowTemp) return `❄️ Авто (сейчас 🔥 20 мин)`;
-  return `❄️ Авто (сейчас ⏱ 10 мин)`;
-}
-
 function computeNextLocal() {
   if (state.pauseAll) return "⏸ Все автозапуски на паузе (режим отпуска)";
   const now = new Date();
-  let best = null, bestTimer = null;
+  let bestStart = null, bestDep = null, bestPlan = null, isDepMode = false;
 
   for (const t of state.timers) {
     if (!t.isEnabled) continue;
-    let cand = null;
+    const plan = evaluateSmartPlan(t.cycles);
+    const lead = (t.timeMode === "DEPARTURE") ? (plan.leadMin || 11) : 0;
+
+    let candTarget = null;
     if (t.type === "SPECIFIC_DATE") {
       const dt = new Date(t.year, t.month - 1, t.dayOfMonth, t.hour, t.minute, 0);
-      if (dt > now && fmtDateKey(dt) !== state.skipDate) cand = dt;
+      if (dt > now && fmtDateKey(dt) !== state.skipDate) candTarget = dt;
     } else {
       for (let off = 0; off <= 14; off++) {
         const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off, t.hour, t.minute, 0);
         const effIso = getEffectiveIsoDay(dt, t.useRuCalendar !== false);
-        if (t.daysOfWeek.includes(effIso) && dt > now && fmtDateKey(dt) !== state.skipDate) { cand = dt; break; }
+        if (t.daysOfWeek.includes(effIso) && dt > now && fmtDateKey(dt) !== state.skipDate) { candTarget = dt; break; }
       }
     }
-    if (cand && (!best || cand < best)) { best = cand; bestTimer = t; }
+    if (candTarget) {
+      const stTime = new Date(candTarget.getTime() - lead * 60000);
+      const cmp = stTime > now ? stTime : candTarget;
+      if (!bestStart || cmp < bestStart) {
+        bestStart = stTime; bestDep = candTarget; bestPlan = plan; isDepMode = (t.timeMode === "DEPARTURE");
+      }
+    }
   }
-  if (!best) return "Нет активных запусков в расписании";
-  const diffMin = Math.max(1, Math.round((best - now) / 60000));
-  const hrs = Math.floor(diffMin / 60), mins = diffMin % 60;
-  const left = hrs > 0 ? `${hrs} ч ${mins} мин` : `${mins} мин`;
-  const shownTemp = liveTemp !== null ? liveTemp : state.weather.lastTemp;
-  const modeTxt = bestTimer.cycles === 0 ? describeAutoDecision(shownTemp) : (bestTimer.cycles >= 2 ? "🔥 20 мин" : "⏱ 10 мин");
-  return `След. старт через ${left} (${pad(best.getDate())}.${pad(best.getMonth()+1)} в ${pad(best.getHours())}:${pad(best.getMinutes())} • ${modeTxt})`;
+  if (!bestDep) return "Нет активных выездов в расписании";
+  const stStr = `${pad(bestStart.getHours())}:${pad(bestStart.getMinutes())}`;
+  const depStr = `${pad(bestDep.getDate())}.${pad(bestDep.getMonth()+1)} в ${pad(bestDep.getHours())}:${pad(bestDep.getMinutes())}`;
+  if (isDepMode) {
+    if (bestPlan.cycles === 0) return `🚗 Выезд ${depStr} • ${bestPlan.reason}`;
+    return `🚗 Выезд ${depStr} → старт ДВС в ${stStr} (${bestPlan.reason})`;
+  }
+  return `🔑 Старт ДВС ${depStr} (${bestPlan.reason})`;
 }
 
 function renderUI() {
@@ -452,38 +529,37 @@ function renderUI() {
   badge.textContent = ageSec < 160 ? "🟢 ПК онлайн" : "🌙 ПК спит / ждёт";
 
   const wBadge = document.getElementById("weatherBadge");
-  const tVal = liveTemp !== null ? liveTemp : state.weather.lastTemp;
-  if (state.weather.city) {
-    const tStr = (tVal !== null && tVal !== undefined) ? `${tVal > 0 ? "+" : ""}${Math.round(tVal * 10)/10}°C` : "...";
-    wBadge.textContent = `❄️ ${tStr} • ${state.weather.city}`;
+  const tVal = liveMeteo ? liveMeteo.temp : state.weather.lastTemp;
+  const appVal = liveMeteo ? liveMeteo.appTemp : state.weather.lastAppTemp;
+  const wCode = liveMeteo ? liveMeteo.wCode : (state.weather.lastWCode || 0);
+  const ico = weatherIcon(wCode, tVal);
+  if (tVal !== null && tVal !== undefined) {
+    const sign = tVal > 0 ? "+" : "";
+    const feel = (appVal !== null && appVal !== undefined && Math.abs(appVal - tVal) >= 2) ? ` (ощущ. ${appVal > 0 ? "+" : ""}${appVal}°)` : "";
+    wBadge.textContent = `${ico} ${sign}${tVal}°C${feel} • ${state.weather.city}`;
   } else {
-    wBadge.textContent = "❄️ Выбрать город";
+    wBadge.textContent = `❄️ ${state.weather.city}`;
   }
 
-  // Информер календаря РФ на сегодня/завтра
   const calBox = document.getElementById("calNotice");
   const tmrKey = tomorrowStr();
   if (RU_HOLIDAY_WEEKDAYS.has(tmrKey)) {
-    calBox.textContent = `📅 Завтра (${tmrKey.slice(8)}.${tmrKey.slice(5,7)}) официальный выходной РФ — будние старты отдыхают`;
+    calBox.textContent = `📅 Завтра (${tmrKey.slice(8)}.${tmrKey.slice(5,7)}) гос. выходной РФ — будние выезды отдыхают`;
     calBox.classList.remove("hidden");
   } else if (RU_WORK_SATURDAYS.has(tmrKey)) {
-    calBox.textContent = `📅 Завтра (${tmrKey.slice(8)}.${tmrKey.slice(5,7)}) рабочая суббота РФ — сработает график Пятницы`;
+    calBox.textContent = `📅 Завтра (${tmrKey.slice(8)}.${tmrKey.slice(5,7)}) рабочая суббота РФ — график Пятницы`;
     calBox.classList.remove("hidden");
-  } else {
-    calBox.classList.add("hidden");
-  }
+  } else calBox.classList.add("hidden");
 
   document.getElementById("nextCountdown").textContent = computeNextLocal();
   let extra = "";
-  if (state.manualAction.startsWith("START_")) extra = " • ⏳ Команда старта отправлена ПК...";
-  if (state.manualAction === "STOP_ENGINE") extra = " • ⏳ Команда остановки отправлена ПК...";
+  if (state.manualAction.startsWith("START_")) extra = " • ⏳ Команда старта отправлена...";
+  if (state.manualAction === "STOP_ENGINE") extra = " • ⏳ Команда стоп отправлена...";
   document.getElementById("lastResultTxt").textContent = `${state.lastResult || "—"}${extra}`;
 
   const wb = document.getElementById("warmupBox");
-  if (state.activeWarmup) {
-    wb.classList.remove("hidden");
-    document.getElementById("warmupTxt").textContent = state.activeWarmup;
-  } else wb.classList.add("hidden");
+  if (state.activeWarmup) { wb.classList.remove("hidden"); document.getElementById("warmupTxt").textContent = state.activeWarmup; }
+  else wb.classList.add("hidden");
 
   const skipBtn = document.getElementById("skipBtn");
   const isSkip = state.skipDate === tmrKey;
@@ -505,20 +581,35 @@ function renderUI() {
       ? dayNames.filter(([n]) => tm.daysOfWeek.includes(n)).map(([,l]) => l).join(", ")
       : `Разовый: ${pad(tm.dayOfMonth)}.${pad(tm.month)}.${tm.year}`;
     const cBadge = tm.cycles === 0
-      ? `<span class="badge-auto">❄️ Авто</span>`
+      ? `<span class="badge-auto">🧠 Авто</span>`
       : (tm.cycles >= 2 ? `<span class="badge-20">🔥 20 мин</span>` : `<span class="badge-10">⏱ 10 мин</span>`);
     const rfBadge = (tm.type === "WEEKLY" && tm.useRuCalendar !== false) ? `<span class="badge-rf">📅 РФ</span>` : "";
+    const isDep = tm.timeMode === "DEPARTURE";
+    const modeTitle = isDep ? `🚗 Выезд ${pad(tm.hour)}:${pad(tm.minute)}` : `🔑 Пуск ${pad(tm.hour)}:${pad(tm.minute)}`;
+
+    let calcLine = "";
+    if (isDep) {
+      const plan = evaluateSmartPlan(tm.cycles);
+      if (plan.cycles === 0) {
+        calcLine = `<div class="calc-sub">Сейчас: ${plan.reason}</div>`;
+      } else {
+        const totMin = (tm.hour * 60 + tm.minute - plan.leadMin + 1440) % 1440;
+        const sh = Math.floor(totMin / 60), sm = totMin % 60;
+        calcLine = `<div class="calc-sub">↳ Старт ДВС сам в ${pad(sh)}:${pad(sm)} (${plan.reason})</div>`;
+      }
+    }
 
     const card = document.createElement("div");
     card.className = "card timer-card" + (!tm.isEnabled || state.pauseAll ? " disabled" : "");
     card.innerHTML = `
       <div class="edit-zone" style="flex:1">
         <div class="time-line">
-          <span class="time-big">${pad(tm.hour)}:${pad(tm.minute)}</span>
+          <span class="time-big">${modeTitle}</span>
           ${cBadge} ${rfBadge}
         </div>
         ${tm.label ? `<div class="timer-label">${tm.label}</div>` : ""}
-        <div class="time-sub">${sub} • ✏️ изм.</div>
+        ${calcLine}
+        <div class="time-sub">${sub} • ✏️ настроить</div>
       </div>
       <div style="display:flex;align-items:center">
         <label class="switch">
@@ -533,7 +624,7 @@ function renderUI() {
       pushCloud(s => { const x = s.timers.find(i => i.id === tm.id); if (x) x.isEnabled = e.target.checked; });
     };
     card.querySelector(".btn-del").onclick = () => {
-      if (confirm(`Удалить будильник ${pad(tm.hour)}:${pad(tm.minute)}?`)) {
+      if (confirm(`Удалить ${pad(tm.hour)}:${pad(tm.minute)}?`)) {
         pushCloud(s => { s.timers = s.timers.filter(i => i.id !== tm.id); });
       }
     };
@@ -555,6 +646,12 @@ function renderDayChips() {
 
 function presetDays(arr) { selectedDays = new Set(arr); renderDayChips(); }
 
+function setEdTimeMode(m) {
+  edTimeMode = m;
+  document.getElementById("modeDep").className = m === "DEPARTURE" ? "active" : "";
+  document.getElementById("modeStart").className = m === "START" ? "active" : "";
+}
+
 function setEdType(tp) {
   edType = tp;
   document.getElementById("tabWeekly").className = tp === "WEEKLY" ? "active" : "";
@@ -572,24 +669,26 @@ function openEditor(tm) {
   document.getElementById("editorCard").classList.remove("hidden");
   if (!tm) {
     editingId = null;
-    document.getElementById("editorTitle").textContent = "Новый будильник";
+    document.getElementById("editorTitle").textContent = "Новое время посадки в авто";
     document.getElementById("edLabel").value = "";
-    document.getElementById("edTime").value = "07:00";
+    document.getElementById("edTime").value = "07:20";
     document.getElementById("edDate").valueAsDate = new Date();
     document.getElementById("edRuCal").checked = true;
     selectedDays = new Set([1,2,3,4,5]);
+    setEdTimeMode("DEPARTURE");
     setEdType("WEEKLY");
     setEdCycles(0);
   } else {
     editingId = tm.id;
-    document.getElementById("editorTitle").textContent = `Изменить ${pad(tm.hour)}:${pad(tm.minute)}`;
+    document.getElementById("editorTitle").textContent = `Настройка ${pad(tm.hour)}:${pad(tm.minute)}`;
     document.getElementById("edLabel").value = tm.label || "";
     document.getElementById("edTime").value = `${pad(tm.hour)}:${pad(tm.minute)}`;
     document.getElementById("edDate").value = `${tm.year}-${pad(tm.month)}-${pad(tm.dayOfMonth)}`;
     document.getElementById("edRuCal").checked = tm.useRuCalendar !== false;
     selectedDays = new Set(tm.daysOfWeek || [1,2,3,4,5]);
+    setEdTimeMode(tm.timeMode || "DEPARTURE");
     setEdType(tm.type || "WEEKLY");
-    setEdCycles(tm.cycles !== undefined ? tm.cycles : 1);
+    setEdCycles(tm.cycles !== undefined ? tm.cycles : 0);
   }
   renderDayChips();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -611,8 +710,9 @@ function saveEditor() {
   pushCloud(s => {
     const obj = {
       id: editingId || crypto.randomUUID(),
-      label: lbl, hour: h, minute: m, cycles: edCycles, useRuCalendar: useRu,
-      isEnabled: true, type: edType, daysOfWeek: Array.from(selectedDays), year: y, month: mo, dayOfMonth: d
+      label: lbl, timeMode: edTimeMode, hour: h, minute: m, cycles: edCycles,
+      useRuCalendar: useRu, isEnabled: true, type: edType,
+      daysOfWeek: Array.from(selectedDays), year: y, month: mo, dayOfMonth: d
     };
     const idx = s.timers.findIndex(x => x.id === editingId);
     if (idx >= 0) s.timers[idx] = obj; else s.timers.push(obj);
@@ -620,14 +720,14 @@ function saveEditor() {
   closeEditor();
 }
 
-function quickTimer(minsFromNow) {
+function quickDeparture(minsFromNow) {
   const dt = new Date(Date.now() + minsFromNow * 60000);
   pushCloud(s => {
     s.timers.push({
-      id: crypto.randomUUID(), label: `Быстрый старт (+${minsFromNow}м)`,
-      hour: dt.getHours(), minute: dt.getMinutes(), cycles: 0, useRuCalendar: false,
-      isEnabled: true, type: "SPECIFIC_DATE", daysOfWeek: [],
-      year: dt.getFullYear(), month: dt.getMonth() + 1, dayOfMonth: dt.getDate()
+      id: crypto.randomUUID(), label: `Выхожу через ${minsFromNow} мин`,
+      timeMode: "DEPARTURE", hour: dt.getHours(), minute: dt.getMinutes(),
+      cycles: 0, useRuCalendar: false, isEnabled: true, type: "SPECIFIC_DATE",
+      daysOfWeek: [], year: dt.getFullYear(), month: dt.getMonth() + 1, dayOfMonth: dt.getDate()
     });
   });
 }
