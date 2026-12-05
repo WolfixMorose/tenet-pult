@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141416">
+<title>TENET Пульт</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 16px; background: #141416; color: #f3f3f5; max-width: 520px; margin-inline: auto; }
+  h1 { font-size: 22px; margin: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .card { background: #202024; border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #2e2e34; }
+  .status { font-size: 14px; color: #c9c9d1; line-height: 1.45; margin-bottom: 10px; }
+  .row { display: flex; gap: 8px; }
+  button { border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  button:active { transform: scale(0.97); }
+  .btn-main { background: #b7a086; color: #141416; flex: 1; }
+  .btn-sec { background: #2d2d35; color: #f3f3f5; flex: 1; }
+  .btn-red { background: #c93b3b; color: #fff; flex: 1; }
+  .btn-del { background: transparent; color: #ff6b6b; padding: 8px; }
+  input[type="text"], input[type="password"], input[type="time"], input[type="date"] {
+    width: 100%; background: #141416; color: #fff; border: 1px solid #3a3a44; border-radius: 10px; padding: 11px; font-size: 16px; margin-bottom: 10px;
+  }
+  .days { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 12px; }
+  .day-chip { flex: 1; text-align: center; padding: 9px 0; border-radius: 10px; background: #141416; border: 1px solid #3a3a44; font-size: 13px; cursor: pointer; }
+  .day-chip.active { background: #b7a086; color: #141416; border-color: #b7a086; font-weight: 700; }
+  .timer-item { display: flex; justify-content: space-between; align-items: center; }
+  .time-big { font-size: 30px; font-weight: 700; letter-spacing: 0.5px; }
+  .time-sub { font-size: 13px; color: #a5a5b0; margin-top: 2px; }
+  .switch { position: relative; width: 50px; height: 28px; display: inline-block; margin-inline: 10px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #3a3a44; border-radius: 28px; transition: 0.2s; }
+  .slider:before { content: ""; position: absolute; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  input:checked + .slider { background: #b7a086; }
+  input:checked + .slider:before { transform: translateX(22px); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>🚗 TENET T4L</h1>
+  <button class="btn-sec" style="flex:0" onclick="toggleId('setupCard')">⚙️ Связь</button>
+</div>
+
+<div class="card">
+  <div class="status" id="statusBox">Загрузка статуса...</div>
+  <div class="row">
+    <button class="btn-sec" onclick="loadCloud()">🔄 Обновить</button>
+    <button class="btn-red" onclick="triggerStartNow()">🚀 Завести сейчас</button>
+  </div>
+</div>
+
+<div class="card hidden" id="setupCard">
+  <div style="font-weight:700;margin-bottom:8px">Подключение к GitHub Gist</div>
+  <input type="text" id="gistId" placeholder="GIST_ID">
+  <input type="password" id="ghToken" placeholder="GITHUB_TOKEN (ghp_...)">
+  <button class="btn-main" style="width:100%" onclick="saveCreds()">Сохранить</button>
+</div>
+
+<div class="row" style="margin-bottom:12px">
+  <button class="btn-main" onclick="toggleId('weeklyForm')">+ По дням недели</button>
+  <button class="btn-main" onclick="toggleId('dateForm')">+ На дату и время</button>
+</div>
+
+<div class="card hidden" id="weeklyForm">
+  <div style="font-weight:700;margin-bottom:8px">Новый таймер по дням недели</div>
+  <input type="time" id="wTime" value="07:15">
+  <div class="days" id="daysRow"></div>
+  <button class="btn-main" style="width:100%" onclick="addWeekly()">Добавить будильник</button>
+</div>
+
+<div class="card hidden" id="dateForm">
+  <div style="font-weight:700;margin-bottom:8px">Разовый запуск на дату</div>
+  <input type="date" id="dDate">
+  <input type="time" id="dTime" value="07:15">
+  <button class="btn-main" style="width:100%" onclick="addSpecific()">Добавить на дату</button>
+</div>
+
+<div id="timersList"></div>
+
+<script>
+const dayNames = [[1,"Пн"],[2,"Вт"],[3,"Ср"],[4,"Чт"],[5,"Пт"],[6,"Сб"],[7,"Вс"]];
+let selectedDays = new Set([1,2,3,4,5]);
+let state = { startNow: false, pcStatus: "Нет связи", lastResult: "—", timers: [] };
+
+function renderDayChips() {
+  const box = document.getElementById("daysRow");
+  box.innerHTML = "";
+  dayNames.forEach(([n, lbl]) => {
+    const d = document.createElement("div");
+    d.className = "day-chip" + (selectedDays.has(n) ? " active" : "");
+    d.textContent = lbl;
+    d.onclick = () => { selectedDays.has(n) ? selectedDays.delete(n) : selectedDays.add(n); renderDayChips(); };
+    box.appendChild(d);
+  });
+}
+
+function toggleId(id) { document.getElementById(id).classList.toggle("hidden"); }
+
+function saveCreds() {
+  localStorage.setItem("tenet_gist", document.getElementById("gistId").value.trim());
+  localStorage.setItem("tenet_token", document.getElementById("ghToken").value.trim());
+  document.getElementById("setupCard").classList.add("hidden");
+  loadCloud();
+}
+
+async function loadCloud() {
+  const g = localStorage.getItem("tenet_gist") || "";
+  const t = localStorage.getItem("tenet_token") || "";
+  if (!g || !t) { document.getElementById("setupCard").classList.remove("hidden"); return; }
+  try {
+    const r = await fetch(`https://api.github.com/gists/${g}`, {
+      headers: { "Authorization": `Bearer ${t}`, "Accept": "application/vnd.github+json" },
+      cache: "no-store"
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    state = JSON.parse(j.files["tenet_schedule.json"].content);
+    if (!state.timers) state.timers = [];
+    renderUI();
+  } catch (e) {
+    document.getElementById("statusBox").textContent = "Ошибка связи: " + e.message;
+  }
+}
+
+async function pushCloud(newState) {
+  const g = localStorage.getItem("tenet_gist") || "";
+  const t = localStorage.getItem("tenet_token") || "";
+  newState.timers.sort((a,b) => (a.hour*60+a.minute) - (b.hour*60+b.minute));
+  state = newState;
+  renderUI();
+  try {
+    const freshResp = await fetch(`https://api.github.com/gists/${g}`, {
+      headers: { "Authorization": `Bearer ${t}` }, cache: "no-store"
+    });
+    if (freshResp.ok) {
+      const fj = JSON.parse((await freshResp.json()).files["tenet_schedule.json"].content);
+      state.pcStatus = fj.pcStatus || state.pcStatus;
+      state.lastResult = fj.lastResult || state.lastResult;
+    }
+    await fetch(`https://api.github.com/gists/${g}`, {
+      method: "PATCH",
+      headers: { "Authorization": `Bearer ${t}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ files: { "tenet_schedule.json": { content: JSON.stringify(state, null, 2) } } })
+    });
+    renderUI();
+  } catch (e) { alert("Ошибка отправки: " + e.message); }
+}
+
+function renderUI() {
+  document.getElementById("statusBox").innerHTML =
+    `<b>${state.pcStatus || "Ожидание ПК..."}</b><br>Последний итог: ${state.lastResult || "—"}` +
+    (state.startNow ? `<br><span style="color:#ffb74d">⏳ Команда «Завести сейчас» ждёт ПК (до 1 мин)...</span>` : "");
+
+  const list = document.getElementById("timersList");
+  list.innerHTML = "";
+  state.timers.forEach(tm => {
+    const pad = n => String(n).padStart(2, "0");
+    const sub = tm.type === "WEEKLY"
+      ? dayNames.filter(([n]) => tm.daysOfWeek.includes(n)).map(([,l]) => l).join(", ")
+      : `Дата: ${pad(tm.dayOfMonth)}.${pad(tm.month)}.${tm.year} (разовый)`;
+
+    const card = document.createElement("div");
+    card.className = "card timer-item";
+    card.innerHTML = `
+      <div>
+        <div class="time-big">${pad(tm.hour)}:${pad(tm.minute)}</div>
+        <div class="time-sub">${sub}</div>
+      </div>
+      <div style="display:flex;align-items:center">
+        <label class="switch">
+          <input type="checkbox" ${tm.isEnabled ? "checked" : ""}>
+          <span class="slider"></span>
+        </label>
+        <button class="btn-del">✕</button>
+      </div>`;
+    card.querySelector("input").onchange = (e) => {
+      tm.isEnabled = e.target.checked; pushCloud(state);
+    };
+    card.querySelector(".btn-del").onclick = () => {
+      state.timers = state.timers.filter(x => x.id !== tm.id); pushCloud(state);
+    };
+    list.appendChild(card);
+  });
+}
+
+function addWeekly() {
+  if (!selectedDays.size) return alert("Выберите хотя бы один день!");
+  const [h, m] = document.getElementById("wTime").value.split(":").map(Number);
+  state.timers.push({
+    id: crypto.randomUUID(), hour: h, minute: m, isEnabled: true,
+    type: "WEEKLY", daysOfWeek: Array.from(selectedDays), year: 2026, month: 12, dayOfMonth: 1
+  });
+  document.getElementById("weeklyForm").classList.add("hidden");
+  pushCloud(state);
+}
+
+function addSpecific() {
+  const dv = document.getElementById("dDate").value;
+  if (!dv) return alert("Выберите дату!");
+  const [y, mo, d] = dv.split("-").map(Number);
+  const [h, m] = document.getElementById("dTime").value.split(":").map(Number);
+  state.timers.push({
+    id: crypto.randomUUID(), hour: h, minute: m, isEnabled: true,
+    type: "SPECIFIC_DATE", daysOfWeek: [], year: y, month: mo, dayOfMonth: d
+  });
+  document.getElementById("dateForm").classList.add("hidden");
+  pushCloud(state);
+}
+
+function triggerStartNow() {
+  if (confirm("Запустить двигатель TENET T4L сейчас через домашний ПК?")) {
+    state.startNow = true; pushCloud(state);
+  }
+}
+
+document.getElementById("gistId").value = localStorage.getItem("tenet_gist") || "";
+document.getElementById("ghToken").value = localStorage.getItem("tenet_token") || "";
+document.getElementById("dDate").valueAsDate = new Date();
+renderDayChips();
+loadCloud();
+</script>
+</body>
+</html>
