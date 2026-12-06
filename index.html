@@ -153,7 +153,7 @@
       <canvas id="fxCanvas"></canvas>
       <div class="status-chips">
         <span id="onlineBadge" class="pill pill-slp">⏳ Связь...</span>
-        <span id="healthBadge" class="pill" style="color:var(--gold-hi)">🛡 V11 Self-Heal</span>
+        <span id="healthBadge" class="pill" style="color:var(--gold-hi);cursor:pointer" onclick="toggleId('healCard')" title="Показать журнал самодиагностики">🔧 Исправлений: 0 ▾</span>
         <span id="lockBadge" class="pill">🔒 Заперта</span>
       </div>
       <div class="car-wrap" id="carWrap">
@@ -163,6 +163,15 @@
         <div class="drl drl-far"></div>
         <div class="drl drl-near"></div>
       </div>
+    </div>
+
+    <div class="card hidden" id="healCard">
+      <div class="sec-head">
+        <span class="sec-label">🔧 Самодиагностика ПК-сервера и эмулятора</span>
+        <span style="cursor:pointer;color:var(--muted)" onclick="toggleId('healCard')">✕ Скрыть</span>
+      </div>
+      <div id="healMeta" style="font-size:11.5px;color:var(--gold-hi);margin-bottom:6px"></div>
+      <div id="healList" style="font-size:12px;color:#d0d5e2">За текущую сессию сбоев не было</div>
     </div>
 
     <div class="hud-grid">
@@ -348,7 +357,7 @@
     </div>
 
     <div class="card hidden" id="histCard">
-      <div class="sec-head"><span class="sec-label">📜 Журнал автопилота V11</span><span style="cursor:pointer" onclick="toggleId('histCard')">✕</span></div>
+      <div class="sec-head"><span class="sec-label">📜 История запусков и команд</span><span style="cursor:pointer" onclick="toggleId('histCard')">✕</span></div>
       <div id="histList">Записей пока нет</div>
     </div>
 
@@ -519,9 +528,13 @@ function renderSmartAdvisors(curT){
 function renderUI(){
   const age = state.lastSeenUnix ? (Date.now()/1000 - state.lastSeenUnix) : 999999;
   const ob = document.getElementById("onlineBadge");
-  ob.className = "pill " + (age<160 ? "pill-on" : "pill-slp");
-  ob.textContent = age<160 ? `🟢 ${state.pcStatus||"Автопилот V11"}` : "🌙 ПК спит / ждёт";
-  document.getElementById("healthBadge").textContent = `🛡 Лечений: ${state.health?(state.health.selfRepairs||0):0}`;
+  ob.className = "pill " + (age<900 ? "pill-on" : "pill-slp");
+  ob.textContent = age<900 ? `🟢 ${state.pcStatus||"ПК на связи"}` : "🌙 ПК спит / ждёт";
+    const hObj = state.health || {};
+  document.getElementById("healthBadge").textContent = `🔧 Исправлений: ${hObj.selfRepairs||0} ▾`;
+  document.getElementById("healMeta").textContent = `Аптайм службы ПК: ${hObj.uptimeHours??0} ч. • Текущий статус: ${hObj.lastHeal||"Штатно"}`;
+  const hLogs = Array.isArray(hObj.log) ? hObj.log : (hObj.log ? [hObj.log] : []);
+  document.getElementById("healList").innerHTML = hLogs.length ? hLogs.map(x=>`<div class="hist-item">${x}</div>`).join("") : "Сбоев эмулятора не зафиксировано — всё работает штатно";
 
   const tel = state.telemetry, fp = tel.fuelPct??67, lit = Math.round(51*fp/10)/10, toFull = Math.max(0,Math.round((51-lit)*10)/10);
   const price = parseFloat(localStorage.getItem("tenet_price")||"61.5"), rubFull = Math.round(toFull*price), rubKm = Math.round((tel.avgCons??9.9)*price)/100;
