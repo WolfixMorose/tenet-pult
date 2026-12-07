@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05060a">
-<title>TENET T4L Active • V15 Eco-Engineer Flagship</title>
+<title>TENET T4L Active • V16 Drive-Mode Flagship</title>
 <style>
 :root{--bg:#05060a;--glass:rgba(16,19,28,0.86);--card2:#0d1019;--border:rgba(255,255,255,0.085);--spec:inset 0 1px 0 rgba(255,255,255,0.11);--gold:#ceb28f;--gold-hi:#f2dac0;--gold-dim:rgba(206,178,143,0.16);--blue:#5eb0ff;--blue-dim:rgba(94,176,255,0.15);--red:#e5484d;--amber:#ff9a47;--green:#3dd68c;--text:#f5f7fb;--muted:#8b93a8}
 *{box-sizing:border-box;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -150,7 +150,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
 
 <div class="topbar">
   <div class="brand">
-    <span class="badge-t4l">T4L • V15</span>
+    <span class="badge-t4l">T4L • V16</span>
     <div>
       <div class="brand-title">TENET T4L Active</div>
       <div class="brand-sub">SQRE4T15C (147 л.с.) • 6DCT 626DHA • Монте-Карло 1–20м</div>
@@ -418,6 +418,19 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
           <span class="eco-score" id="ecoScoreBadge">Эко-индекс: —/100</span>
         </div>
         <div id="ecoHintBox" class="hbox hidden"></div>
+
+        <div id="driveModeBar" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;margin-bottom:4px">
+            <span style="color:var(--muted);font-weight:700">🎛 Режим движения T4L (влияет на все расчёты):</span>
+            <span id="dmRecBadge" style="color:var(--green);font-weight:800">Совет: ⚖️ Стандарт</span>
+          </div>
+          <div class="seg" style="margin-bottom:5px">
+            <div id="dmECO" onclick="setDriveMode('ECO')">🌱 Эко</div>
+            <div id="dmSTD" class="active" onclick="setDriveMode('STD')">⚖️ Стандарт</div>
+            <div id="dmSPORT" onclick="setDriveMode('SPORT')">🏎 Спорт</div>
+          </div>
+          <div id="dmLiveNote" class="eco-rule" style="margin-bottom:0"></div>
+        </div>
 
         <!-- Живой физический график BSFC + аэродинамика TENET T4L -->
         <div class="eco-svg-wrap">
@@ -963,10 +976,10 @@ function setTripKm(km){document.getElementById("tripKmInp").value=km;renderTripC
 function renderTripCalc(){
   const km=Math.max(1,Number(document.getElementById("tripKmInp").value||85));
   const mc=lastMc||solveMonteCarlo(null),aeroK=1+Math.max(-0.03,Math.min(0.14,(mc.rhoAir-1.204)*0.45));
-  const tel=state.telemetry,cons=(tel.avgCons??9.9)*aeroK,fp=tel.fuelPct??67,curL=51*fp/100;
+  const dmK=driveMode==="ECO"?0.965:(driveMode==="SPORT"?1.11:1.0),dmName=driveMode==="ECO"?"🌱ЭКО":(driveMode==="SPORT"?"🏎СПОРТ":"⚖️СТД");const tel=state.telemetry,cons=(tel.avgCons??9.9)*aeroK*dmK,fp=tel.fuelPct??67,curL=51*fp/100;
   const price=parseFloat(localStorage.getItem("tenet_price")||"61.5");
   const needL=Math.round((km*cons/100+mc.fuelL)*10)/10,cost=Math.round(needL*price),remL=curL-needL,remPct=Math.round(remL/51*100);
-  document.getElementById("tripCostHead").textContent=`≈ ${cost} ₽ (${needL} л)`;
+  document.getElementById("tripCostHead").textContent=`${dmName} • ≈ ${cost} ₽ (${needL} л)`;
   const el=document.getElementById("tripCalcOut");
   if(remPct<14)el.innerHTML=`<span style="color:var(--red);font-weight:700">⚠️ Финиш ${Math.max(0,remPct)}% (&lt;14% — T-Box заблокирует пуск!). Нужна АЗС!</span>`;
   else if(remPct<20)el.innerHTML=`<span style="color:var(--amber);font-weight:700">🟡 Финиш ~${remPct}% (${Math.max(0,remL).toFixed(1)} л) — зимний резерв насоса</span>`;
@@ -1291,6 +1304,13 @@ function setEcoTab(t){
   if(t==="sav")renderEcoSavings();
 }
 
+let driveMode = localStorage.getItem("tenet_drive_mode") || "STD";
+function setDriveMode(m){
+  driveMode = m; localStorage.setItem("tenet_drive_mode", m); vib(14);
+  renderUI();
+  toast(m==="ECO"?"🌱 Режим ЭКО (лёд / ровная трасса)":(m==="SPORT"?"🏎 Режим СПОРТ (обгоны, +11% расхода)":"⚖️ Режим СТАНДАРТ (лучший баланс)"));
+}
+
 function calcT4lSpeed(vKmh,rhoAir,pTire,season,headWind){
   const v=vKmh/3.6,m=1650,g=9.81,CxA=0.905;
   const crrBase=season==="SUMMER"?0.0112:(season==="STUD"?0.0138:0.0126);
@@ -1298,11 +1318,47 @@ function calcT4lSpeed(vKmh,rhoAir,pTire,season,headWind){
   const pRoll=(crr*m*g*v)/1000,vAir=Math.max(0,v+headWind);
   const pAero=(0.5*rhoAir*CxA*vAir*vAir*v)/1000;
   const pEng=(pRoll+pAero)/0.89+1.6;
-  const bsfc=245+(520/(pEng+2))+0.055*Math.pow(pEng-28,2);
+  // Учёт карты переключений и топливоподачи режимов ЭКО / СТАНДАРТ / СПОРТ
+  const modeBsfcK = driveMode==="ECO" ? (vKmh<75 ? 1.02 : 0.965) : (driveMode==="SPORT" ? 1.105 : 1.0);
+  const bsfc=(245+(520/(pEng+2))+0.055*Math.pow(pEng-28,2))*modeBsfcK;
   const lPerH=(pEng*bsfc/1000)/0.755;
   const l100=Math.round((lPerH/vKmh)*1000)/10;
-  const rpm=Math.round(vKmh*(vKmh>=68?22.5:27.5));
+  const gearK = driveMode==="SPORT" ? (vKmh>=105 ? 23.2 : 28.8) : (driveMode==="ECO" ? (vKmh>=58 ? 21.8 : 26.0) : (vKmh>=68 ? 22.5 : 27.5));
+  const rpm=Math.round(vKmh*gearK);
   return{v:vKmh,l100,rpm,kw:Math.round(pEng*10)/10};
+}
+
+function renderDriveModeAdvisor(mc){
+  ["ECO","STD","SPORT"].forEach(k=>{ const el=document.getElementById("dm"+k); if(el) el.className=(driveMode===k?"active":""); });
+  const odo = state.telemetry.odometerKm || 173;
+  const coldDct = mc.vDct0 > 85;
+  const icy = mc.hasGlaze || mc.tAir <= 0.5;
+  let rec = "STD", recTxt = "⚖️ Стандарт (оптимум)", note = "";
+  if(odo < 600 && icy){ rec = "ECO"; recTxt = "🌱 ЭКО во дворе → ⚖️ Стандарт на шоссе"; }
+  else if(icy){ rec = "STD"; recTxt = "🌱 ЭКО на льду → ⚖️ Стандарт на дороге"; }
+
+  document.getElementById("dmRecBadge").textContent = "Совет сейчас: " + recTxt;
+  const box = document.getElementById("dmLiveNote");
+  if(driveMode === "SPORT"){
+    if(odo < 1500){
+      box.className = "eco-rule prio";
+      box.innerHTML = `⚠️ <b>Обкатка (${odo}/1500 км):</b> режим <b>СПОРТ</b> нежелателен — держит высокие обороты (&gt;3200) и резко смыкает фрикционы 6DCT260. Переключите на <b>⚖️ Стандарт</b>!`;
+    } else if(coldDct){
+      box.className = "eco-rule prio";
+      box.innerHTML = `🧊 <b>Холодная КПП (${mc.vDct0} сСт):</b> включите <b>⚖️ Стандарт</b> до прогрева масла, а <b>🏎 Спорт</b> используйте только для быстрых обгонов (+11% расхода, сжимает интервал масла).`;
+    } else {
+      box.className = "eco-rule";
+      box.innerHTML = `🏎 <b>Активен СПОРТ:</b> быстрое смыкание 6DCT260 (меньше проскальзывания) и мгновенный буст, но расход выше на <b>+11%</b> (интервал масла 56000÷расход короче на ~600 км).`;
+    }
+  } else if(driveMode === "ECO"){
+    box.className = "eco-rule " + (icy ? "good" : "prio");
+    box.innerHTML = icy
+      ? `🌱 <b>ЭКО на скользком покрытии (${mc.tAir.toFixed(1)}°C):</b> отлично для мягкого старта без срыва шипов и ровного КАД 80–95 км/ч (-3.5% топлива). На горках Выборгского ш. и в городе переключайте на <b>⚖️ Стандарт</b>, чтобы не ехать внатяг &lt;1600 об/м!`
+      : `🌱 <b>ЭКО:</b> держите его только на ровной трассе 80–98 км/ч. В городе и подъёмах он душит турбину ниже полки 1750 об/м — там экономичнее и полезнее для ДВС <b>⚖️ Стандарт</b>!`;
+  } else {
+    box.className = "eco-rule good";
+    box.innerHTML = `⚖️ <b>СТАНДАРТ — лучший режим на 90% поездок:</b> держит SQRE4T15C в зоне полки <b>1750–2700 об/м</b> (минимум BSFC, нет езды внатяг, максимальный ресурс чугунного блока, турбины и мокрого 6DCT260).`;
+  }
 }
 
 function renderEcoSpeed(vSel){
@@ -1358,7 +1414,7 @@ function renderEcoSavings(){
   document.getElementById("ecoHabitsOut").innerHTML=`<b>Суммарный эффект при 15 000 км/год:</b><br>• Расход: <b>${cons} → ${newCons} л/100 км</b> (минус <b>${saveL100.toFixed(1)} л/100</b>)<br>• Экономия денег: <b style="color:var(--green)">~${yrRub.toLocaleString("ru-RU")} ₽/год</b> (~${yrLiters} л АИ-95)<br>• Продление жизни масла ДВС: <b>+${bonusKm.toLocaleString("ru-RU")} км</b> (с ${oldOilKm.toLocaleString("ru-RU")} до ${newOilKm.toLocaleString("ru-RU")} км)!`;
 }
 
-function renderEcoEngineer(mc){
+function renderEcoEngineer(mc){ renderDriveModeAdvisor(mc);
   renderEcoSpeed(document.getElementById("ecoSpdRange").value||90);
   const tel=state.telemetry,odo=tel.odometerKm||173,cons=tel.avgCons??9.9,fp=tel.fuelPct??67;
   const season=state.weather.tireSeason||localStorage.getItem("tenet_season")||"STUD";
