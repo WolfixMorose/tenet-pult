@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05060a">
-<title>TENET T4L Active • V14 Stochastic Flagship</title>
+<title>TENET T4L Active • V15 Eco-Engineer Flagship</title>
 <style>
 :root{--bg:#05060a;--glass:rgba(16,19,28,0.86);--card2:#0d1019;--border:rgba(255,255,255,0.085);--spec:inset 0 1px 0 rgba(255,255,255,0.11);--gold:#ceb28f;--gold-hi:#f2dac0;--gold-dim:rgba(206,178,143,0.16);--blue:#5eb0ff;--blue-dim:rgba(94,176,255,0.15);--red:#e5484d;--amber:#ff9a47;--green:#3dd68c;--text:#f5f7fb;--muted:#8b93a8}
 *{box-sizing:border-box;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -137,13 +137,20 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
 .modal-bg{position:fixed;inset:0;background:rgba(4,5,9,0.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:95;padding:16px}
 .modal-box{background:#141824;border:1px solid rgba(206,178,143,0.45);border-radius:20px;padding:18px;max-width:395px;width:100%}
 .hidden{display:none!important}
+.eco-score{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:800;background:rgba(61,214,140,0.14);border:1px solid rgba(61,214,140,0.42);color:var(--green)}
+.eco-svg-wrap{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:8px 9px;margin:7px 0}
+.eco-rule{background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:7px 9px;margin-bottom:6px;font-size:11.2px;line-height:1.42;color:#d6ddec}
+.eco-rule b{color:var(--gold-hi)}
+.eco-rule.prio{border-color:rgba(255,154,71,0.5);background:rgba(255,154,71,0.08)}
+.eco-rule.good{border-color:rgba(61,214,140,0.4);background:rgba(61,214,140,0.07)}
+.eco-sum{background:linear-gradient(135deg,rgba(61,214,140,0.14),rgba(206,178,143,0.12));border:1px solid rgba(61,214,140,0.42);border-radius:12px;padding:9px 11px;margin-top:7px;font-size:11.5px;line-height:1.45}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="brand">
-    <span class="badge-t4l">T4L • V14</span>
+    <span class="badge-t4l">T4L • V15</span>
     <div>
       <div class="brand-title">TENET T4L Active</div>
       <div class="brand-sub">SQRE4T15C (147 л.с.) • 6DCT 626DHA • Монте-Карло 1–20м</div>
@@ -152,7 +159,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
   <div class="icon-btns">
     <button class="icon-btn" id="fastModeBtn" onclick="toggleFastTap()" title="Пуск в 1 касание без подтверждения">⚡</button>
     <button class="icon-btn" onclick="loadCloud(true);refreshWeather();toast('Телеметрия синхронизирована')" title="Обновить">🔄</button>
-    <button class="icon-btn" onclick="openQuickPanel('gloveCard','tabMaint')" title="Сервисная книжка и OEM">📖</button>
+    <button class="icon-btn" onclick="openQuickPanel('ecoEngineerCard','tabMaint')" title="Эко-инженер: минимум расхода и максимум ресурса">🌿</button><button class="icon-btn" onclick="openQuickPanel('gloveCard','tabMaint')" title="Сервисная книжка и OEM">📖</button>
     <button class="icon-btn" onclick="openQuickPanel('frostCard','tabSched')" title="Настройки Монте-Карло и погоды">❄️</button>
     <button class="icon-btn" onclick="openQuickPanel('setupCard','tabLog')" title="Ключи и цена АИ-95">⚙️</button>
   </div>
@@ -220,7 +227,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
         <div class="mc-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.3px;gap:6px;flex-wrap:wrap">
             <span id="mcSummaryTxt" style="font-weight:800;color:#e4f0ff">🎯 Монте-Карло: расчёт...</span>
-            <span id="mcProbBadge" style="font-size:10.5px;color:var(--gold-hi);font-weight:700">P85</span>
+            <span style="display:flex;align-items:center;gap:5px"><span id="mcProbBadge" style="font-size:10.5px;color:var(--gold-hi);font-weight:700">P85</span><button class="chip-sm" style="padding:2px 6px;font-size:10px" onclick="precTouched=false;renderUI();toast('Сброшено на авто Монте-Карло')" title="Вернуть авто-минуту">↺</button></span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
             <input type="range" id="precMinRange" min="1" max="20" step="1" value="8" oninput="onPrecSlider(this.value)" style="flex:1">
@@ -405,6 +412,55 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
         </div>
       </div>
 
+      <div class="card" id="ecoEngineerCard">
+        <div class="sec-head">
+          <span class="sec-label">🏆 Эко-инженер & Ресурс T4L <span class="ibtn" onclick="showHint('eco')">ⓘ</span></span>
+          <span class="eco-score" id="ecoScoreBadge">Эко-индекс: —/100</span>
+        </div>
+        <div id="ecoHintBox" class="hbox hidden"></div>
+
+        <!-- Живой физический график BSFC + аэродинамика TENET T4L -->
+        <div class="eco-svg-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:4px;gap:6px;flex-wrap:wrap">
+            <span style="color:var(--muted);font-weight:700">🛣 Крейсерская скорость: <b id="ecoSpdVal" style="color:var(--gold-hi)">90 км/ч</b></span>
+            <span id="ecoSpdMeta" style="font-weight:800;color:var(--green)">7.2 л/100 • 2025 об/м</span>
+          </div>
+          <svg id="ecoSpdSvg" viewBox="0 0 320 104" style="width:100%;height:104px;display:block"></svg>
+          <input type="range" id="ecoSpdRange" min="60" max="150" step="5" value="90" oninput="renderEcoSpeed(this.value)">
+          <div id="ecoSpdSub" style="font-size:10.6px;color:var(--muted);line-height:1.36"></div>
+        </div>
+
+        <!-- 4 адаптивные вкладки инженерии эксплуатации -->
+        <div class="seg" style="margin-top:8px">
+          <div id="egNow" class="active" onclick="setEcoTab('now')">🔥 Сейчас</div>
+          <div id="egDct" onclick="setEcoTab('dct')">⚙️ 6DCT260</div>
+          <div id="egTrb" onclick="setEcoTab('trb')">💨 1.5T MPI</div>
+          <div id="egSav" onclick="setEcoTab('sav')">💰 ₽/год</div>
+        </div>
+
+        <div id="ecoTabNow"></div>
+        <div id="ecoTabDct" class="hidden">
+          <div class="eco-rule prio"><b>1. Пробки Выборгского ш. / СПб — держите AutoHold:</b> на светофорах &gt;10 сек AutoHold полностью размыкает мокрые диски 626DHA — t° масла падает на 12–18°C и экономится ~0.15 л/ч.</div>
+          <div class="eco-rule"><b>2. Никакого «ползания» на полуотпущенном тормозе:</b> при 3–7 км/ч диски трутся в полусмыкании. Отпускайте впереди идущего на 1.5 корпуса и подкатывайтесь на полностью сомкнутой 1-й (в глухой тянучке включайте ручной <b>M1</b>, чтобы робот не дёргал 1↔2).</div>
+          <div class="eco-rule"><b>3. Парковка на уклоне строго «Тормоз → EPB (ручник) → P»:</b> снимает ударную нагрузку с блокировочного штифта 6DCT260 и исключает жёсткий удар при снятии с P утром.</div>
+          <div class="eco-rule good"><b>4. Главный секрет ресурса 250–300 тыс. км:</b> не давите газ в пол, пока вязкость Sinopec DCTF-GS выше 80 сСт (см. наш виджет теплофизики), и меняйте масло по вашей схеме <b>№5 → №12 → №19 ДВС</b>!</div>
+        </div>
+        <div id="ecoTabTrb" class="hidden">
+          <div class="eco-rule prio"><b>1. Разгон «Бодро до полки, потом накат»:</b> у SQRE4T15C полка 210 Н·м начинается с <b>1750 об/мин</b>. Разгоняйтесь уверенно в зоне <b>2000–2700 об/мин</b>, а к светофорам катитесь на передаче с отпущенным газом — ЭБУ включает ПХХ (<b>0.0 л/100 км</b>!).</div>
+          <div class="eco-rule"><b>2. Не ездите «внатяг» &lt;1500 об/мин в подъём:</b> на турбомоторе высокая нагрузка на сверхнизких оборотах даёт перегрев днища поршней, нагрузку на вкладыши и риск детонации — лучше на передачу ниже и 2200 об/мин.</div>
+          <div class="eco-rule"><b>3. Охлаждение турбины Honeywell после КАД/ЗСД:</b> после езды &gt;110 км/ч дайте мотору поработать <b>45–60 сек на ХХ</b> (или спокойно прокатитесь последние 2 минуты во дворе), чтобы антифриз снял жар с вала турбины и масло не закоксовалось.</div>
+          <div class="eco-rule good"><b>4. Трассовый «прожиг» MPI раз в 14 дней:</b> 20–30 мин по КАД/Выборгскому на 95–105 км/ч выпаривают бензиновый конденсат из масла 5W-30, дозаряжают АКБ 60 А·ч и прокаливают свечи 3707AAG.</div>
+        </div>
+        <div id="ecoTabSav" class="hidden">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Включите приёмы, которые применяете — расчёт по вашей цене АИ-95 и пробегу 15 000 км/год:</div>
+          <div class="check-row"><span>🛣 Крейсер 90–100 вместо 125+ км/ч (-0.9 л/100)</span><label class="switch"><input type="checkbox" id="ehSpd" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
+          <div class="check-row"><span>🦶 Накат на передаче ПХХ 0.0 л + плавный старт (-0.6 л)</span><label class="switch"><input type="checkbox" id="ehCoast" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
+          <div class="check-row"><span>🎯 Точный прогрев Монте-Карло 1–20м вместо 20м (-0.4 л)</span><label class="switch"><input type="checkbox" id="ehMc" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
+          <div class="check-row"><span>⚡ AutoHold + отключение обогревов после оттаивания (-0.3 л)</span><label class="switch"><input type="checkbox" id="ehElec" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
+          <div class="eco-sum" id="ecoHabitsOut">Расчёт экономии...</div>
+        </div>
+      </div>
+
       <div class="card hidden" id="gloveCard">
         <div class="sec-head"><span style="font-weight:800;color:var(--gold-hi)">📖 Сервисная книжка T4L (клик = копировать)</span><span style="cursor:pointer" onclick="toggleId('gloveCard')">✕</span></div>
         <table class="p-tbl">
@@ -517,7 +573,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
           <span class="sec-label">🧭 Маршрут, Плотность воздуха & T-Box <span class="ibtn" onclick="showHint('trip')">ⓘ</span></span>
           <span style="font-size:11px;color:var(--gold-hi)" id="tripCostHead">— ₽</span>
         </div>
-        <div id="tripHintBox" class="hbox hidden"></div>
+        <div id="tripHintBox","ecoHintBox" class="hbox hidden"></div>
         <div class="row" style="margin-bottom:7px">
           <button class="chip-sm" style="flex:1" onclick="setTripKm(45)">Парнас/КАД 45</button>
           <button class="chip-sm" style="flex:1" onclick="setTripKm(85)">Центр СПб 85</button>
@@ -762,7 +818,14 @@ function buildDynamicHint(k){
   }
   if(k==="trip"){
     const km=Math.max(1,Number(document.getElementById("tripKmInp").value||85)),aeroK=1+Math.max(-0.03,Math.min(0.14,(mc.rhoAir-1.204)*0.45));
-    return["tripHintBox",`<b>Аэродинамическая поправка маршрута (${km} км):</b><br>• Из-за плотности воздуха <b>${mc.rhoAir} кг/м³</b> аэродинамическое сопротивление кузова на КАД изменено на <b>${Math.round((aeroK-1)*100)}%</b> (скорректированный расход трассы ~<b>${(cons*aeroK).toFixed(1)} л/100</b>), а жидкостный интеркулер SQRE4T15C работает с максимальным КПД.`];
+    return["tripHintBox","ecoHintBox",`<b>Аэродинамическая поправка маршрута (${km} км):</b><br>• Из-за плотности воздуха <b>${mc.rhoAir} кг/м³</b> аэродинамическое сопротивление кузова на КАД изменено на <b>${Math.round((aeroK-1)*100)}%</b> (скорректированный расход трассы ~<b>${(cons*aeroK).toFixed(1)} л/100</b>), а жидкостный интеркулер SQRE4T15C работает с максимальным КПД.`];
+  }
+  if(k==="eco"){
+    const spd=Number(document.getElementById("ecoSpdRange").value||90);
+    const pAvg=((tel.tireFL??2.4)+(tel.tireFR??2.4)+(tel.tireRL??2.5)+(tel.tireRR??2.5))/4;
+    const season=state.weather.tireSeason||"STUD";
+    const sOpt=calcT4lSpeed(85,mc.rhoAir,pAvg,season,0),sCur=calcT4lSpeed(spd,mc.rhoAir,pAvg,season,0);
+    return["ecoHintBox",`<b>Инженерная физика вашего TENET T4L (1650 кг, Cx·A=0.905 м², 6DCT260):</b><br>• Аэродинамическое сопротивление растёт как <b>куб скорости (v³)</b>! При текущей плотности воздуха <b>${mc.rhoAir} кг/м³</b> минимум расхода лежит на <b>80–92 км/ч</b> (~<b>${sOpt.l100} л/100</b>).<br>• На выбранных <b>${spd} км/ч</b> мощность нагрузки <b>${sCur.kw} кВт</b> (${sCur.rpm} об/мин, расход <b>${sCur.l100} л/100</b>). Снижение среднего расхода с ${cons} до ${(Math.max(6.8,cons-1.5)).toFixed(1)} л/100 продлевает жизнь масла ДВС с <b>${cOil.intervalKm} км</b> до <b>${Math.round(cOil.budgetL*100/Math.max(6.8,cons-1.5))} км</b>!`];
   }
   return["topHintBox",""];
 }
@@ -770,7 +833,7 @@ function buildDynamicHint(k){
 function showHint(k){
   const [boxId,html]=buildDynamicHint(k),box=document.getElementById(boxId);
   if(activeHintKey===k&&!box.classList.contains("hidden")){box.classList.add("hidden");activeHintKey=null;return;}
-  ["topHintBox","engHintBox","quickHintBox","tireHintBox","oilHintBox","toHintBox","thermHintBox","advHintBox","tripHintBox"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden");});
+  ["topHintBox","engHintBox","quickHintBox","tireHintBox","oilHintBox","toHintBox","thermHintBox","advHintBox","tripHintBox","ecoHintBox"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden");});
   box.innerHTML=html;box.classList.remove("hidden");activeHintKey=k;
 }
 
@@ -1050,7 +1113,7 @@ function renderUI(){
   document.getElementById("tirePhysicsTxt").innerHTML=projP<2.05?`⚠️ При морозе <b>${Math.round(min6T)}°C</b> мин. колесо (${minWheel}) просядет до <b>${projP} бар</b> (риск TPMS &lt;2.0)!`:`🌡 Прогноз закона Шарля: в пик холода (${Math.round(min6T)}°C) мин. колесо <b>${minWheel} → ${projP} бар</b> (безопасно)`;
   document.getElementById("warmShopCalc").innerHTML=`<b>Калькулятор тёплого шиномонтажа (+18°C):</b> чтобы на улице при <b>${Math.round(Math.min(mc.tAir,min6T))}°C</b> было ровно <b>${optP} бар</b>, в тёплом боксе +18°C качайте <b>${shopP} бар</b>!`;
 
-  renderThermalAndAdvisors(mc);renderOilModule();renderTripCalc();
+  renderThermalAndAdvisors(mc);renderOilModule();renderTripCalc();renderEcoEngineer(mc);
 
   const odo=tel.odometerKm||173,buyStr=localStorage.getItem("tenet_buy")||"2026-11-30";
   const usedDays=Math.max(1,Math.floor((Date.now()-new Date(buyStr).getTime())/86400000)),to0Left=Math.max(0,61-usedDays);
@@ -1218,6 +1281,111 @@ setInterval(()=>{if(!document.hidden&&cmdWatch)loadCloud(false);},1500);
 setInterval(()=>{if(!document.hidden&&!cmdWatch)loadCloud(false);},8000);
 setInterval(refreshWeather,600000);
 setInterval(()=>{if(cmdWatch)updateCmdBarUI();if(state.activeWarmup)renderUI();},300);
+let ecoTab="now";
+function setEcoTab(t){
+  ecoTab=t;
+  [["now","egNow","ecoTabNow"],["dct","egDct","ecoTabDct"],["trb","egTrb","ecoTabTrb"],["sav","egSav","ecoTabSav"]].forEach(([k,b,p])=>{
+    document.getElementById(b).className=(t===k?"active":"");
+    document.getElementById(p).classList.toggle("hidden",t!==k);
+  });
+  if(t==="sav")renderEcoSavings();
+}
+
+function calcT4lSpeed(vKmh,rhoAir,pTire,season,headWind){
+  const v=vKmh/3.6,m=1650,g=9.81,CxA=0.905;
+  const crrBase=season==="SUMMER"?0.0112:(season==="STUD"?0.0138:0.0126);
+  const crr=crrBase*Math.pow(2.35/Math.max(1.6,pTire),0.45);
+  const pRoll=(crr*m*g*v)/1000,vAir=Math.max(0,v+headWind);
+  const pAero=(0.5*rhoAir*CxA*vAir*vAir*v)/1000;
+  const pEng=(pRoll+pAero)/0.89+1.6;
+  const bsfc=245+(520/(pEng+2))+0.055*Math.pow(pEng-28,2);
+  const lPerH=(pEng*bsfc/1000)/0.755;
+  const l100=Math.round((lPerH/vKmh)*1000)/10;
+  const rpm=Math.round(vKmh*(vKmh>=68?22.5:27.5));
+  return{v:vKmh,l100,rpm,kw:Math.round(pEng*10)/10};
+}
+
+function renderEcoSpeed(vSel){
+  const mc=lastMc||solveMonteCarlo(null),tel=state.telemetry;
+  const pAvg=((tel.tireFL??2.4)+(tel.tireFR??2.4)+(tel.tireRL??2.5)+(tel.tireRR??2.5))/4;
+  const season=state.weather.tireSeason||localStorage.getItem("tenet_season")||"STUD";
+  const price=parseFloat(localStorage.getItem("tenet_price")||"61.5");
+  const budgetL=(state.maintenance&&state.maintenance.fuelBudgetL)?Number(state.maintenance.fuelBudgetL):560;
+  const v=Number(vSel||document.getElementById("ecoSpdRange").value||90);
+
+  const pts=[];let minL=99,maxL=0;
+  for(let s=60;s<=150;s+=5){const r=calcT4lSpeed(s,mc.rhoAir,pAvg,season,0);pts.push(r);if(r.l100<minL)minL=r.l100;if(r.l100>maxL)maxL=r.l100;}
+  const cur=calcT4lSpeed(v,mc.rhoAir,pAvg,season,0),ref130=calcT4lSpeed(130,mc.rhoAir,pAvg,season,0);
+  const sx=s=>16+((s-60)/90)*290,sy=l=>88-((l-Math.floor(minL-0.5))/(Math.ceil(maxL+0.5)-Math.floor(minL-0.5)))*74;
+  const dPath=pts.map((p,i)=>`${i?"L":"M"}${sx(p.v).toFixed(1)},${sy(p.l100).toFixed(1)}`).join(" ");
+  const xOpt1=sx(78).toFixed(1),xOptW=(sx(98)-sx(78)).toFixed(1),cx=sx(v).toFixed(1),cy=sy(cur.l100).toFixed(1);
+  const dotCol=v<=98?"#3dd68c":(v<=115?"#edd4b4":"#e5484d");
+
+  document.getElementById("ecoSpdSvg").innerHTML=`
+    <rect x="${xOpt1}" y="10" width="${xOptW}" height="78" rx="6" fill="rgba(61,214,140,0.11)" stroke="rgba(61,214,140,0.3)" stroke-dasharray="3 2"/>
+    <text x="${(Number(xOpt1)+Number(xOptW)/2).toFixed(0)}" y="21" text-anchor="middle" fill="#3dd68c" font-size="8.5" font-weight="700">ЗОНА КПД</text>
+    <path d="${dPath}" fill="none" stroke="#5eb0ff" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="${cx}" y1="12" x2="${cx}" y2="88" stroke="${dotCol}" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="${dotCol}" stroke="#05060a" stroke-width="1.8"/>
+    <text x="16" y="100" fill="#8b93a8" font-size="8.5">60</text>
+    <text x="${sx(90).toFixed(0)}" y="100" text-anchor="middle" fill="#3dd68c" font-size="8.5" font-weight="700">90</text>
+    <text x="${sx(110).toFixed(0)}" y="100" text-anchor="middle" fill="#8b93a8" font-size="8.5">110</text>
+    <text x="${sx(130).toFixed(0)}" y="100" text-anchor="middle" fill="#ff9a47" font-size="8.5">130</text>
+    <text x="306" y="100" text-anchor="end" fill="#e5484d" font-size="8.5">150 км/ч</text>`;
+
+  document.getElementById("ecoSpdVal").textContent=`${v} км/ч`;
+  const meta=document.getElementById("ecoSpdMeta");
+  meta.textContent=`${cur.l100} л/100 • ${cur.rpm} об/м • ${cur.kw} кВт`;
+  meta.style.color=dotCol;
+
+  const oilKm=Math.round((budgetL*100)/cur.l100),rub100=Math.round(cur.l100*price);
+  const diff130=Math.round((ref130.l100-cur.l100)*10)/10;
+  const zoneLbl=v<=98?"🟢 Минимум расхода + щадящий буст турбины":(v<=115?"🟡 Баланс скорости и ресурса на КАД":"🔴 Аэродинамическая стена v³ + высокий буст");
+  document.getElementById("ecoSpdSub").innerHTML=`${zoneLbl} • <b>${rub100} ₽/100 км</b> • ресурс масла: <b>${oilKm.toLocaleString("ru-RU")} км</b>${diff130>0?` (экономия <b>-${diff130} л/100</b> против 130 км/ч)`:""}`;
+}
+
+function renderEcoSavings(){
+  const tel=state.telemetry,cons=tel.avgCons??9.9,price=parseFloat(localStorage.getItem("tenet_price")||"61.5");
+  const budgetL=(state.maintenance&&state.maintenance.fuelBudgetL)?Number(state.maintenance.fuelBudgetL):560;
+  let saveL100=0;
+  if(document.getElementById("ehSpd").checked)saveL100+=0.9;
+  if(document.getElementById("ehCoast").checked)saveL100+=0.6;
+  if(document.getElementById("ehMc").checked)saveL100+=0.4;
+  if(document.getElementById("ehElec").checked)saveL100+=0.3;
+  const newCons=Math.max(6.2,Math.round((cons-saveL100)*10)/10);
+  const yrLiters=Math.round(saveL100*150),yrRub=Math.round(yrLiters*price);
+  const oldOilKm=Math.round(budgetL*100/cons),newOilKm=Math.round(budgetL*100/newCons),bonusKm=Math.max(0,newOilKm-oldOilKm);
+  document.getElementById("ecoHabitsOut").innerHTML=`<b>Суммарный эффект при 15 000 км/год:</b><br>• Расход: <b>${cons} → ${newCons} л/100 км</b> (минус <b>${saveL100.toFixed(1)} л/100</b>)<br>• Экономия денег: <b style="color:var(--green)">~${yrRub.toLocaleString("ru-RU")} ₽/год</b> (~${yrLiters} л АИ-95)<br>• Продление жизни масла ДВС: <b>+${bonusKm.toLocaleString("ru-RU")} км</b> (с ${oldOilKm.toLocaleString("ru-RU")} до ${newOilKm.toLocaleString("ru-RU")} км)!`;
+}
+
+function renderEcoEngineer(mc){
+  renderEcoSpeed(document.getElementById("ecoSpdRange").value||90);
+  const tel=state.telemetry,odo=tel.odometerKm||173,cons=tel.avgCons??9.9,fp=tel.fuelPct??67;
+  const season=state.weather.tireSeason||localStorage.getItem("tenet_season")||"STUD";
+  const wVals=[tel.tireFL??2.4,tel.tireFR??2.4,tel.tireRL??2.5,tel.tireRR??2.5];
+  const minW=Math.min(...wVals),optP=season==="SUMMER"?2.2:(season==="STUD"?2.35:2.3);
+  const tirePen=minW<optP-0.15?Math.round((optP-minW)*0.85*100)/100:0;
+  const winterPen=season==="SUMMER"?0:Math.round((0.45+Math.max(0,(1.26-1.20)*4)+(mc.tAir<0?0.35:0))*10)/10;
+  const score=Math.max(45,Math.min(100,Math.round(100-tirePen*22-Math.max(0,cons-8.4)*6-(fp<20?8:0)+(mc.optMin<12?3:0))));
+  const sb=document.getElementById("ecoScoreBadge");
+  sb.textContent=`Эко-индекс: ${score}/100`;
+  sb.style.color=score>=80?"var(--green)":(score>=65?"var(--gold-hi)":"var(--amber)");
+
+  const rules=[];
+  if(odo<600)rules.push(`<div class="eco-rule prio"><b>❄️ Режим прикатки шипов (${odo}/600 км) + обкатки 1.5T:</b> плавный старт без пробуксовок, обороты <b>1800–3000 об/мин</b>, без резких торможений и без езды внатяг &lt;1500 об/мин.</div>`);
+  else if(odo<1500)rules.push(`<div class="eco-rule prio"><b>⚙️ Режим обкатки ДВС/6DCT (${odo}/1500 км):</b> избегайте кикдаунов и &gt;3500 об/мин; чередуйте обороты в коридоре 1800–3200 для идеальной притирки чугуна и фрикционов.</div>`);
+  else rules.push(`<div class="eco-rule good"><b>✅ Обкатка завершена (${odo.toLocaleString("ru-RU")} км):</b> доступен полный диапазон. Самый экономичный крейсер на Выборгском ш. и КАД — <b>85–98 км/ч</b> (~2050 об/мин).</div>`);
+
+  rules.push(`<div class="eco-rule"><b>🎯 Оптимум прямо сейчас (${mc.tAir.toFixed(1)}°C, ρ=${mc.rhoAir}):</b> прогрев Монте-Карло <b>${mc.optMin} мин</b> (~${mc.fuelL} л) доведёт масло КПП до <b>${mc.vDct1} сСт</b>. Первые 2 км держите &lt;2500 об/мин — под лёгкой нагрузкой мотор и ступицы прогреваются в 3 раза быстрее и экономнее, чем на ХХ.</div>`);
+
+  if(tirePen>0)rules.push(`<div class="eco-rule prio"><b>🛞 Потеря топлива на шинах (+${tirePen} л/100):</b> мин. колесо ${minW} бар — подкачайте до ${optP} бар на холодную, сразу снизите расход и износ боковин.</div>`);
+  else rules.push(`<div class="eco-rule good"><b>🛞 Шины 225/60 R18 идеальны (${minW}–${Math.max(...wVals)} бар):</b> сопротивление качению минимально (+0.0 л/100 потерь). Физическая зимняя надбавка погоды/шипов сейчас ~<b>+${winterPen} л/100</b>.</div>`);
+
+  rules.push(`<div class="eco-rule"><b>⚡ Электрика (экономия -0.35 л/100):</b> обогревы стекла, руля и сидений берут до 850 Вт (+0.28 л/ч). Выключайте нити лобового/заднего стекла сразу после оттаивания — это бережёт и бензин, и АКБ 60 А·ч.</div>`);
+
+  document.getElementById("ecoTabNow").innerHTML=rules.join("");
+  if(ecoTab==="sav")renderEcoSavings();
+}
 </script>
 </body>
 </html>
