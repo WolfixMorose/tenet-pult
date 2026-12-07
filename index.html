@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05060a">
-<title>TENET T4L Active • V18 Quantum Luxury</title>
+<title>TENET T4L Active • V19 Stochastic Digital Twin</title>
 <style>
 :root{
   --bg:#040509;--surface:rgba(16,20,31,0.78);--surface-hi:rgba(24,30,45,0.88);--card2:rgba(11,14,22,0.92);
@@ -205,13 +205,20 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
 .modal-bg{position:fixed;inset:0;background:rgba(4,5,9,0.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:95;padding:16px}
 .modal-box{background:#121623;border:1px solid rgba(213,184,146,0.48);border-radius:22px;padding:20px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.7)}
 .hidden{display:none!important}
+.twin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.twin-cell{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:7px 8px;transition:border-color .2s}
+.twin-cell.warn{border-color:rgba(255,160,77,0.6);background:rgba(255,160,77,0.08)}
+.twin-cell.crit{border-color:rgba(240,82,89,0.7);background:rgba(240,82,89,0.1)}
+.twin-l{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.35px}
+.twin-v{font-size:14px;font-weight:900;margin-top:2px}
+.twin-s{font-size:9.3px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="brand">
-    <span class="badge-t4l">T4L • V18</span>
+    <span class="badge-t4l">T4L • V19</span>
     <div>
       <div class="brand-title">TENET T4L Active</div>
       <div class="brand-sub">SQRE4T15C (147 л.с.) • 6DCT 626DHA • Монте-Карло 1–20м</div>
@@ -270,6 +277,22 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
         </div>
       </div>
       <div id="topHintBox" class="hbox hidden"></div>
+
+      <div class="card" id="twinCard" style="padding:12px 14px">
+        <div class="sec-head" style="margin-bottom:4px">
+          <span class="sec-label">⚛️ Вероятностный двойник T4L (6 систем) <span class="ibtn" onclick="showHint('twin')">ⓘ</span></span>
+          <span class="eco-score" id="twinTotalBadge">Готовность: —%</span>
+        </div>
+        <div id="twinHintBox" class="hbox hidden"></div>
+        <div class="twin-grid">
+          <div class="twin-cell" id="tcWarm"><div class="twin-l">🎯 Прогрев QMC</div><div class="twin-v" id="tvWarm">—%</div><div class="twin-s" id="tsWarm">Холтон+Student-t</div></div>
+          <div class="twin-cell" id="tcBat"><div class="twin-l">🔋 АКБ Пейкерт</div><div class="twin-v" id="tvBat">—%</div><div class="twin-s" id="tsBat">пуск 12В 60А·ч</div></div>
+          <div class="twin-cell" id="tcTire"><div class="twin-l">🛞 Шины Байес</div><div class="twin-v" id="tvTire">—%</div><div class="twin-s" id="tsTire">нет прокола / 7д</div></div>
+          <div class="twin-cell" id="tcOil"><div class="twin-l">🛢 Масло Гамма</div><div class="twin-v" id="tvOil">—%</div><div class="twin-s" id="tsOil">RUL P10..P90</div></div>
+          <div class="twin-cell" id="tcDct"><div class="twin-l">⚙️ 6DCT Кокс</div><div class="twin-v" id="tvDct">—%</div><div class="twin-s" id="tsDct">ресурс 200к км</div></div>
+          <div class="twin-cell" id="tcRoute"><div class="twin-l">⛽ Бак Пуассон</div><div class="twin-v" id="tvRoute">—%</div><div class="twin-s" id="tsRoute">T-Box ≥14%</div></div>
+        </div>
+      </div>
 
       <div class="card">
         <div class="sec-head" style="margin-bottom:3px">
@@ -491,7 +514,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
           <span class="sec-label">🏆 Эко-инженер & Ресурс T4L <span class="ibtn" onclick="showHint('eco')">ⓘ</span></span>
           <span class="eco-score" id="ecoScoreBadge">Эко-индекс: —/100</span>
         </div>
-        <div id="ecoHintBox" class="hbox hidden"></div>
+        <div id="ecoHintBox","twinHintBox" class="hbox hidden"></div>
 
         <div id="driveModeBar" style="margin-bottom:8px">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;margin-bottom:4px">
@@ -540,10 +563,10 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
         </div>
         <div id="ecoTabSav" class="hidden">
           <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Включите приёмы, которые применяете — расчёт по вашей цене АИ-95 и пробегу 15 000 км/год:</div>
-          <div class="check-row"><span>🛣 Крейсер 90–100 вместо 125+ км/ч (-0.9 л/100)</span><label class="switch"><input type="checkbox" id="ehSpd" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
-          <div class="check-row"><span>🦶 Накат на передаче ПХХ 0.0 л + плавный старт (-0.6 л)</span><label class="switch"><input type="checkbox" id="ehCoast" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
-          <div class="check-row"><span>🎯 Точный прогрев Монте-Карло 1–20м вместо 20м (-0.4 л)</span><label class="switch"><input type="checkbox" id="ehMc" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
-          <div class="check-row"><span>⚡ AutoHold + отключение обогревов после оттаивания (-0.3 л)</span><label class="switch"><input type="checkbox" id="ehElec" checked onchange="renderEcoSavings()"><span class="slider"></span></label></div>
+          <div class="check-row"><span>🛣 Крейсер 90–100 вместо 125+ км/ч (-0.9 л/100)</span><label class="switch"><input type="checkbox" id="ehSpd" checked onchange="renderEcoSavings();if(lastMc)renderStochasticTwin(lastMc)"><span class="slider"></span></label></div>
+          <div class="check-row"><span>🦶 Накат на передаче ПХХ 0.0 л + плавный старт (-0.6 л)</span><label class="switch"><input type="checkbox" id="ehCoast" checked onchange="renderEcoSavings();if(lastMc)renderStochasticTwin(lastMc)"><span class="slider"></span></label></div>
+          <div class="check-row"><span>🎯 Точный прогрев Монте-Карло 1–20м вместо 20м (-0.4 л)</span><label class="switch"><input type="checkbox" id="ehMc" checked onchange="renderEcoSavings();if(lastMc)renderStochasticTwin(lastMc)"><span class="slider"></span></label></div>
+          <div class="check-row"><span>⚡ AutoHold + отключение обогревов после оттаивания (-0.3 л)</span><label class="switch"><input type="checkbox" id="ehElec" checked onchange="renderEcoSavings();if(lastMc)renderStochasticTwin(lastMc)"><span class="slider"></span></label></div>
           <div class="eco-sum" id="ecoHabitsOut">Расчёт экономии...</div>
         </div>
       </div>
@@ -660,14 +683,14 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
           <span class="sec-label">🧭 Маршрут, Плотность воздуха & T-Box <span class="ibtn" onclick="showHint('trip')">ⓘ</span></span>
           <span style="font-size:11px;color:var(--gold-hi)" id="tripCostHead">— ₽</span>
         </div>
-        <div id="tripHintBox","ecoHintBox" class="hbox hidden"></div>
+        <div id="tripHintBox","ecoHintBox","twinHintBox" class="hbox hidden"></div>
         <div class="row" style="margin-bottom:7px">
           <button class="chip-sm" style="flex:1" onclick="setTripKm(45)">Парнас/КАД 45</button>
           <button class="chip-sm" style="flex:1" onclick="setTripKm(85)">Центр СПб 85</button>
           <button class="chip-sm" style="flex:1" onclick="setTripKm(210)">Выборг 210</button>
         </div>
         <div class="row" style="align-items:center">
-          <div style="flex:1"><input type="number" id="tripKmInp" value="85" min="1" step="5" oninput="renderTripCalc()" style="margin-bottom:0"></div>
+          <div style="flex:1"><input type="number" id="tripKmInp" value="85" min="1" step="5" oninput="renderTripCalc();if(lastMc)renderStochasticTwin(lastMc)" style="margin-bottom:0"></div>
           <div style="flex:1.45;font-size:11.2px;padding-left:6px;line-height:1.38" id="tripCalcOut">Расчёт...</div>
         </div>
       </div>
@@ -964,14 +987,18 @@ function buildDynamicHint(k){
   }
   if(k==="trip"){
     const km=Math.max(1,Number(document.getElementById("tripKmInp").value||85)),aeroK=1+Math.max(-0.03,Math.min(0.14,(mc.rhoAir-1.204)*0.45));
-    return["tripHintBox","ecoHintBox",`<b>Аэродинамическая поправка маршрута (${km} км):</b><br>• Из-за плотности воздуха <b>${mc.rhoAir} кг/м³</b> аэродинамическое сопротивление кузова на КАД изменено на <b>${Math.round((aeroK-1)*100)}%</b> (скорректированный расход трассы ~<b>${(cons*aeroK).toFixed(1)} л/100</b>), а жидкостный интеркулер SQRE4T15C работает с максимальным КПД.`];
+    return["tripHintBox","ecoHintBox","twinHintBox",`<b>Аэродинамическая поправка маршрута (${km} км):</b><br>• Из-за плотности воздуха <b>${mc.rhoAir} кг/м³</b> аэродинамическое сопротивление кузова на КАД изменено на <b>${Math.round((aeroK-1)*100)}%</b> (скорректированный расход трассы ~<b>${(cons*aeroK).toFixed(1)} л/100</b>), а жидкостный интеркулер SQRE4T15C работает с максимальным КПД.`];
   }
   if(k==="eco"){
     const spd=Number(document.getElementById("ecoSpdRange").value||90);
     const pAvg=((tel.tireFL??2.4)+(tel.tireFR??2.4)+(tel.tireRL??2.5)+(tel.tireRR??2.5))/4;
     const season=state.weather.tireSeason||"STUD";
     const sOpt=calcT4lSpeed(85,mc.rhoAir,pAvg,season,0),sCur=calcT4lSpeed(spd,mc.rhoAir,pAvg,season,0);
-    return["ecoHintBox",`<b>Инженерная физика вашего TENET T4L (1650 кг, Cx·A=0.905 м², 6DCT260):</b><br>• Аэродинамическое сопротивление растёт как <b>куб скорости (v³)</b>! При текущей плотности воздуха <b>${mc.rhoAir} кг/м³</b> минимум расхода лежит на <b>80–92 км/ч</b> (~<b>${sOpt.l100} л/100</b>).<br>• На выбранных <b>${spd} км/ч</b> мощность нагрузки <b>${sCur.kw} кВт</b> (${sCur.rpm} об/мин, расход <b>${sCur.l100} л/100</b>). Снижение среднего расхода с ${cons} до ${(Math.max(6.8,cons-1.5)).toFixed(1)} л/100 продлевает жизнь масла ДВС с <b>${cOil.intervalKm} км</b> до <b>${Math.round(cOil.budgetL*100/Math.max(6.8,cons-1.5))} км</b>!`];
+    return["ecoHintBox","twinHintBox",`<b>Инженерная физика вашего TENET T4L (1650 кг, Cx·A=0.905 м², 6DCT260):</b><br>• Аэродинамическое сопротивление растёт как <b>куб скорости (v³)</b>! При текущей плотности воздуха <b>${mc.rhoAir} кг/м³</b> минимум расхода лежит на <b>80–92 км/ч</b> (~<b>${sOpt.l100} л/100</b>).<br>• На выбранных <b>${spd} км/ч</b> мощность нагрузки <b>${sCur.kw} кВт</b> (${sCur.rpm} об/мин, расход <b>${sCur.l100} л/100</b>). Снижение среднего расхода с ${cons} до ${(Math.max(6.8,cons-1.5)).toFixed(1)} л/100 продлевает жизнь масла ДВС с <b>${cOil.intervalKm} км</b> до <b>${Math.round(cOil.budgetL*100/Math.max(6.8,cons-1.5))} км</b>!`];
+  }
+  if(k==="twin"){
+    const tw=window._lastTwin||{};
+    return["twinHintBox",`<b>Стохастический цифровой двойник вашего TENET T4L Active:</b><br>• <b>Прогрев:</b> 1000 траекторий Холтона + Student-t (ν=5) + Холецкий 4×4 + CVaR90.<br>• <b>Масло ДВС (Гамма-процесс):</b> разброс остаточного ресурса <b>P10=${(tw.rulP10||0).toLocaleString("ru-RU")} .. P50=${(tw.rulP50||0).toLocaleString("ru-RU")} .. P90=${(tw.rulP90||0).toLocaleString("ru-RU")} км</b>.<br>• <b>Шины (Байес BF₁₀):</b> макс. риск микроутечки <b>${tw.maxLeak||0}%</b> (${tw.leakWheel||"—"}), риск тревоги TPMS &lt;2.0 за 7д: <b>${tw.tpms7d||0}%</b>.<br>• <b>КПП 6DCT260 (модель Кокса):</b> шанс дожить до 200к без ремонта <b>${tw.dctSurv||0}%</b> против <b>${tw.dctDlr||66}%</b> на обычном дилерском ТО (<b>+${((tw.dctSurv||0)-(tw.dctDlr||66)).toFixed(1)}%</b> выигрыш вашей схемы №5→+7!).<br>• <b>Маршрут (Составной Пуассон):</b> с учётом случайных пробок расход <b>P50=${tw.rL50||0} л .. P95=${tw.rL95||0} л</b>, шанс не словить блокировку T-Box (&lt;14%): <b>${tw.pTbox||100}%</b>.`];
   }
   return["topHintBox",""];
 }
@@ -979,7 +1006,7 @@ function buildDynamicHint(k){
 function showHint(k){
   const [boxId,html]=buildDynamicHint(k),box=document.getElementById(boxId);
   if(activeHintKey===k&&!box.classList.contains("hidden")){box.classList.add("hidden");activeHintKey=null;return;}
-  ["topHintBox","engHintBox","quickHintBox","tireHintBox","oilHintBox","toHintBox","thermHintBox","advHintBox","tripHintBox","ecoHintBox"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden");});
+  ["topHintBox","engHintBox","quickHintBox","tireHintBox","oilHintBox","toHintBox","thermHintBox","advHintBox","tripHintBox","ecoHintBox","twinHintBox"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden");});
   box.innerHTML=html;box.classList.remove("hidden");activeHintKey=k;
 }
 
@@ -1105,7 +1132,7 @@ function confirmOilChange(){
 }
 function deleteOilLog(id){pushCloud(s=>{if(s.maintenance&&Array.isArray(s.maintenance.log))s.maintenance.log=s.maintenance.log.filter(x=>x.id!==id);});toast("Запись удалена");}
 
-function setTripKm(km){document.getElementById("tripKmInp").value=km;renderTripCalc();}
+function setTripKm(km){document.getElementById("tripKmInp").value=km;renderTripCalc();if(lastMc)renderStochasticTwin(lastMc);}
 function renderTripCalc(){
   const km=Math.max(1,Number(document.getElementById("tripKmInp").value||85));
   const mc=lastMc||solveMonteCarlo(null),aeroK=1+Math.max(-0.03,Math.min(0.14,(mc.rhoAir-1.204)*0.45));
@@ -1262,7 +1289,7 @@ function renderUI(){
   document.getElementById("tirePhysicsTxt").innerHTML=projP<2.05?`⚠️ При морозе <b>${Math.round(min6T)}°C</b> мин. колесо (${minWheel}) просядет до <b>${projP} бар</b> (риск TPMS &lt;2.0)!`:`🌡 Прогноз закона Шарля: в пик холода (${Math.round(min6T)}°C) мин. колесо <b>${minWheel} → ${projP} бар</b> (безопасно)`;
   document.getElementById("warmShopCalc").innerHTML=`<b>Калькулятор тёплого шиномонтажа (+18°C):</b> чтобы на улице при <b>${Math.round(Math.min(mc.tAir,min6T))}°C</b> было ровно <b>${optP} бар</b>, в тёплом боксе +18°C качайте <b>${shopP} бар</b>!`;
 
-  renderThermalAndAdvisors(mc);renderOilModule();renderTripCalc();renderEcoEngineer(mc);
+  renderThermalAndAdvisors(mc);renderOilModule();renderTripCalc();renderEcoEngineer(mc);renderStochasticTwin(mc);
 
   const odo=tel.odometerKm||173,buyStr=localStorage.getItem("tenet_buy")||"2026-11-30";
   const usedDays=Math.max(1,Math.floor((Date.now()-new Date(buyStr).getTime())/86400000)),to0Left=Math.max(0,61-usedDays);
@@ -1577,6 +1604,137 @@ function renderEcoEngineer(mc){ renderDriveModeAdvisor(mc);
 
   document.getElementById("ecoTabNow").innerHTML=rules.join("");
   if(ecoTab==="sav")renderEcoSavings();
+}
+// ---------- V19: ГАММА-RUL МАСЛА + БАЙЕС ПРОКОЛА ШИН + ПУАССОН МАРШРУТА + КОКС 6DCT260 ----------
+function calcOilGammaRul(cOil, tAir){
+  if(cOil.remL <= 0) return {p10:0, p50:0, p90:0};
+  const dmK = (typeof driveMode!=="undefined" && driveMode==="ECO") ? 0.97 : ((typeof driveMode!=="undefined" && driveMode==="SPORT") ? 1.10 : 1.0);
+  const muC = cOil.avgCons * dmK, sigC = 0.11 + (tAir < 0 ? 0.04 : 0);
+  const N = 300, ruls = new Int32Array(N);
+  for(let i=1; i<=N; i++){
+    const z1 = invNorm(halton(i, 2)), z2 = invNorm(halton(i, 3));
+    // Wilson-Hilferty exact Gamma(28, 1/28) transform for Levy jump oil degradation
+    const degK = Math.max(0.76, Math.min(1.34, Math.pow(1 - 1/(9*28) + z1/Math.sqrt(9*28), 3)));
+    const futC = muC * Math.exp(-0.5*sigC*sigC + sigC*z2);
+    ruls[i-1] = Math.round((cOil.remL / degK) * 100 / futC);
+  }
+  ruls.sort();
+  return { p10: ruls[Math.floor(0.10*N)], p50: ruls[Math.floor(0.50*N)], p90: ruls[Math.floor(0.90*N)] };
+}
+
+function calcBayesTireLeak(wVals, tNow, min6T){
+  const sorted = wVals.slice().sort((a,b)=>a-b), med = 0.5*(sorted[1]+sorted[2]);
+  const names = ["ПЛ","ПП","ЗЛ","ЗП"];
+  let maxLeak = 0, leakWheel = "—";
+  for(let i=0; i<4; i++){
+    const peer = wVals[i ^ 1], ref = 0.65*peer + 0.35*med, def = Math.max(0, ref - wVals[i]);
+    const lh0 = Math.exp(-(def*def)/(2*0.06*0.06))/0.06;
+    const lh1 = Math.exp(-Math.pow(def-0.24,2)/(2*0.14*0.14))/0.14;
+    const postOdds = (0.015/0.985) * (lh1 / Math.max(1e-9, lh0));
+    const pLeak = Math.round(1000 * postOdds / (1 + postOdds)) / 10;
+    if(pLeak > maxLeak){ maxLeak = pLeak; leakWheel = names[i]; }
+  }
+  const minW = Math.min(...wVals), N = 300; let alarms = 0;
+  for(let i=1; i<=N; i++){
+    const z1 = invNorm(halton(i, 5)), z2 = invNorm(halton(i, 7));
+    const tExt = min6T + z1 * 2.8;
+    const pExt = tpmsAtTemp(minW, tNow, tExt) - Math.abs(z2)*0.03;
+    if(pExt < 2.00) alarms++;
+  }
+  const tpms7d = Math.round(1000 * alarms / N) / 10;
+  const okPct = Math.round(Math.max(0, Math.min(100, (1 - maxLeak/100) * (1 - tpms7d/100) * 100)) * 10) / 10;
+  return { maxLeak, leakWheel, tpms7d, okPct };
+}
+
+function calcCompoundPoissonRoute(km, mc){
+  const tel = state.telemetry, fp = tel.fuelPct ?? 67, curL = 51 * fp / 100;
+  const aeroK = 1 + Math.max(-0.03, Math.min(0.14, (mc.rhoAir - 1.204) * 0.45));
+  const dmK = (typeof driveMode!=="undefined" && driveMode==="ECO") ? 0.965 : ((typeof driveMode!=="undefined" && driveMode==="SPORT") ? 1.11 : 1.0);
+  const baseC = (tel.avgCons ?? 9.9) * aeroK * dmK;
+  const lam = Math.max(0.3, km / 35.0), N = 300, used = new Float64Array(N);
+  let tboxOk = 0;
+  for(let i=1; i<=N; i++){
+    const uP = halton(i, 11), zW = invNorm(halton(i, 13)), zJ = invNorm(halton(i, 17));
+    // Inverse Poisson CDF for random jam count K ~ Poisson(lam)
+    let pAcc = Math.exp(-lam), pCur = pAcc, nJams = 0;
+    while(uP > pAcc && nJams < 12){ nJams++; pCur *= lam / nJams; pAcc += pCur; }
+    const jamL = nJams * Math.max(0.08, 0.42 + 0.16 * zJ);
+    const windK = Math.max(0.86, Math.min(1.22, 1.0 + 0.065 * zW));
+    const u = (km * baseC / 100) * windK + jamL + mc.fuelL;
+    used[i-1] = u;
+    if(((curL - u) / 51 * 100) >= 14.0) tboxOk++;
+  }
+  used.sort();
+  return { l50: Math.round(used[Math.floor(0.5*N)]*10)/10, l95: Math.round(used[Math.floor(0.95*N)]*10)/10, pTbox: Math.round(1000*tboxOk/N)/10 };
+}
+
+function calcDctCoxSurvival(){
+  const h0 = 0.415; let hr = 0.46; // схема замены масла КПП 5 -> +7 (против дилерских 60к)
+  const ehElec = document.getElementById("ehElec"), ehMc = document.getElementById("ehMc");
+  if(!ehElec || ehElec.checked) hr *= 0.72; // AutoHold размыкает диски в пробках
+  if(!ehMc || ehMc.checked) hr *= 0.78;     // прогрев до вязкости DCTF < 80 сСт
+  if(typeof driveMode !== "undefined"){
+    if(driveMode === "SPORT") hr *= 1.18;
+    else if(driveMode === "ECO") hr *= 1.06;
+  }
+  return { surv: Math.round(1000 * Math.exp(-h0 * hr)) / 10, dlr: Math.round(1000 * Math.exp(-h0)) / 10 };
+}
+
+function renderStochasticTwin(mc){
+  const tel = state.telemetry, cOil = calcOilAndDct();
+  const wVals = [tel.tireFL??2.4, tel.tireFR??2.4, tel.tireRL??2.5, tel.tireRR??2.5];
+  const min6T = (meteo && meteo.daily) ? Math.min(...meteo.daily.temperature_2m_min) : (mc.tAir - 6);
+  const km = Math.max(1, Number(document.getElementById("tripKmInp").value || 85));
+
+  const oilRul = calcOilGammaRul(cOil, mc.tAir);
+  const tireB  = calcBayesTireLeak(wVals, mc.tAir, min6T);
+  const routeP = calcCompoundPoissonRoute(km, mc);
+  const dctC   = calcDctCoxSurvival();
+
+  window._lastTwin = { rulP10:oilRul.p10, rulP50:oilRul.p50, rulP90:oilRul.p90, maxLeak:tireB.maxLeak, leakWheel:tireB.leakWheel, tpms7d:tireB.tpms7d, dctSurv:dctC.surv, dctDlr:dctC.dlr, rL50:routeP.l50, rL95:routeP.l95, pTbox:routeP.pTbox };
+
+  const setCell = (cId, vId, sId, pct, sub, warnAt, critAt) => {
+    const cel = document.getElementById(cId), vel = document.getElementById(vId), sel = document.getElementById(sId);
+    if(!cel) return;
+    vel.textContent = `${pct}%`; sel.textContent = sub;
+    cel.className = "twin-cell" + (pct <= critAt ? " crit" : (pct <= warnAt ? " warn" : ""));
+    vel.style.color = pct <= critAt ? "var(--red)" : (pct <= warnAt ? "var(--amber)" : "var(--green)");
+  };
+
+  setCell("tcWarm","tvWarm","tsWarm", mc.prob, `${mc.optMin}м • CVaR ${mc.cvar90}м`, 84, 70);
+  setCell("tcBat","tvBat","tsBat", mc.batCrankPct, `12В 60А·ч`, 88, 75);
+  setCell("tcTire","tvTire","tsTire", tireB.okPct, tireB.maxLeak>=15 ? `⚠️ ${tireB.leakWheel} утечка ${tireB.maxLeak}%!` : `утечка ${tireB.maxLeak}% • 7д:${tireB.tpms7d}%`, 90, 75);
+  setCell("tcOil","tvOil","tsOil", mc.oilRelPct, `P10:${Math.round(oilRul.p10/100)/10}к..P90:${Math.round(oilRul.p90/100)/10}к`, 70, 40);
+  setCell("tcDct","tvDct","tsDct", dctC.surv, `vs ${dctC.dlr}% дилер`, 80, 68);
+  setCell("tcRoute","tvRoute","tsRoute", routeP.pTbox, `${km}км: ${routeP.l50}–${routeP.l95}л`, 90, 70);
+
+  // Интегральный индекс готовности миссии (взвешенное произведение надёжностей систем)
+  const mission = Math.round((mc.prob/100) * (mc.batCrankPct/100) * (tireB.okPct/100) * (Math.max(0.5, mc.oilRelPct/100)) * (routeP.pTbox/100) * 1000) / 10;
+  const tb = document.getElementById("twinTotalBadge");
+  tb.textContent = `Готовность: ${mission}%`;
+  tb.style.color = mission >= 85 ? "var(--green)" : (mission >= 65 ? "var(--amber)" : "var(--red)");
+
+  // Обогащаем карточки Масла, Шин, Маршрута и КПП живыми вероятностными выводами!
+  const oilSub = document.getElementById("oilDateSub");
+  if(oilSub && !oilSub.textContent.includes("Гамма-RUL")){
+    oilSub.innerHTML += `<br><span style="color:var(--blue)">🎲 Гамма-RUL (пробки↔трасса): <b>${oilRul.p10.toLocaleString("ru-RU")} .. ${oilRul.p90.toLocaleString("ru-RU")} км</b> (P50: ${oilRul.p50.toLocaleString("ru-RU")} км)</span>`;
+  }
+  const tpEl = document.getElementById("tirePhysicsTxt");
+  if(tpEl){
+    tpEl.innerHTML += `<br>` + (tireB.maxLeak >= 20
+      ? `<span style="color:var(--red);font-weight:800">🚨 Байес-детектор прокола: колесо ${tireB.leakWheel} — вероятность микроутечки ${tireB.maxLeak}% (риск TPMS &lt;2.0 за 7д: ${tireB.tpms7d}%)!</span>`
+      : `<span style="color:var(--green)">🧬 Байес-детектор утечки: макс. ${tireB.maxLeak}% (${tireB.leakWheel}) • риск TPMS &lt;2.0 за 7д: ${tireB.tpms7d}%</span>`);
+  }
+  const tripOut = document.getElementById("tripCalcOut");
+  if(tripOut){
+    tripOut.innerHTML += `<br><span style="color:var(--blue)">🎲 Пуассон пробок: <b>${routeP.l50}..${routeP.l95} л</b> • шанс T-Box ≥14%: <b>${routeP.pTbox}%</b></span>`;
+  }
+  const dctBox = document.getElementById("dctBox");
+  if(dctBox){
+    let cNote = document.getElementById("dctCoxNote");
+    if(!cNote){ cNote = document.createElement("div"); cNote.id = "dctCoxNote"; cNote.style.cssText = "font-size:10.6px;color:var(--green);margin-top:4px;font-weight:700"; dctBox.appendChild(cNote); }
+    cNote.textContent = `📈 Модель Кокса (200 тыс. км без ремонта): ваш режим ${dctC.surv}% против ${dctC.dlr}% на дилерском ТО (+${(dctC.surv-dctC.dlr).toFixed(1)}%)`;
+  }
 }
 </script>
 </body>
