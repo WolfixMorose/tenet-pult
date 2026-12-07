@@ -10,20 +10,13 @@
 <title>TENET T4L Active • V12 Ultimate</title>
 <style>
   :root {
-    --bg:#06070b; --glass:rgba(17,20,29,0.84); --glass-2:rgba(23,28,40,0.9);
-    --border:rgba(255,255,255,0.085); --spec:inset 0 1px 0 rgba(255,255,255,0.11);
-    --gold:#ceb28f; --gold-hi:#edd4b4; --gold-dim:rgba(206,178,143,0.16);
-    --blue:#5eb0ff; --blue-dim:rgba(94,176,255,0.15);
-    --red:#e5484d; --amber:#ff9a47; --green:#3dd68c;
-    --text:#f5f7fb; --muted:#8b93a8;
+    --bg:#06070b; --glass:rgba(17,20,29,0.84); --border:rgba(255,255,255,0.085);
+    --spec:inset 0 1px 0 rgba(255,255,255,0.11); --gold:#ceb28f; --gold-hi:#edd4b4;
+    --gold-dim:rgba(206,178,143,0.16); --blue:#5eb0ff; --blue-dim:rgba(94,176,255,0.15);
+    --red:#e5484d; --amber:#ff9a47; --green:#3dd68c; --text:#f5f7fb; --muted:#8b93a8;
   }
   * { box-sizing:border-box; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent; }
-  body {
-    margin:0; padding:12px 14px calc(84px + env(safe-area-inset-bottom)); color:var(--text);
-    max-width:540px; margin-inline:auto; min-height:100vh; overflow-x:hidden;
-    background:radial-gradient(65% 40% at 18% 0%,rgba(206,178,143,0.11),transparent 70%),
-               radial-gradient(60% 45% at 88% 8%,rgba(94,176,255,0.09),transparent 70%),#06070b;
-  }
+  body { margin:0; padding:12px 14px calc(84px + env(safe-area-inset-bottom)); color:var(--text); max-width:540px; margin-inline:auto; min-height:100vh; overflow-x:hidden; background:radial-gradient(65% 40% at 18% 0%,rgba(206,178,143,0.11),transparent 70%),radial-gradient(60% 45% at 88% 8%,rgba(94,176,255,0.09),transparent 70%),#06070b; }
   @media (min-width:940px) {
     body { max-width:1200px; padding:20px 28px 48px; }
     .cockpit-grid { display:grid; grid-template-columns:1.06fr 0.94fr; gap:20px; align-items:start; }
@@ -39,20 +32,14 @@
 
   .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
   .brand { display:flex; align-items:center; gap:10px; }
-  .badge-t4l { background:linear-gradient(135deg,rgba(206,178,143,0.32),rgba(206,178,143,0.06)); border:1px solid rgba(206,178,143,0.65); color:var(--gold-hi); font-weight:900; font-size:12px; padding:6px 10px; border-radius:10px; letter-spacing:1.2px; }
+  .badge-t4l { background:linear-gradient(135deg,rgba(206,178,143,0.32),rgba(206,178,143,0.06)); border:1px solid rgba(206,178,143,0.65); color:var(--gold-hi); font-weight:900; font-size:11.5px; padding:6px 9px; border-radius:10px; letter-spacing:1px; }
   .brand-title { font-size:17px; font-weight:800; line-height:1.15; }
   .brand-sub { font-size:10px; color:var(--gold); font-weight:700; letter-spacing:0.6px; text-transform:uppercase; }
   .icon-btns { display:flex; gap:6px; }
   .icon-btn { background:var(--glass); backdrop-filter:blur(18px); border:1px solid var(--border); box-shadow:var(--spec); color:var(--text); border-radius:11px; padding:7px 9px; font-size:13px; cursor:pointer; }
-  .icon-btn.on { border-color:rgba(206,178,143,0.7); background:var(--gold-dim); color:var(--gold-hi); }
+  .icon-btn.on { border-color:rgba(206,178,143,0.75); background:var(--gold-dim); color:var(--gold-hi); }
 
-  /* Живая строка состояния команды */
-  .cmd-bar {
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    background:linear-gradient(90deg,rgba(94,176,255,0.18),rgba(206,178,143,0.15));
-    border:1px solid rgba(94,176,255,0.45); border-radius:14px; padding:9px 12px;
-    margin-bottom:10px; font-size:12px; font-weight:700; color:#e6f2ff;
-  }
+  .cmd-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(90deg,rgba(94,176,255,0.18),rgba(206,178,143,0.15)); border:1px solid rgba(94,176,255,0.45); border-radius:14px; padding:9px 12px; margin-bottom:10px; font-size:12px; font-weight:700; color:#e6f2ff; }
   .cmd-bar.done { background:rgba(61,214,140,0.14); border-color:rgba(61,214,140,0.45); color:var(--green); }
   .spin { display:inline-block; width:13px; height:13px; border:2px solid rgba(255,255,255,0.25); border-top-color:var(--blue); border-radius:50%; animation:sp 0.7s linear infinite; margin-right:6px; vertical-align:-2px; }
   @keyframes sp { to{transform:rotate(360deg)} }
@@ -75,14 +62,12 @@
   @keyframes pDrl { 0%,100%{opacity:0.78;} 50%{opacity:1;} }
 
   .hud-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
-  .hud-tile { background:var(--glass); backdrop-filter:blur(18px); border:1px solid var(--border); box-shadow:var(--spec); border-radius:16px; padding:10px 10px; }
+  .hud-tile { background:var(--glass); backdrop-filter:blur(18px); border:1px solid var(--border); box-shadow:var(--spec); border-radius:16px; padding:10px; }
   .hud-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.45px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
   .hud-val { font-size:19px; font-weight:800; margin:3px 0 2px; }
   .hud-sub { font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .bar-bg { height:5px; background:#1e2332; border-radius:5px; margin-top:5px; overflow:hidden; }
   .bar-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--green)); transition:width 0.35s; }
-  .bar-fill.warn { background:linear-gradient(90deg,var(--amber),#ffcb6b); }
-  .bar-fill.crit { background:var(--red); }
   .fuel-low .bar-fill { background:var(--red); }
 
   .ibtn { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:50%; background:rgba(206,178,143,0.16); color:var(--gold-hi); font-size:10.5px; font-weight:800; cursor:pointer; border:1px solid rgba(206,178,143,0.42); margin-left:5px; flex-shrink:0; }
@@ -108,7 +93,6 @@
   .chip.active { background:var(--gold-dim); color:var(--gold-hi); border-color:var(--gold); }
   .shift-row { display:flex; align-items:center; gap:5px; margin-top:10px; padding-top:9px; border-top:1px solid var(--border); }
 
-  /* Модуль ресурса масла ДВС и 6DCT260 */
   .oil-hero { display:grid; grid-template-columns:92px 1fr; gap:12px; align-items:center; margin-bottom:10px; }
   .gauge-wrap { position:relative; width:92px; height:92px; display:flex; align-items:center; justify-content:center; }
   .gauge-wrap svg { transform:rotate(-90deg); width:92px; height:92px; }
@@ -142,7 +126,7 @@
   .w-card.low { border-color:var(--blue); background:rgba(94,176,255,0.12); }
   .w-card.high { border-color:var(--amber); background:rgba(255,154,71,0.12); }
   .tpms-advice { font-size:11.5px; color:#d2d8e8; background:#10131c; border-radius:10px; padding:7px 10px; margin-top:6px; border:1px solid var(--border); }
-  ..swap-alert { font-size:11.5px; border-radius:10px; padding:7px 10px; margin-top:6px; font-weight:700; background:rgba(255,154,71,0.14); border:1px solid rgba(255,154,71,0.45); color:var(--amber); }
+  .swap-alert { font-size:11.5px; border-radius:10px; padding:7px 10px; margin-top:6px; font-weight:700; background:rgba(255,154,71,0.14); border:1px solid rgba(255,154,71,0.45); color:var(--amber); }
   table.p-tbl { width:100%; border-collapse:collapse; font-size:11px; margin-top:6px; }
   .p-tbl th, .p-tbl td { padding:5px 4px; border-bottom:1px solid var(--border); text-align:left; }
   .p-tbl th { color:var(--gold-hi); font-size:10px; text-transform:uppercase; }
@@ -179,20 +163,8 @@
   .check-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:13px; }
   .hist-item { font-size:12px; padding:6px 0; border-bottom:1px solid var(--border); color:#d0d5e2; display:flex; justify-content:space-between; align-items:center; gap:8px; }
 
-  /* Нативная нижняя навигация на телефоне (Tesla / StarLine стиль) */
-  .mob-nav {
-    position:fixed; left:10px; right:10px; bottom:calc(8px + env(safe-area-inset-bottom));
-    max-width:520px; margin-inline:auto; z-index:80;
-    display:grid; grid-template-columns:repeat(4,1fr); gap:4px;
-    background:rgba(13,16,24,0.92); backdrop-filter:blur(22px);
-    border:1px solid rgba(255,255,255,0.12); box-shadow:0 12px 32px rgba(0,0,0,0.65);
-    border-radius:18px; padding:5px;
-  }
-  .mob-tab {
-    background:transparent; border:none; border-radius:13px; padding:6px 4px;
-    display:flex; flex-direction:column; align-items:center; gap:2px;
-    color:var(--muted); font-size:10.5px; font-weight:700; cursor:pointer;
-  }
+  .mob-nav { position:fixed; left:10px; right:10px; bottom:calc(8px + env(safe-area-inset-bottom)); max-width:520px; margin-inline:auto; z-index:80; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:rgba(13,16,24,0.92); backdrop-filter:blur(22px); border:1px solid rgba(255,255,255,0.12); box-shadow:0 12px 32px rgba(0,0,0,0.65); border-radius:18px; padding:5px; }
+  .mob-tab { background:transparent; border:none; border-radius:13px; padding:6px 4px; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted); font-size:10.5px; font-weight:700; cursor:pointer; }
   .mob-tab .ico { font-size:16px; line-height:1.1; }
   .mob-tab.active { background:var(--gold-dim); color:var(--gold-hi); border:1px solid rgba(206,178,143,0.35); }
 
@@ -207,14 +179,14 @@
 
 <div class="topbar">
   <div class="brand">
-    <span class="badge-t4l">T4L</span>
+    <span class="badge-t4l">T4L V12</span>
     <div>
       <div class="brand-title">TENET T4L Active</div>
       <div class="brand-sub">1.5T MPI • Wet 6DCT260 • АИ-95</div>
     </div>
   </div>
   <div class="icon-btns">
-    <button class="icon-btn" id="fastModeBtn" onclick="toggleFastTap()" title="Режим мгновенного пуска в 1 касание (без окна подтверждения)">⚡</button>
+    <button class="icon-btn" id="fastModeBtn" onclick="toggleFastTap()" title="Режим пуска в 1 клик (без окна подтверждения)">⚡</button>
     <button class="icon-btn" onclick="loadCloud(true);refreshWeather();toast('Синхронизировано')" title="Обновить сейчас">🔄</button>
     <button class="icon-btn" onclick="openQuickPanel('gloveCard','tabMaint')" title="Сервисная книжка">📖</button>
     <button class="icon-btn" onclick="openQuickPanel('frostCard','tabSched')" title="Погодный интеллект">❄️</button>
@@ -222,14 +194,12 @@
   </div>
 </div>
 
-<!-- Живой конвейер исполнения команды (показывает каждый этап без «тишины») -->
 <div id="cmdBar" class="cmd-bar hidden">
   <div id="cmdBarTxt"><span class="spin"></span>Отправка команды...</div>
   <span id="cmdBarSec" style="font-size:11px;opacity:0.8">0.0с</span>
 </div>
 
 <div class="cockpit-grid">
-  <!-- ЛЕВАЯ КОЛОНКА (На телефоне: Вкладка Пульт + Вкладка ТО/Масло) -->
   <div>
     <!-- ВКЛАДКА 1: ПУЛЬТ -->
     <div id="tabCtrl" class="tab-pane active">
@@ -357,7 +327,6 @@
 
     <!-- ВКЛАДКА 3: РЕСУРС МАСЛА ДВС + 6DCT260 + ТО -->
     <div id="tabMaint" class="tab-pane">
-      <!-- НОВЫЙ МОДУЛЬ: Масло ДВС (560 л = 56000 / расход) + Робот 6DCT260 (5-я, далее каждые 7) -->
       <div class="card">
         <div class="sec-head">
           <span class="sec-label">🛢 Ресурс масла ДВС & КПП 6DCT260 <span class="ibtn" onclick="showHint('oil')">ⓘ</span></span>
@@ -401,7 +370,6 @@
 
         <div id="oilDateSub" style="font-size:11.5px;color:var(--muted);margin-bottom:6px"></div>
 
-        <!-- Быстрая корректировка одометра, среднего расхода после замены и номера замены -->
         <div id="oilEditBox" class="hbox hidden" style="margin-top:8px">
           <div style="font-weight:800;color:var(--gold-hi);margin-bottom:6px">Корректировка исходных данных расчёта</div>
           <div class="row">
@@ -413,7 +381,7 @@
             <div style="flex:1"><div style="font-size:10.5px;color:var(--muted)">Выполнено замен ДВС:</div><input type="number" id="inpOilCount" min="0" step="1"></div>
           </div>
           <div class="row">
-            <div style="flex:1"><div style="font-size:10.5px;color:var(--muted)">Лимит бензина (л, 560 = 120×4.67):</div><input type="number" id="inpFuelBudget" step="5" value="560"></div>
+            <div style="flex:1"><div style="font-size:10.5px;color:var(--muted)">Лимит бензина (560 = 120×4.67):</div><input type="number" id="inpFuelBudget" step="5" value="560"></div>
             <div style="flex:1"><div style="font-size:10.5px;color:var(--muted)">Выполнено замен КПП:</div><input type="number" id="inpDctCount" min="0" step="1"></div>
           </div>
           <div class="row">
@@ -422,14 +390,13 @@
           </div>
         </div>
 
-        <!-- Трекер масла в мокром роботе 6DCT260: 1-я на 5-й замене ДВС, далее каждые 7 (5 -> 12 -> 19 -> 26) -->
         <div id="dctBox" class="dct-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
             <span style="font-size:11.5px;font-weight:800;color:var(--gold-hi)" id="dctTitle">⚙️ Масло КПП 6DCT260 → на 5-й замене ДВС</span>
             <span style="font-size:11px;color:var(--muted)" id="dctRemTxt">~28 112 км</span>
           </div>
           <div class="step-track" id="dctStepTrack"></div>
-          <div style="font-size:11px;color:#c9d0e2" id="dctSubInfo">Формула: 1-я замена на №5 ДВС, далее каждые 7 замен ДВС (№5 → №12 → №19 → №26) • Sinopec DCTF-GS</div>
+          <div style="font-size:11px;color:#c9d0e2">Формула: 1-я замена на №5 ДВС, далее каждые 7 замен ДВС (№5 → №12 → №19 → №26) • Sinopec DCTF-GS</div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
@@ -458,9 +425,9 @@
         <div class="sec-head"><span style="font-weight:800;color:var(--gold-hi)">📖 Сервисная книжка TENET T4L Active</span><span style="cursor:pointer" onclick="toggleId('gloveCard')">✕</span></div>
         <table class="p-tbl">
           <tr><th>Узел / Жидкость</th><th>Заводской оптимум и артикулы</th></tr>
-          <tr><td>Масло ДВС (SQRE4T15C)</td><td><b>4.7 ± 0.2 л</b> • 5W-30 / 0W-30 API SP / ACEA C2/C3 (по топливу: 560 л бензина)</td></tr>
+          <tr><td>Масло ДВС (SQRE4T15C)</td><td><b>4.7 ± 0.2 л</b> • 5W-30 / 0W-30 API SP / ACEA C2/C3 (лимит: 560 л бензина)</td></tr>
           <tr><td>Фильтры ТО</td><td>Масл: <b>480-1012010</b> • Возд: <b>T15-1109111</b> • Салон: <b>N95 (T21-8107011)</b></td></tr>
-          <tr><td>Мокрый робот 6DCT260</td><td><b>Sinopec DCTF-GS</b> (~3.7 л полный / ~2.6 л частичн. • 5-я замена ДВС, далее каждые 7)</td></tr>
+          <tr><td>Мокрый робот 6DCT260</td><td><b>Sinopec DCTF-GS</b> (~3.7 л полн. / ~2.6 л част. • 5-я замена ДВС, далее каждые 7)</td></tr>
           <tr><td>Антифриз / Тормозная</td><td><b>LEC-II (G12+ -40°C)</b> ~8 л • Тормозная <b>DOT-4</b> (раз в 2 года)</td></tr>
           <tr><td>Свечи / Топливо</td><td>Иридиевые (каждые 30 тыс. км) • Бак <b>51 л (АИ-95 оптимум)</b></td></tr>
           <tr><td>Диски и крепёж R18</td><td><b>6.5J×18 ET33</b> • 5×108 • ЦО 60.1 • Болты M14×1.5 (<b>175 Н·м</b>)</td></tr>
@@ -469,7 +436,6 @@
     </div>
   </div>
 
-  <!-- ПРАВАЯ КОЛОНКА (На телефоне: Вкладка График + Вкладка Журнал/Настройки) -->
   <div>
     <!-- ВКЛАДКА 2: ГРАФИК И ПОГОДА -->
     <div id="tabSched" class="tab-pane">
@@ -497,7 +463,7 @@
 
       <div class="card hidden" id="frostCard">
         <div class="sec-head"><span style="font-weight:800">❄️ Погодный интеллект & Анти-пекло</span><span style="cursor:pointer" onclick="toggleId('frostCard')">✕</span></div>
-        <input type="text" id="cityQuery" placeholder="Город или район (напр. Мурино / Санкт-Петербург)">
+        <input type="text" id="cityQuery" placeholder="Город или район (напр. Санкт-Петербург)">
         <div class="row">
           <div style="flex:1"><div style="font-size:11px;color:var(--muted)">2×10м при ≤ (°C):</div><input type="number" id="wDoubleBelow" value="-8"></div>
           <div style="flex:1"><div style="font-size:11px;color:var(--muted)">Пропуск при &gt; (°C):</div><input type="number" id="wSkipAbove" value="10"></div>
@@ -562,7 +528,6 @@
   </div>
 </div>
 
-<!-- Нижнее мобильное меню (Tesla / StarLine) -->
 <nav class="mob-nav">
   <button class="mob-tab active" data-tab="tabCtrl" onclick="switchTab('tabCtrl')"><span class="ico">🚘</span><span>Пульт</span></button>
   <button class="mob-tab" data-tab="tabSched" onclick="switchTab('tabSched')"><span class="ico">⏱</span><span>График</span></button>
@@ -570,7 +535,6 @@
   <button class="mob-tab" data-tab="tabLog" onclick="switchTab('tabLog')"><span class="ico">📜</span><span>Журнал</span></button>
 </nav>
 
-<!-- Модальное окно подтверждения команды -->
 <div id="askModal" class="modal-bg hidden">
   <div class="modal-box">
     <div style="font-weight:800;font-size:15px;margin-bottom:8px;color:var(--gold-hi)">Подтверждение</div>
@@ -579,7 +543,6 @@
   </div>
 </div>
 
-<!-- Модальное окно фиксации замены масла ДВС / КПП 6DCT260 -->
 <div id="oilModal" class="modal-bg hidden">
   <div class="modal-box">
     <div style="font-weight:800;font-size:15px;margin-bottom:8px;color:var(--gold-hi)" id="oilModalTitle">✅ Фиксация замены масла ДВС</div>
@@ -610,7 +573,7 @@ const HINTS = {
   frost:["topHintBox","<b>Погодный алгоритм Active:</b> Учитывает точку росы (ночную корку льда), ветер и простой &gt;36 ч. В жару ≥+25°C включает «Анти-пекло»: проветривает чёрный кузов окнами перед пуском A/C."],
   eng:  ["engHintBox","<b>SQRE4T15C + Мокрый робот 6DCT260:</b> Антифриз греет масляную ванну сцеплений через теплообменник прямо на паркинге! При ≤-8°C ставьте 2×10м. В пробках держите включённым <b>AutoHold</b>."],
   tires:["tireHintBox","<b>Штатные колёса 225/60 R18:</b> На холодную: <b>Шипы 2.3–2.4 бар</b>, <b>Липучка 2.3 бар</b>, <b>Лето 2.2 бар</b>. Диски: 6.5J×18 ET33, 5×108, ЦО 60.1, момент затяжки <b>175 Н·м</b>."],
-  oil:  ["oilHintBox","<b>Формула ресурса по топливу (120 л бензина на 1 л масла в картере):</b> Моточасы и тяжесть городских пробок/прогревов точнее всего отражает сожжённое топливо. Для картера ~4.67 л лимит составляет <b>560 л бензина</b>, то есть интервал в км = <b>56000 ÷ средний расход</b>. Масло в мокром роботе <b>6DCT260</b> привязано к заменам ДВС: <b>1-я замена на №5 ДВС, далее каждые 7 замен ДВС (№5 → №12 → №19 → №26)</b>."],
+  oil:  ["oilHintBox","<b>Формула ресурса по топливу (120 л бензина на 1 л масла в картере):</b> Моточасы и тяжесть пробок/прогревов точнее всего отражает сожжённое топливо. Для картера ~4.67 л лимит равен <b>560 л бензина</b>, то есть интервал в км = <b>56000 ÷ средний расход</b>. Масло в мокром роботе <b>6DCT260</b> привязано к заменам ДВС: <b>1-я замена на №5 ДВС, далее каждые 7 замен ДВС (№5 → №12 → №19 → №26)</b>."],
   to:   ["toHintBox","<b>Обкатка и Гарантия:</b> До 600 км берегите шипы от резких стартов. До 1500 км не крутите ДВС выше 3500 об/мин. <b>ТО №0 на 5000 км ИЛИ в 2 месяца (до 30.01.2027)</b> — что наступит раньше!"],
   wash: ["advHintBox","<b>Мойка зимой (Антикор + Чёрный кузов):</b> Перед морозом всегда просите продуть сжатым воздухом лючок бензобака, ручки, замки и зеркала."],
   akb:  ["advHintBox","<b>Зимний баланс АКБ 12В (60 А·ч):</b> Обогревы стекла, руля и сидений берут до 60А. При ≥8 автозапусках за неделю и коротких поездках проедьте 30–40 мин по трассе/КАД."]
@@ -633,7 +596,6 @@ function showHint(k){
 function vib(ms=16){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(_){} }
 function uid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("id-"+Date.now()+"-"+Math.random().toString(16).slice(2)); }
 
-// Мобильные вкладки
 function switchTab(tabId){
   vib(10);
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === tabId));
@@ -646,7 +608,6 @@ function openQuickPanel(cardId, mobileTabId){
   if(el){ el.classList.remove("hidden"); setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"nearest"}), 60); }
 }
 
-// Режим мгновенного пуска в 1 клик
 let fastTap = localStorage.getItem("tenet_fast_tap") === "1";
 function syncFastTapUI(){
   document.getElementById("fastModeBtn").classList.toggle("on", fastTap);
@@ -658,7 +619,6 @@ function toggleFastTap(){
   toast(fastTap ? "⚡ Включён пуск в 1 клик (без подтверждения)" : "🛡 Включено подтверждение команд");
 }
 
-// 3D Параллакс подиума
 const stage = document.getElementById("heroStage"), wrap = document.getElementById("carWrap");
 stage.addEventListener("mousemove", e => {
   const r = stage.getBoundingClientRect(), nx = (e.clientX - r.left)/r.width - 0.5, ny = (e.clientY - r.top)/r.height - 0.5;
@@ -675,8 +635,7 @@ const DEF_W = { city:"Скандинавские высоты", lat:60.1997, lon
 const DEF_MAINT = { oilChangeCount:0, lastOilOdo:0, lastOilDate:"2026-11-30", oilAvgCons:null, fuelBudgetL:560, dctChangeCount:0, lastDctAtOilNum:0, log:[] };
 
 let meteo=null, editingId=null, edType="WEEKLY", edTimeMode="DEPARTURE", edCycles=0, selectedDays=new Set([1,2,3,4,5]), pendingAct=null;
-let cloudLoaded=false, gistEtag="", lastSyncMs=0, pushChain=Promise.resolve();
-let cmdWatch = null; // { act, label, sentAt, stage, prevResult, prevWarmup }
+let cloudLoaded=false, gistEtag="", lastSyncMs=0, pushChain=Promise.resolve(), cmdWatch=null;
 
 let state = {
   pauseAll:false, skipDate:"", manualAction:"", todayShiftDate:"", todayShiftMin:0,
@@ -713,12 +672,11 @@ function norm(s){
   return s;
 }
 
-// ---------- Расчёт ресурса масла ДВС (56000 / расход) и КПП 6DCT260 (5-я, далее +7) ----------
 function calcOilAndDct(){
   const m = state.maintenance || DEF_MAINT;
   const odo = Math.max(0, Number(state.telemetry.odometerKm || 0));
   const avgCons = Math.max(3.5, Math.min(30, Number(m.oilAvgCons || state.telemetry.avgCons || 9.9)));
-  const budgetL = Math.max(200, Number(m.fuelBudgetL || 560)); // 560 л => 56000 / avgCons
+  const budgetL = Math.max(200, Number(m.fuelBudgetL || 560));
   const intervalKm = Math.round((budgetL * 100) / avgCons);
   const lastOdo = Math.max(0, Number(m.lastOilOdo || 0));
   const drivenKm = Math.max(0, odo - lastOdo);
@@ -732,7 +690,6 @@ function calcOilAndDct(){
   const dctCount = Math.max(0, Math.floor(Number(m.dctChangeCount || 0)));
   const lastDctOil = Math.max(0, Math.floor(Number(m.lastDctAtOilNum || 0)));
 
-  // Первая замена масла в коробке на 5-й замене ДВС, далее каждые 7 замен ДВС (5 -> 12 -> 19 -> 26...)
   let nextDctAtOil, cycleStart, cycleLen;
   if(dctCount === 0 && lastDctOil === 0){
     nextDctAtOil = 5; cycleStart = 1; cycleLen = 5;
@@ -747,7 +704,6 @@ function calcOilAndDct(){
   const dctRemKm = remKm + (oilsLeftToDct - 1) * intervalKm;
   const isDctDueThisOil = (nextOilNum === nextDctAtOil);
 
-  // Оценка по времени (12 мес. с прошлой замены + прогноз по дневному темпу)
   const lastDt = new Date(m.lastOilDate || localStorage.getItem("tenet_buy") || "2026-11-30");
   const daysSinceOil = Math.max(1, Math.floor((Date.now() - lastDt.getTime()) / 86400000));
   const daysLeftYear = Math.max(0, 365 - daysSinceOil);
@@ -913,8 +869,7 @@ function renderSmartAdvisors(curT){
 function renderOilModule(){
   const c = calcOilAndDct();
   const arc = document.getElementById("oilGaugeArc");
-  const circ = 257.6;
-  arc.style.strokeDashoffset = String(circ * (1 - c.lifePct / 100));
+  arc.style.strokeDashoffset = String(257.6 * (1 - c.lifePct / 100));
   const col = c.lifePct <= 12 ? "var(--red)" : (c.lifePct <= 28 ? "var(--amber)" : "var(--green)");
   arc.style.stroke = col;
   const pctEl = document.getElementById("oilLifePct");
@@ -927,7 +882,7 @@ function renderOilModule(){
   document.getElementById("oilRemKm").style.color = c.remKm <= 500 ? "var(--red)" : "var(--gold-hi)";
   document.getElementById("oilOdoCons").textContent = `${c.odo.toLocaleString("ru-RU")} км • ${c.avgCons}л`;
 
-  let subParts = [`Пройдено с замены: ${c.drivenKm.toLocaleString("ru-RU")} км (остаток лимита ${c.remL} л)`];
+  let subParts = [`Пройдено с замены: ${c.drivenKm.toLocaleString("ru-RU")} км (остаток ${c.remL} л)`];
   if(c.estDaysByKm !== null && c.estDaysByKm < c.daysLeftYear){
     const estDt = new Date(Date.now() + c.estDaysByKm * 86400000);
     subParts.push(`прогноз ТО: ~${pad(estDt.getDate())}.${pad(estDt.getMonth()+1)}.${estDt.getFullYear()}`);
@@ -936,7 +891,6 @@ function renderOilModule(){
   }
   document.getElementById("oilDateSub").textContent = subParts.join(" • ");
 
-  // Визуализация шагов коробки 6DCT260 (5, далее +7: 12, 19, 26...)
   const dctBox = document.getElementById("dctBox");
   dctBox.className = "dct-box" + (c.isDctDueThisOil ? " due" : "");
   document.getElementById("dctTitle").textContent = c.isDctDueThisOil
@@ -948,9 +902,7 @@ function renderOilModule(){
 
   let trackHtml = "";
   for(let n = c.cycleStart; n < c.cycleStart + c.cycleLen; n++){
-    const isDone = n <= c.oilCount;
-    const isCur  = n === c.nextOilNum;
-    const isDct  = n === c.nextDctAtOil;
+    const isDone = n <= c.oilCount, isCur = n === c.nextOilNum, isDct = n === c.nextDctAtOil;
     let cls = "step-dot" + (isDone ? " done" : "") + (isCur ? " cur" : "") + (isDct ? " dct" : "");
     trackHtml += `<div class="${cls}">${isDone ? "✓" : "№"}${n}${isDct ? "⚙️" : ""}</div>`;
   }
@@ -960,7 +912,7 @@ function renderOilModule(){
   document.getElementById("oilLogCnt").textContent = String(logs.length);
   document.getElementById("oilLogBox").innerHTML = logs.length
     ? logs.map(x => `<div class="hist-item"><span><b>${x.date}</b> — ${x.text}</span><button style="background:none;color:var(--muted);padding:2px 6px" onclick="deleteOilLog('${x.id}')">✕</button></div>`).join("")
-    : `<div style="font-size:11.5px;color:var(--muted)">Записей замен пока нет (автомобиль новый, идёт интервал до замены №1).</div>`;
+    : `<div style="font-size:11.5px;color:var(--muted)">Записей замен пока нет (идёт интервал до замены №1).</div>`;
 }
 
 function renderUI(){
@@ -1075,7 +1027,6 @@ function renderUI(){
   });
 }
 
-// Энергоэффективный снежный Canvas (0% GPU/батареи в плюсовую погоду и в фоне!)
 const cvs=document.getElementById("fxCanvas"), ctx=cvs.getContext("2d");
 const flk=Array.from({length:28},()=>({x:Math.random()*500,y:Math.random()*260,r:Math.random()*1.8+0.7,s:Math.random()*0.55+0.25}));
 let snowRunning = false;
@@ -1098,7 +1049,6 @@ function animSnow(){
   requestAnimationFrame(animSnow);
 }
 
-// ---------- Сверхбыстрая облачная синхронизация с ETag (304 = 0 квоты GitHub!) ----------
 async function loadCloud(force=false){
   if(document.hidden && !force) return;
   const g=localStorage.getItem("tenet_gist")||"", t=localStorage.getItem("tenet_token")||"";
@@ -1118,7 +1068,6 @@ async function loadCloud(force=false){
   } catch(_){}
 }
 
-// Очередь записи без гонок (для настроек/таймеров)
 function pushCloud(fn){
   pushChain = pushChain.then(async () => {
     const g=localStorage.getItem("tenet_gist")||"", t=localStorage.getItem("tenet_token")||"";
@@ -1143,7 +1092,6 @@ function pushCloud(fn){
   return pushChain;
 }
 
-// МГНОВЕННАЯ отправка команды (1 прямой PATCH без предварительного GET — в 2 раза быстрее!)
 async function sendManualFast(act){
   const g=localStorage.getItem("tenet_gist")||"", t=localStorage.getItem("tenet_token")||"";
   if(!g||!t){ openQuickPanel("setupCard","tabLog"); return toast("Настройте Gist в ⚙️"); }
@@ -1152,149 +1100,4 @@ async function sendManualFast(act){
   cmdWatch = { act, label, sentAt:Date.now(), stage:"SENDING", prevResult:state.lastResult, prevWarmup:state.activeWarmup };
   updateCmdBarUI();
 
-  if(!cloudLoaded) await loadCloud(true);
-  state.manualAction = act;
-  state.startNow = false;
-  try {
-    const pr = await fetch(`https://api.github.com/gists/${g}`, {
-      method:"PATCH",
-      headers:{"Authorization":`Bearer ${t}`,"Accept":"application/vnd.github+json","Content-Type":"application/json"},
-      body:JSON.stringify({files:{"tenet_schedule.json":{content:JSON.stringify(state,null,2)}}})
-    });
-    const et = pr.headers.get("ETag"); if(et) gistEtag = et;
-    if(cmdWatch && cmdWatch.act === act){ cmdWatch.stage = "QUEUED"; updateCmdBarUI(); }
-  } catch(_){
-    cmdWatch = null; updateCmdBarUI();
-    toast("⚠️ Сбой отправки команды");
-  }
-}
-
-function checkCmdWatchProgress(rem){
-  if(!cmdWatch) return;
-  if(cmdWatch.stage === "QUEUED" && (!rem.manualAction || rem.manualAction === "")){
-    cmdWatch.stage = "EXECUTING";
-  }
-  if((rem.lastResult && rem.lastResult !== cmdWatch.prevResult) || (rem.activeWarmup && rem.activeWarmup !== cmdWatch.prevWarmup)){
-    cmdWatch.stage = "DONE";
-    cmdWatch.doneMsg = rem.lastResult || rem.activeWarmup;
-    vib([20, 40, 20]);
-    setTimeout(() => { if(cmdWatch && cmdWatch.stage === "DONE"){ cmdWatch = null; updateCmdBarUI(); } }, 5500);
-  }
-  updateCmdBarUI();
-}
-
-function updateCmdBarUI(){
-  const bar = document.getElementById("cmdBar"), txt = document.getElementById("cmdBarTxt"), sec = document.getElementById("cmdBarSec");
-  if(!cmdWatch){ bar.classList.add("hidden"); return; }
-  bar.classList.remove("hidden");
-  const elap = ((Date.now() - cmdWatch.sentAt) / 1000).toFixed(1);
-  sec.textContent = `${elap}с`;
-  bar.classList.toggle("done", cmdWatch.stage === "DONE");
-  if(cmdWatch.stage === "SENDING"){
-    txt.innerHTML = `<span class="spin"></span>⚡ Отправка «${cmdWatch.label}»...`;
-  } else if(cmdWatch.stage === "QUEUED"){
-    const hint = Number(elap) > 5 ? " (если >5с — обновите TenetAgent.ps1 на ПК до V11.1!)" : "";
-    txt.innerHTML = `<span class="spin"></span>📡 В облаке • Жду захвата ПК${hint}`;
-  } else if(cmdWatch.stage === "EXECUTING"){
-    txt.innerHTML = `<span class="spin"></span>🔧 ПК принял «${cmdWatch.label}»! Выполняется в TENET...`;
-  } else if(cmdWatch.stage === "DONE"){
-    txt.innerHTML = `✅ ${cmdWatch.doneMsg || "Команда выполнена!"}`;
-  }
-  if(Number(elap) > 55 && cmdWatch.stage !== "DONE"){ cmdWatch = null; bar.classList.add("hidden"); }
-}
-
-function shiftToday(dm){ vib(12); pushCloud(s=>{const td=todayStr();s.todayShiftMin=(s.todayShiftDate===td?(s.todayShiftMin||0):0)+dm;s.todayShiftDate=td;}); toast(`Сдвиг: ${dm>0?"+"+dm:dm} мин`); }
-function resetShiftToday(){ pushCloud(s=>{s.todayShiftMin=0;s.todayShiftDate="";}); toast("Сдвиг сброшен"); }
-function quickDeparture(m){ vib(15); const d=new Date(Date.now()+m*60000); pushCloud(s=>s.timers.push({id:uid(),label:`Выхожу через ${m} мин`,timeMode:"DEPARTURE",hour:d.getHours(),minute:d.getMinutes(),cycles:0,useRuCalendar:false,isEnabled:true,type:"SPECIFIC_DATE",daysOfWeek:[],year:d.getFullYear(),month:d.getMonth()+1,dayOfMonth:d.getDate()})); toast(`🚗 Выезд через ${m} мин добавлен`); }
-function toggleSkipTomorrow(){ vib(12); const tmr=tomorrowStr(); pushCloud(s=>{s.skipDate=(s.skipDate===tmr)?"":tmr;}); }
-function togglePauseAll(){ vib(12); pushCloud(s=>{s.pauseAll=!s.pauseAll;}); }
-
-function saveCreds(){
-  localStorage.setItem("tenet_gist",document.getElementById("gistId").value.trim());
-  localStorage.setItem("tenet_token",document.getElementById("ghToken").value.trim());
-  localStorage.setItem("tenet_buy",document.getElementById("buyDateInp").value);
-  localStorage.setItem("tenet_price",document.getElementById("fuelPriceInp").value);
-  gistEtag = ""; toggleId("setupCard"); loadCloud(true); toast("Настройки сохранены");
-}
-
-function syncFrost(){
-  const w=state.weather;
-  document.getElementById("cityQuery").value=w.city;
-  document.getElementById("wDoubleBelow").value=w.doubleBelowTemp;
-  document.getElementById("wSkipAbove").value=w.skipAboveTemp;
-  document.getElementById("wWindChill").checked=w.useWindChill!==false;
-  document.getElementById("wSnowBoost").checked=w.boostOnSnowIce!==false;
-  document.getElementById("wSummerCool").checked=w.coolSummerEnabled!==false;
-  document.getElementById("wSummerVent").checked=w.summerVent!==false;
-  document.getElementById("wNightEnable").checked=!!w.nightGuardEnabled;
-  document.getElementById("wNightBelow").value=w.nightBelowTemp;
-  document.getElementById("wNightHour").value=w.nightHour;
-}
-
-async function saveWeatherSettings(){
-  const q = document.getElementById("cityQuery").value.trim() || "Скандинавские высоты";
-  let newLat = state.weather.lat, newLon = state.weather.lon;
-  if(q !== state.weather.city){
-    try {
-      const gr = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=ru&format=json`);
-      if(gr.ok){ const gd = await gr.json(); if(gd.results && gd.results.length){ newLat = gd.results[0].latitude; newLon = gd.results[0].longitude; } }
-    } catch(_){}
-  }
-  await pushCloud(s => {
-    s.weather.city = q; s.weather.lat = newLat; s.weather.lon = newLon;
-    s.weather.doubleBelowTemp = Number(document.getElementById("wDoubleBelow").value);
-    s.weather.skipAboveTemp = Number(document.getElementById("wSkipAbove").value);
-    s.weather.useWindChill = document.getElementById("wWindChill").checked;
-    s.weather.boostOnSnowIce = document.getElementById("wSnowBoost").checked;
-    s.weather.coolSummerEnabled = document.getElementById("wSummerCool").checked;
-    s.weather.summerVent = document.getElementById("wSummerVent").checked;
-    s.weather.nightGuardEnabled = document.getElementById("wNightEnable").checked;
-    s.weather.nightBelowTemp = Number(document.getElementById("wNightBelow").value);
-    s.weather.nightHour = Number(document.getElementById("wNightHour").value);
-  });
-  toggleId("frostCard"); refreshWeather(); toast("Погодные условия сохранены");
-}
-
-function renderDays(){ const b=document.getElementById("daysRow"); b.innerHTML=""; dNames.forEach(([n,l])=>{ const d=document.createElement("div"); d.className="day-chip"+(selectedDays.has(n)?" active":""); d.textContent=l; d.onclick=()=>{selectedDays.has(n)?selectedDays.delete(n):selectedDays.add(n);renderDays();}; b.appendChild(d); }); }
-function presetDays(a){ selectedDays=new Set(a); renderDays(); }
-function setEdTimeMode(m){ edTimeMode=m; document.getElementById("modeDep").className=m==="DEPARTURE"?"active":""; document.getElementById("modeStart").className=m==="START"?"active":""; }
-function setEdType(tp){ edType=tp; document.getElementById("tabWeekly").className=tp==="WEEKLY"?"active":""; document.getElementById("tabDate").className=tp==="SPECIFIC_DATE"?"active":""; document.getElementById("weeklyBlock").classList.toggle("hidden",tp!=="WEEKLY"); document.getElementById("edDate").classList.toggle("hidden",tp!=="SPECIFIC_DATE"); }
-function setEdCycles(c){ edCycles=c; [0,1,2].forEach(n=>document.getElementById("cyc"+n).className=(c===n?"active":"")); }
-function openEditor(tm){
-  document.getElementById("editorCard").classList.remove("hidden");
-  if(!tm){ editingId=null; document.getElementById("edLabel").value=""; document.getElementById("edTime").value="07:18"; document.getElementById("edDate").valueAsDate=new Date(); document.getElementById("edRuCal").checked=true; selectedDays=new Set([1,2,3,4,5]); setEdTimeMode("DEPARTURE"); setEdType("WEEKLY"); setEdCycles(0); }
-  else { editingId=tm.id; document.getElementById("edLabel").value=tm.label||""; document.getElementById("edTime").value=`${pad(tm.hour)}:${pad(tm.minute)}`; document.getElementById("edDate").value=`${tm.year}-${pad(tm.month)}-${pad(tm.dayOfMonth)}`; document.getElementById("edRuCal").checked=tm.useRuCalendar!==false; selectedDays=new Set(tm.daysOfWeek||[1,2,3,4,5]); setEdTimeMode(tm.timeMode||"DEPARTURE"); setEdType(tm.type||"WEEKLY"); setEdCycles(tm.cycles??0); }
-  renderDays();
-}
-function closeEditor(){ document.getElementById("editorCard").classList.add("hidden"); }
-function saveEditor(){
-  const [h,m]=document.getElementById("edTime").value.split(":").map(Number); let y=2026,mo=12,d=7;
-  if(edType==="SPECIFIC_DATE") [y,mo,d]=document.getElementById("edDate").value.split("-").map(Number);
-  pushCloud(s=>{ const o={id:editingId||uid(),label:document.getElementById("edLabel").value.trim(),timeMode:edTimeMode,hour:h,minute:m,cycles:edCycles,useRuCalendar:document.getElementById("edRuCal").checked,isEnabled:true,type:edType,daysOfWeek:Array.from(selectedDays),year:y,month:mo,dayOfMonth:d}; const i=s.timers.findIndex(x=>x.id===editingId); if(i>=0)s.timers[i]=o; else s.timers.push(o); });
-  closeEditor(); toast("Выезд сохранён");
-}
-
-// Инициализация
-document.getElementById("gistId").value=localStorage.getItem("tenet_gist")||"";
-document.getElementById("ghToken").value=localStorage.getItem("tenet_token")||"";
-document.getElementById("buyDateInp").value=localStorage.getItem("tenet_buy")||"2026-11-30";
-document.getElementById("fuelPriceInp").value=localStorage.getItem("tenet_price")||"61.5";
-syncFastTapUI(); renderDays(); loadCloud(true);
-
-// Мгновенная синхронизация при разблокировке экрана телефона
-document.addEventListener("visibilitychange", () => { if(!document.hidden){ ensureSnowLoop(); loadCloud(false); } });
-
-// Адаптивный опрос: во время ожидания ответа на команду — каждые 1.5 сек (по ETag = 0 лимита!), в покое — каждые 8 сек
-setInterval(() => {
-  if(document.hidden) return;
-  if(cmdWatch){ loadCloud(false); }
-}, 1500);
-setInterval(() => { if(!document.hidden && !cmdWatch) loadCloud(false); }, 8000);
-setInterval(refreshWeather, 600000);
-setInterval(() => {
-  if(cmdWatch) updateCmdBarUI();
-  if(state.activeWarmup) renderUI();
-}, 300);
-</script>
-</body>
-</html>
+  if(!cloudLoaded) await loadCloud(
