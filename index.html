@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05060a">
-<title>TENET T4L Active • V16 Drive-Mode Flagship</title>
+<title>TENET T4L Active • V17 Autonomous Quantum</title>
 <style>
 :root{--bg:#05060a;--glass:rgba(16,19,28,0.86);--card2:#0d1019;--border:rgba(255,255,255,0.085);--spec:inset 0 1px 0 rgba(255,255,255,0.11);--gold:#ceb28f;--gold-hi:#f2dac0;--gold-dim:rgba(206,178,143,0.16);--blue:#5eb0ff;--blue-dim:rgba(94,176,255,0.15);--red:#e5484d;--amber:#ff9a47;--green:#3dd68c;--text:#f5f7fb;--muted:#8b93a8}
 *{box-sizing:border-box;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -150,7 +150,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
 
 <div class="topbar">
   <div class="brand">
-    <span class="badge-t4l">T4L • V16</span>
+    <span class="badge-t4l">T4L • V17</span>
     <div>
       <div class="brand-title">TENET T4L Active</div>
       <div class="brand-sub">SQRE4T15C (147 л.с.) • 6DCT 626DHA • Монте-Карло 1–20м</div>
@@ -1035,7 +1035,10 @@ function renderThermalAndAdvisors(mc){
   document.getElementById("qOpt").className=(q>0.6&&q<0.92)?"active":"";
   document.getElementById("qMax").className=q>=0.92?"active":"";
 
-  document.getElementById("glassIceStatus").innerHTML=mc.tAir>3?`🟢 Стекло чистое • роса ${mc.dew.toFixed(1)}°C, влажн. ${mc.rh}% • вязкость 5W-30: ${mc.vEng0}→${mc.vEng1} сСт`:(mc.hasGlaze?`🧊 <b>Риск инея/льда на стекле!</b> (роса ${mc.dew.toFixed(1)}°C, влажн. ${mc.rh}%) • КПП: ${mc.vDct0}→${mc.vDct1} сСт`:`❄️ Сухой холод (роса ${mc.dew.toFixed(1)}°C) • КПП DCTF: ${mc.vDct0}→${mc.vDct1} сСт`);
+  const cabT=state.telemetry.cabinTemp,clmT=state.telemetry.climateTarget,bObj=state.bayes||{mu:1,sigma:0.085,n:0};
+  const cabTag=(cabT!==undefined&&cabT!==null)?` • 🚘 Салон: <b>${cabT}°C</b>`+(clmT?` (климат ${clmT}°C)`:""):"";
+  const oilRel=Math.round(100*Math.exp(-Math.pow((calcOilAndDct().burnedL||0)/610,2.6))*10)/10;
+  document.getElementById("glassIceStatus").innerHTML=(mc.tAir>3?`🟢 Стекло чистое`:(mc.hasGlaze?`🧊 <b>Риск инея/льда!</b>`:`❄️ Сухой холод`))+`${cabTag} • роса ${mc.dew.toFixed(1)}°C • 5W-30: ${mc.vEng0}→${mc.vEng1} сСт • 🧬 Байес μ=${bObj.mu} (n=${bObj.n}) • Вейбулл масла: <b>${oilRel}%</b>`;
 
   const wVal=document.getElementById("washVal"),wSub=document.getElementById("washSub"),swBox=document.getElementById("swapAlertBox");
   const season=state.weather.tireSeason||localStorage.getItem("tenet_season")||"STUD";
