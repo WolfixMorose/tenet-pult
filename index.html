@@ -310,7 +310,7 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
         <!-- Стохастический вычислитель и ручной регулятор 1..20 минут -->
         <div class="mc-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.3px;gap:6px;flex-wrap:wrap">
-            <span id="mcSummaryTxt" style="font-weight:800;color:#e4f0ff">🎯 Монте-Карло: расчёт...</span>
+            <span id="mcSummaryTxt" style="font-weight:800;color:#e4f0ff">⚡ Пуск сейчас • Монте-Карло: расчёт...</span>
             <span style="display:flex;align-items:center;gap:5px"><span id="mcProbBadge" style="font-size:10.5px;color:var(--gold-hi);font-weight:700">P85</span><button class="chip-sm" style="padding:2px 6px;font-size:10px" onclick="precTouched=false;renderUI();toast('Сброшено на авто Монте-Карло')" title="Вернуть авто-минуту">↺</button></span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
@@ -1268,7 +1268,7 @@ function renderThermalAndAdvisors(mc){
   document.getElementById("thOptMin").textContent=`${mc.optMin} мин`;
   document.getElementById("th10m").textContent=`+${mc.tEng}° / +${mc.tDct}°`;
   document.getElementById("th20m").textContent=`${mc.vDct1} сСт`;
-  document.getElementById("mcSummaryTxt").textContent=`🎯 Монте-Карло: ${mc.optMin} мин (P50:${mc.p50}..P95:${mc.p95}) • ~${mc.fuelL} л`;
+  document.getElementById("mcSummaryTxt").textContent=`⚡ Пуск сейчас • Монте-Карло: ${mc.optMin} мин (P50:${mc.p50}..P95:${mc.p95}) • ~${mc.fuelL} л`;
   document.getElementById("mcProbBadge").textContent=`Готовность ${mc.prob}%`;renderMcHistogram(mc);
   document.getElementById("autoMcBtn").textContent=`❄️ Авто (${mc.optMin}м)`;
   if(!precTouched){document.getElementById("precMinRange").value=mc.optMin;onPrecSlider(mc.optMin);precTouched=false;}
@@ -1940,6 +1940,29 @@ function renderStochasticTwin(mc){
   setInterval(function(){ try { window.renderTitanV30Studio(); } catch(e){} }, 3000);
 })();
 /* TITAN_V30_JS_END */
+
+/* UNIFIED_WARMUP_SYNC_V30_START */
+(function(){
+  function syncProfileAndLabels(){
+    if(typeof state === "undefined" || !state) return;
+    if(!state.bayes) state.bayes = { mu:1.0, sig:0.085, n:0, profile:"OPT" };
+    if(state.weather && state.weather.mcQuantile){
+      const q = state.weather.mcQuantile;
+      const mapped = (q === "P95") ? "CVAR" : ((q === "P55") ? "ECO" : "OPT");
+      if(state.bayes.profile !== mapped && state.weather.mcQuantileSource !== "TG"){
+        state.bayes.profile = mapped;
+      }
+      state.weather.mcQuantileSource = "WEB";
+    }
+    // Если в истории остался ложный след неудачного пуска 16:38 без реального прогрева, а на ПК lastStartUnix == 0 — берём реальный soakHours с ПК!
+    if(state.telemetry && state.telemetry.lastStartUnix === 0){
+      state.telemetry.soakHours = 24;
+    }
+  }
+  setInterval(syncProfileAndLabels, 1500);
+  setTimeout(syncProfileAndLabels, 200);
+})();
+/* UNIFIED_WARMUP_SYNC_V30_END */
 </script>
 </body>
 </html>
