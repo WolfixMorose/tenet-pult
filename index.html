@@ -764,84 +764,95 @@ input:checked + .slider{background:var(--gold)}input:checked + .slider:before{tr
 
 <!-- TITAN_V30_STUDIO_START -->
 <style>
-  .titan-card{margin:14px auto;max-width:980px;background:linear-gradient(155deg,rgba(15,23,42,.94),rgba(9,13,24,.97));border:1px solid rgba(56,189,248,.32);border-radius:18px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.45);color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}
+  .titan-card{margin:14px auto;max-width:980px;background:linear-gradient(155deg,rgba(15,23,42,.95),rgba(8,12,22,.98));border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:16px;box-shadow:0 14px 36px rgba(0,0,0,.5);color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}
   .titan-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid rgba(148,163,184,.16);padding-bottom:10px}
-  .titan-title{font-size:15px;font-weight:800;letter-spacing:.3px;color:#f8fafc;display:flex;align-items:center;gap:8px}
-  .titan-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35)}
+  .titan-title{font-size:15px;font-weight:800;color:#f8fafc;display:flex;align-items:center;gap:8px}
+  .titan-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.38)}
+  .titan-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .titan-tab{cursor:pointer;font-size:12px;font-weight:700;padding:6px 11px;border-radius:10px;border:1px solid rgba(148,163,184,.22);background:rgba(30,41,59,.6);color:#cbd5e1}
+  .titan-tab.act{background:rgba(56,189,248,.2);border-color:#38bdf8;color:#fff}
   .titan-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-bottom:12px}
   .titan-tile{background:rgba(30,41,59,.58);border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:10px}
   .titan-tlbl{font-size:11px;color:#94a3b8;margin-bottom:4px}
   .titan-tval{font-size:16px;font-weight:800;color:#f8fafc}
   .titan-tsub{font-size:11px;color:#cbd5e1;margin-top:3px}
-  .titan-nodes{display:grid;grid-template-columns:1fr;gap:7px;background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.14);border-radius:13px;padding:11px;margin-bottom:12px}
-  .titan-nrow{display:flex; flex-direction:column; gap:3px}
-  .titan-ntop{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1}
+  .titan-nodes{display:grid;grid-template-columns:1fr;gap:7px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.14);border-radius:13px;padding:11px;margin-bottom:11px}
+  .titan-ntop{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;margin-bottom:2px}
   .titan-barbg{height:6px;background:rgba(51,65,85,.75);border-radius:999px;overflow:hidden}
   .titan-barfg{height:100%;border-radius:999px;transition:width .4s ease}
-  .titan-hvac{background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.26);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:10px}
-  .titan-search{display:flex;gap:8px;margin-top:8px}
-  .titan-inp{flex:1;background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:8px 11px;color:#f8fafc;font-size:13px;outline:none}
-  .titan-inp:focus{border-color:#38bdf8}
-  .titan-res{margin-top:8px;font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:10px;background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.18);color:#e2e8f0}
+  .titan-box{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.48;margin-bottom:10px}
+  .titan-inp{background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.32);border-radius:9px;padding:7px 10px;color:#f8fafc;font-size:12.5px;outline:none}
+  .titan-res{margin-top:8px;font-size:12.5px;line-height:1.48;padding:9px 11px;border-radius:10px;background:rgba(30,41,59,.68);border:1px solid rgba(148,163,184,.2)}
+  .tt-hide{display:none!important}
 </style>
 <section class="titan-card" id="titanV30Studio">
   <div class="titan-hdr">
-    <div class="titan-title">🛡️ TITAN V30 • 5-Узловой Цифровой Двойник T4L Active</div>
-    <span class="titan-badge" id="titanSyncBadge">4× C# DLL + Броня LKG</span>
+    <div class="titan-title">🛡️ TITAN V35 APEX • Инженерно-Финансовый Центр T4L Active</div>
+    <span class="titan-badge" id="titanSyncBadge">5× C# DLL • Watchdog 24/7</span>
+  </div>
+  <div class="titan-tabs">
+    <button type="button" class="titan-tab act" id="ttBtnTwin" onclick="window.switchTitanTab('TWIN')">🔥 5-Узловой Двойник</button>
+    <button type="button" class="titan-tab" id="ttBtnAzs" onclick="window.switchTitanTab('AZS')">⛽ АЗС №039 & Экономия</button>
+    <button type="button" class="titan-tab" id="ttBtnIns" onclick="window.switchTitanTab('INS')">🕵️ Закрытые Инсайды</button>
+    <button type="button" class="titan-tab" id="ttBtnScout" onclick="window.switchTitanTab('SCOUT')">🌐 Автономная Разведка</button>
   </div>
 
-  <div class="titan-grid4">
-    <div class="titan-tile">
-      <div class="titan-tlbl">🔋 АКБ 60 А·ч (Кулон)</div>
-      <div class="titan-tval" id="ttBatSoc">94.0%</div>
-      <div class="titan-tsub" id="ttBatSub">Заряд в норме</div>
+  <div id="ttPaneTwin">
+    <div class="titan-grid4">
+      <div class="titan-tile"><div class="titan-tlbl">🔋 АКБ 60 А·ч (Кулон)</div><div class="titan-tval" id="ttBatSoc">94.0%</div><div class="titan-tsub" id="ttBatSub">Заряд в норме</div></div>
+      <div class="titan-tile"><div class="titan-tlbl">🧪 Топливо в масле 4.7л</div><div class="titan-tval" id="ttDilution">0.20%</div><div class="titan-tsub" id="ttDilSub">5W-30 стабильно</div></div>
+      <div class="titan-tile"><div class="titan-tlbl">📡 Лимит пусков T-Box</div><div class="titan-tval" id="ttTboxCnt">0 / 2</div><div class="titan-tsub" id="ttTboxSub">До вкл. зажигания</div></div>
+      <div class="titan-tile"><div class="titan-tlbl">📅 Контроль ТО-0 Дилер</div><div class="titan-tval" id="ttTo0Left">— дн.</div><div class="titan-tsub" id="ttTo0Sub">до 30.01.2027 / 5000 км</div></div>
     </div>
-    <div class="titan-tile">
-      <div class="titan-tlbl">🧪 Топливо в масле 4.7л</div>
-      <div class="titan-tval" id="ttDilution">0.20%</div>
-      <div class="titan-tsub" id="ttDilSub">Вязкость 5W-30 стабильна</div>
+    <div class="titan-nodes">
+      <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:2px" id="ttSimHeader">🔥 5-узловой прогрев SQRE4T15C + 6DCT260:</div>
+      <div><div class="titan-ntop"><span>1. Чугунный блок SQRE4T15C + картер 4.7л</span><b id="ttNodeIron">+45°C • ≤2800 об/мин</b></div><div class="titan-barbg"><div class="titan-barfg" id="ttBarIron" style="width:60%;background:linear-gradient(90deg,#38bdf8,#34d399)"></div></div></div>
+      <div><div class="titan-ntop"><span>2. ГБЦ + выпускной коллектор IEM (ОЖ №1)</span><b id="ttNodeIem">+58°C</b></div><div class="titan-barbg"><div class="titan-barfg" id="ttBarIem" style="width:72%;background:linear-gradient(90deg,#34d399,#fbbf24)"></div></div></div>
+      <div><div class="titan-ntop"><span>3. Жидкостный интеркулер WCAC (ОЖ №2) + Honeywell</span><b id="ttNodeWcac">+16°C</b></div><div class="titan-barbg"><div class="titan-barfg" id="ttBarWcac" style="width:45%;background:#38bdf8"></div></div></div>
+      <div><div class="titan-ntop"><span>4. Мокрый робот Getrag 6DCT260 (Sinopec DCTF-GS)</span><b id="ttNodeDct">310 → 145 сСт (+18°C)</b></div><div class="titan-barbg"><div class="titan-barfg" id="ttBarDct" style="width:55%;background:linear-gradient(90deg,#a78bfa,#38bdf8)"></div></div></div>
     </div>
-    <div class="titan-tile">
-      <div class="titan-tlbl">📡 Лимит пусков T-Box</div>
-      <div class="titan-tval" id="ttTboxCnt">0 / 2</div>
-      <div class="titan-tsub" id="ttTboxSub">До вкл. зажигания</div>
+    <div class="titan-box" id="ttHvacBox">🎛 <b>Ручная печка/кондиционер Active:</b> расчёт крутилок...</div>
+    <div class="titan-box" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.25)" id="ttTpmsAndDrive">🛞 <b>TPMS & 6DCT260:</b> синхронизация...</div>
+  </div>
+
+  <div id="ttPaneAzs" class="tt-hide">
+    <div class="titan-box" style="background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.3)">
+      ⛽ <b>Базовая станция: АЗС «Газпромнефть» №039</b> (Всеволожский р-н, а/д А-122, 36-й км, справа, д. Медный Завод — 5 км от дома)
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px">
+        <label style="font-size:11px;color:#cbd5e1">G-Drive 95 (₽/л)<br><input id="ttInpG95" type="number" step="0.1" value="75.80" class="titan-inp" style="width:100%" oninput="window.recalcTitanAzs()"></label>
+        <label style="font-size:11px;color:#cbd5e1">АИ-95 обычный (₽/л)<br><input id="ttInpR95" type="number" step="0.1" value="74.00" class="titan-inp" style="width:100%" oninput="window.recalcTitanAzs()"></label>
+        <label style="font-size:11px;color:#cbd5e1">Карта «Нам по пути»<br><select id="ttInpTier" class="titan-inp" style="width:100%" onchange="window.recalcTitanAzs()"><option value="SILVER">Серебро (1 б/л)</option><option value="GOLD" selected>Золото (1.5 б/л)</option><option value="PLATINUM">Платина (2 б/л)</option></select></label>
+        <label style="font-size:11px;color:#cbd5e1">Кэшбэк банка МСС 5541 (%)<br><input id="ttInpCb" type="number" step="0.5" value="5" class="titan-inp" style="width:100%" oninput="window.recalcTitanAzs()"></label>
+      </div>
     </div>
-    <div class="titan-tile">
-      <div class="titan-tlbl">📅 Контроль ТО-0 Дилер</div>
-      <div class="titan-tval" id="ttTo0Left">— дн.</div>
-      <div class="titan-tsub" id="ttTo0Sub">до 30.01.2027 / 5000 км</div>
+    <div class="titan-grid4">
+      <div class="titan-tile"><div class="titan-tlbl">💳 Реальная цена 1 л</div><div class="titan-tval" id="ttNetLiter" style="color:#34d399">70.51 ₽</div><div class="titan-tsub" id="ttNetSub">вместо 75.80 ₽ на стеле</div></div>
+      <div class="titan-tile"><div class="titan-tlbl">📉 Цена 1 км пути</div><div class="titan-tval" id="ttRubKm">6.98 ₽/км</div><div class="titan-tsub" id="ttConsUsed">при 9.9 л/100 км</div></div>
+      <div class="titan-tile"><div class="titan-tlbl">⛽ Порция до 1 щелчка</div><div class="titan-tval" id="ttPourL">31 л</div><div class="titan-tsub" id="ttPourRub">~2 186 ₽ (защита EVAP)</div></div>
+      <div class="titan-tile"><div class="titan-tlbl">💰 Резерв экономии</div><div class="titan-tval" id="ttSaveYr" style="color:#fbbf24">~14 200 ₽</div><div class="titan-tsub">на 15 000 км/год</div></div>
+    </div>
+    <div class="titan-box" id="ttAzsVerdict"></div>
+  </div>
+
+  <div id="ttPaneIns" class="tt-hide">
+    <div class="titan-box" style="background:rgba(168,85,247,.09);border-color:rgba(168,85,247,.32)" id="ttInsiderLive"></div>
+    <div class="titan-res">
+      <b>🤫 Закрытые факты инженеров по TENET T4L Active:</b><br>
+      1. <b>MPI vs GDI (SQRE4T15C):</b> распределённый впрыск омывает впускные клапаны присадками G-Drive 95 (0% кокса на клапанах и иммунитет к LSPI при СЖ 9.5:1).<br>
+      2. <b>Запрет долива «под горло»:</b> долив после 1-го отстрела пистолета заливает угольный адсорбер EVAP (ошибка P0441/P0172).<br>
+      3. <b>Единая ванна 6DCT260 (4.0 л Sinopec DCTF-GS):</b> продукты притирки сцеплений K1/K2 плавают в одном масле с соленоидами мехатроника — ваша замена №5 (~28к км) убирает стружку обкатки втрое раньше дилера. В пробке держите <b>AutoHold ВКЛ</b> (убирает 600 Вт трения зоны полунажатого тормоза 15–35%).<br>
+      4. <b>Второй контур ОЖ WCAC:</b> воздушная пробка в жидкостном интеркулере поднимает впуск до +65°C и крадёт +1.3 л/100 км без лампы Check Engine.<br>
+      5. <b>Фильтр 4801012010:</b> только оригинал с силиконовым противодренажным клапаном (иначе 3 сек сухого старта гидронатяжителя цепи ГРМ).
     </div>
   </div>
 
-  <div class="titan-nodes">
-    <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:3px" id="ttSimHeader">🔥 Расчёт 2000 траекторий Холтона: подготовка узлов к выезду</div>
-    <div class="titan-nrow">
-      <div class="titan-ntop"><span>1. Чугунный блок SQRE4T15C + картер 4.7л</span><b id="ttNodeIron">+45°C • ≤2800 об/мин</b></div>
-      <div class="titan-barbg"><div class="titan-barfg" id="ttBarIron" style="width:60%;background:linear-gradient(90deg,#38bdf8,#34d399)"></div></div>
-    </div>
-    <div class="titan-nrow">
-      <div class="titan-ntop"><span>2. ГБЦ + выпускной коллектор IEM (контур ОЖ №1)</span><b id="ttNodeIem">+58°C</b></div>
-      <div class="titan-barbg"><div class="titan-barfg" id="ttBarIem" style="width:72%;background:linear-gradient(90deg,#34d399,#fbbf24)"></div></div>
-    </div>
-    <div class="titan-nrow">
-      <div class="titan-ntop"><span>3. Жидкостный интеркулер WCAC (ОЖ №2) + Honeywell</span><b id="ttNodeWcac">+16°C</b></div>
-      <div class="titan-barbg"><div class="titan-barfg" id="ttBarWcac" style="width:45%;background:#38bdf8"></div></div>
-    </div>
-    <div class="titan-nrow">
-      <div class="titan-ntop"><span>4. Мокрый робот Getrag 6DCT260 (Sinopec DCTF-GS)</span><b id="ttNodeDct">310 → 145 сСт (+18°C)</b></div>
-      <div class="titan-barbg"><div class="titan-barfg" id="ttBarDct" style="width:55%;background:linear-gradient(90deg,#a78bfa,#38bdf8)"></div></div>
-    </div>
+  <div id="ttPaneScout" class="tt-hide">
+    <div class="titan-box" id="ttScoutBox">🌐 Запрос к автономному модулю разведки (ансамбль ECMWF / ICON / GFS + барометр + плотность воздуха + ЦБ РФ CNY)...</div>
   </div>
-
-  <div class="titan-hvac" id="ttHvacBox">🎛 <b>Ручная печка/кондиционер Active (без датчика салона):</b> расчёт вечернего положения крутилок...</div>
-  <div class="titan-hvac" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.25)" id="ttTpmsAndDrive">🛞 <b>TPMS 225/60 R18 & Режим 6DCT260:</b> проверка 4 датчиков...</div>
 
   <div style="margin-top:10px">
-    <div style="font-size:12px;font-weight:700;color:#cbd5e1">🔧 Мгновенная база знаний T4L Active (коды OBD-II / UDS, артикулы ТО, моменты затяжки):</div>
-    <div class="titan-search">
-      <input type="text" id="ttKbQuery" class="titan-inp" placeholder="Введите код (P073F, P0172, U0100) или узел (свечи, фильтр, болты, кпп)..." oninput="window.lookupTitanKb&&window.lookupTitanKb(this.value)">
-    </div>
-    <div class="titan-res" id="ttKbOut">💡 Примеры: <b>P073F</b>, <b>P0172</b>, <b>U0100</b>, <b>фильтр</b>, <b>свечи</b>, <b>кпп</b>, <b>болты</b>, <b>антифриз</b>.</div>
+    <input type="text" id="ttKbQuery" class="titan-inp" style="width:100%;box-sizing:border-box" placeholder="🔍 Поиск по базе T4L Active: P073F, P0172, U0100, фильтр, свечи, кпп, болты, антифриз..." oninput="window.lookupTitanKb&&window.lookupTitanKb(this.value)">
+    <div class="titan-res" id="ttKbOut">💡 Введите код ошибки OBD-II/UDS или название узла для мгновенной заводской справки.</div>
   </div>
 </section>
 <!-- TITAN_V30_STUDIO_END -->
@@ -1823,37 +1834,98 @@ function renderStochasticTwin(mc){
 /* TITAN_V30_JS_START */
 (function(){
   const TITAN_KB = {
-    "P0011":"🔧 <b>P0011 [SQRE4T15C]:</b> Сдвиг фаз впускного распредвала VVT. Проверьте уровень и вязкость масла 5W-30 API SP (4.7 л).",
+    "P0011":"🔧 <b>P0011 [SQRE4T15C]:</b> Сдвиг фаз VVT — проверьте уровень и вязкость 5W-30 API SP (4.7 л) и фильтр 4801012010.",
     "P0016":"🔧 <b>P0016 [SQRE4T15C]:</b> Рассинхронизация ДПКВ/ДПРВ — контроль цепи ГРМ и гидронатяжителя.",
-    "P0171":"🔧 <b>P0171 [SQRE4T15C]:</b> Бедная смесь Банк 1 — проверьте герметичность впуска и клапан продувки адсорбера.",
-    "P0172":"🔧 <b>P0172 [SQRE4T15C]:</b> Богатая смесь Банк 1 — часто возникает зимой при выпаривании бензина из масла после серии коротких холостых прогревов!",
-    "P0234":"🔧 <b>P0234 [Honeywell Turbo]:</b> Передув турбокомпрессора — проверка актуатора вестгейта.",
-    "P0299":"🔧 <b>P0299 [Honeywell Turbo]:</b> Недодув турбины — проверьте патрубки жидкостного интеркулера WCAC.",
-    "P0300":"🔧 <b>P0300 [SQRE4T15C]:</b> Пропуски зажигания — иридиевые свечи <b>3707AAG</b> (замена раз в 30 000 км, момент 25 Н·м) и качество АИ-95.",
-    "P073F":"⚙️ <b>P073F [Getrag 6DCT260]:</b> Затруднённая синхронизация 1-й передачи — проверьте прогрев масла <b>Sinopec DCTF-GS</b> на морозе.",
-    "P0810":"⚙️ <b>P0810 [Getrag 6DCT260]:</b> Управление сцеплением K1/K2 — рекомендуется адаптация точек схватывания мехатроника.",
-    "P0811":"⚙️ <b>P0811 [Getrag 6DCT260]:</b> Перегрев/пробуксовка мокрого сцепления — в пробках обязательно держите включённым <b>AutoHold</b>!",
-    "P287B":"⚙️ <b>P287B [Getrag 6DCT260]:</b> Калибровка вилки переключения передач робота 626DHA.",
-    "U0100":"📡 <b>U0100 [CAN / T-Box]:</b> Потеря связи с ЭБУ ДВС — проверьте просадку АКБ 60 А·ч при морозном старте.",
-    "U0101":"📡 <b>U0101 [CAN / TCU]:</b> Потеря связи с блоком управления КПП 6DCT260.",
-    "C1611":"🛞 <b>C1611 [TPMS]:</b> Падение давления в шине &lt; 2.0 бар или засыпание радиодатчика на морозе.",
-    "ФИЛЬТР":"🛢 <b>Фильтры OEM T4L Active:</b> масляный <b>4801012010</b> (+ шайба пробки ДРМ <b>481H1002041</b>, момент 28 Н·м) • воздушный <b>T15-1109111</b> • салонный N95 <b>T21-8107011</b>.",
-    "МАСЛО":"🛢 <b>Масло ДВС SQRE4T15C:</b> <b>4.7 ± 0.2 л</b> (5W-30 / 0W-30 API SP, ACEA C2/C3). Ресурсная формула: <b>560 л бензина</b> = 56000 ÷ средний расход.",
-    "СВЕЧИ":"⚡ <b>Свечи зажигания:</b> иридиевые OEM <b>3707AAG</b>, регламент 30 000 км, момент затяжки <b>25 Н·м</b>.",
-    "КПП":"⚙️ <b>Робот 626DHA (Getrag 6DCT260):</b> масло <b>Sinopec DCTF-GS</b> (полный объём 4.0±0.2 л / сервисный слив 3.6±0.1 л, пробка 22 Н·м). Схема замен владельца: <b>№5 → №12 → №19 → №26 → №33</b>.",
-    "БОЛТЫ":"🛞 <b>Колёса T4L Active:</b> шины <b>225/60 R18</b>, диски <b>6.5J×18 ET33</b>, сверловка <b>5×108</b>, ЦО <b>DIA 60.1</b>, болты <b>M14×1.5</b> — момент затяжки строго <b>175 Н·м</b>!",
-    "МОМЕНТ":"🔩 <b>Моменты затяжки:</b> колёсные болты M14×1.5 — <b>175 Н·м</b> • сливная пробка масла ДВС — <b>28 Н·м</b> • свечи 3707AAG — <b>25 Н·м</b> • пробки КПП 6DCT260 — <b>22 Н·м</b>.",
-    "АНТИФРИЗ":"❄️ <b>Охлаждающая жидкость (2 контура — ДВС + интеркулер WCAC):</b> <b>9.0 л</b> OAT G12+ (-40°C). Тормозная жидкость: <b>DOT-4</b> (раз в 40 000 км / 2 года)."
+    "P0171":"🔧 <b>P0171 [SQRE4T15C]:</b> Бедная смесь Банк 1 — проверьте подсос воздуха и клапан продувки адсорбера EVAP.",
+    "P0172":"🔧 <b>P0172 [SQRE4T15C]:</b> Богатая смесь — выпаривание бензина из картера после серии коротких зимних прогревов или перелив адсорбера EVAP!",
+    "P0234":"🔧 <b>P0234 [Honeywell]:</b> Передув турбины — проверка вестгейта.",
+    "P0299":"🔧 <b>P0299 [Honeywell]:</b> Недодув турбины — патрубки жидкостного интеркулера WCAC.",
+    "P0300":"🔧 <b>P0300 [SQRE4T15C]:</b> Пропуски зажигания — иридиевые свечи <b>3707AAG</b> (30 тыс. км, 25 Н·м).",
+    "P0441":"⛽ <b>P0441 [EVAP]:</b> Неверная продувка адсорбера — следствие заправки «под горловину» после первого щелчка пистолета!",
+    "P073F":"⚙️ <b>P073F [6DCT260]:</b> Затруднённая синхронизация 1-й передачи на густом Sinopec DCTF-GS.",
+    "P0810":"⚙️ <b>P0810 [6DCT260]:</b> Адаптация точек схватывания мокрых сцеплений K1/K2.",
+    "P0811":"⚙️ <b>P0811 [6DCT260]:</b> Перегрев мокрого сцепления — включите <b>AutoHold</b> в пробке!",
+    "U0100":"📡 <b>U0100 [CAN / T-Box]:</b> Потеря связи с ЭБУ при просадке АКБ 60 А·ч.",
+    "C1611":"🛞 <b>C1611 [TPMS]:</b> Давление в шине &lt; 2.0 бар.",
+    "ФИЛЬТР":"🛢 <b>Фильтры OEM:</b> масляный <b>4801012010</b> (+ шайба <b>481H1002041</b>, 28 Н·м) • воздушный <b>T15-1109111</b> • салонный N95 <b>T21-8107011</b>.",
+    "СВЕЧИ":"⚡ <b>Свечи:</b> иридиевые <b>3707AAG</b> (30 000 км, момент <b>25 Н·м</b>).",
+    "КПП":"⚙️ <b>КПП 626DHA (Getrag 6DCT260):</b> <b>Sinopec DCTF-GS</b> (4.0 л полн. / 3.6 л слив, 22 Н·м), схема <b>№5 → №12 → №19 → №26 → №33</b>.",
+    "БОЛТЫ":"🛞 <b>Колёса:</b> 225/60 R18, 6.5J×18 ET33, 5×108, DIA 60.1, болты <b>M14×1.5 — строго 175 Н·м</b>!",
+    "АНТИФРИЗ":"❄️ <b>ОЖ (2 контура ДВС + WCAC):</b> <b>9.0 л</b> OAT G12+ (-40°C). Тормозная: DOT-4 (40 тыс. км / 2 года)."
+  };
+
+  window.switchTitanTab = function(tab){
+    const map = {TWIN:["ttPaneTwin","ttBtnTwin"], AZS:["ttPaneAzs","ttBtnAzs"], INS:["ttPaneIns","ttBtnIns"], SCOUT:["ttPaneScout","ttBtnScout"]};
+    Object.keys(map).forEach(k => {
+      const p = document.getElementById(map[k][0]), b = document.getElementById(map[k][1]);
+      if(p) p.classList.toggle("tt-hide", k !== tab);
+      if(b) b.classList.toggle("act", k === tab);
+    });
+    window.recalcTitanAzs();
   };
 
   window.lookupTitanKb = function(q){
-    const box = document.getElementById("ttKbOut");
-    if(!box) return;
+    const box = document.getElementById("ttKbOut"); if(!box) return;
     const s = (q||"").trim().toUpperCase();
-    if(!s){ box.innerHTML = "💡 Примеры: <b>P073F</b>, <b>P0172</b>, <b>U0100</b>, <b>фильтр</b>, <b>свечи</b>, <b>кпп</b>, <b>болты</b>, <b>антифриз</b>."; return; }
+    if(!s){ box.innerHTML = "💡 Введите код ошибки OBD-II/UDS (P073F, P0172, P0441) или слово: фильтр, свечи, кпп, болты, антифриз."; return; }
     if(TITAN_KB[s]){ box.innerHTML = TITAN_KB[s]; return; }
     const hits = Object.keys(TITAN_KB).filter(k => k.includes(s) || TITAN_KB[k].toUpperCase().includes(s));
-    box.innerHTML = hits.length ? hits.slice(0,3).map(k => TITAN_KB[k]).join("<br><br>") : "ℹ️ Точного совпадения нет. Попробуйте код OBD (например P073F) или слово: фильтр, масло, свечи, кпп, болты, момент, антифриз.";
+    box.innerHTML = hits.length ? hits.slice(0,3).map(k => TITAN_KB[k]).join("<br><br>") : "ℹ️ Совпадений нет. Попробуйте P073F, P0441, фильтр, свечи, кпп, болты.";
+  };
+
+  try {
+    const savedAzs = JSON.parse(localStorage.getItem("titanAzs039Cfg") || "null");
+    if(savedAzs){
+      setTimeout(function(){
+        if(savedAzs.g95 && document.getElementById("ttInpG95")) document.getElementById("ttInpG95").value = savedAzs.g95;
+        if(savedAzs.r95 && document.getElementById("ttInpR95")) document.getElementById("ttInpR95").value = savedAzs.r95;
+        if(savedAzs.tier && document.getElementById("ttInpTier")) document.getElementById("ttInpTier").value = savedAzs.tier;
+        if(savedAzs.cb != null && document.getElementById("ttInpCb")) document.getElementById("ttInpCb").value = savedAzs.cb;
+      }, 60);
+    }
+  } catch(e){}
+
+  window.recalcTitanAzs = function(){
+    const st = (typeof state !== "undefined" && state) ? state : null;
+    const tt = (st && st.titan) ? st.titan : null;
+    const g95 = parseFloat((document.getElementById("ttInpG95")||{}).value) || 75.80;
+    const r95 = parseFloat((document.getElementById("ttInpR95")||{}).value) || 74.00;
+    const tier = ((document.getElementById("ttInpTier")||{}).value) || "GOLD";
+    const cb = parseFloat((document.getElementById("ttInpCb")||{}).value) || 0;
+    try { localStorage.setItem("titanAzs039Cfg", JSON.stringify({g95, r95, tier, cb})); } catch(e){}
+
+    const loy = tier === "PLATINUM" ? 2.0 : (tier === "SILVER" ? 1.0 : 1.5);
+    const netL = Math.max(30, g95 - loy - g95 * (cb / 100));
+    const cons = (tt && tt.calibratedCons) ? Number(tt.calibratedCons) : ((st && st.telemetry && st.telemetry.avgCons) ? Number(st.telemetry.avgCons) : 9.9);
+    const fuelPct = (st && st.telemetry && st.telemetry.fuelPct != null) ? Number(st.telemetry.fuelPct) : 67;
+    const tAir = (st && st.weather && st.weather.lastTemp != null) ? Number(st.weather.lastTemp) : -1.0;
+    const rho = (tt && tt.airDensity) ? Number(tt.airDensity) : (101325 / (287.05 * (273.15 + tAir)));
+
+    const rubKm = (cons * netL) / 100;
+    const freeSafe = Math.round(51 * (0.93 - Math.min(93, Math.max(5, fuelPct)) / 100));
+    const pourL = freeSafe >= 30 ? Math.min(34, freeSafe) : Math.max(15, freeSafe);
+    const spread = g95 - r95;
+    const mpiGainRub = g95 * (tAir < -8 ? 0.017 : 0.022);
+    const paysOff = spread <= (mpiGainRub + 0.35);
+    const optSpd = rho >= 1.34 ? 94 : (rho >= 1.28 ? 98 : 104);
+    const saveYr = Math.round(240 * 0.19 * netL + (15000 * 0.55 / 100) * 0.95 * netL + (15000 / 100) * 0.24 * netL);
+
+    const setT = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+    setT("ttNetLiter", netL.toFixed(2) + " ₽");
+    setT("ttNetSub", `выгода ${(g95 - netL).toFixed(2)} ₽/л со стелы`);
+    setT("ttRubKm", rubKm.toFixed(2) + " ₽/км");
+    setT("ttConsUsed", `расход ${cons.toFixed(1)} л/100 км`);
+    setT("ttPourL", pourL + " л");
+    setT("ttPourRub", `~${Math.round(pourL * netL)} ₽ (при ${tAir <= 0 ? "31%" : "24%"} бака)`);
+    setT("ttSaveYr", "~" + saveYr.toLocaleString("ru-RU") + " ₽");
+
+    const vBox = document.getElementById("ttAzsVerdict");
+    if(vBox){
+      vBox.innerHTML = (paysOff
+        ? `✅ <b>G-Drive 95 за ${g95.toFixed(2)} ₽/л полностью оправдан:</b> разница со стандартным АИ-95 (${spread.toFixed(2)} ₽/л) окупается пакетом присадок MPI (-2.1% трения колец + чистый факел форсунок SQRE4T15C ≈ ${mpiGainRub.toFixed(2)} ₽/л возврата).`
+        : `⚖️ <b>Оптимален цикл «2 бака G-Drive 95 → 1 бак АИ-95»:</b> разница (${spread.toFixed(2)} ₽/л) выше прямой топливной окупаемости (${mpiGainRub.toFixed(2)} ₽/л), чередование сохранит 95% моющего эффекта клапанов без переплаты.`) +
+        `<br><br>🚀 <b>Адаптивный план экономии сейчас:</b><br>• Плотность воздуха сейчас <b>${rho.toFixed(3)} кг/м³</b> — экономичный крейсер по Выборгскому ш.: <b>${optSpd} км/ч</b> в режиме <b>СТАНДАРТ</b> (~2050 об/мин на 6-й передаче 6DCT260).<br>• На АЗС №039 избегайте тех-окна <b>05:00–08:00</b> (спецтранспорт/слив бензовозов); заправляйте <b>30–33 л вечером строго до 1-го щелчка</b> (попадание в акции от 30 л + 100% защита адсорбера EVAP) и подкачайте шины на бесплатном посту АЗС.`;
+    }
   };
 
   function viscDctJs(tC){
@@ -1862,42 +1934,41 @@ function renderStochasticTwin(mc){
   }
 
   window.renderTitanV30Studio = function(){
-    const st = (typeof state !== "undefined" && state) ? state : null;
     if(!document.getElementById("titanV30Studio")) return;
+    const st = (typeof state !== "undefined" && state) ? state : null;
     const tt = (st && st.titan) ? st.titan : null;
     const odo = (st && st.telemetry && st.telemetry.odometerKm != null) ? Number(st.telemetry.odometerKm) : 173;
-    const tAir = (st && st.weather && st.weather.lastTemp != null) ? Number(st.weather.lastTemp) : -2.0;
+    const fuelPct = (st && st.telemetry && st.telemetry.fuelPct != null) ? Number(st.telemetry.fuelPct) : 67;
+    const tAir = (st && st.weather && st.weather.lastTemp != null) ? Number(st.weather.lastTemp) : -1.0;
 
-    // Расчёт дней до ТО-0 (покупка 2026-11-30 -> дедлайн 2027-01-30)
     const to0Date = new Date("2027-01-30T23:59:59");
     const daysLeft = tt && tt.to0DaysLeft != null ? tt.to0DaysLeft : Math.max(0, Math.ceil((to0Date - new Date()) / 86400000));
     const kmLeft = tt && tt.to0KmLeft != null ? tt.to0KmLeft : Math.max(0, 5000 - odo);
-
     const soc = tt && tt.batterySocPct != null ? Number(tt.batterySocPct) : 94.0;
     const dil = tt && tt.fuelDilutionPct != null ? Number(tt.fuelDilutionPct) : 0.25;
     const tbx = tt && tt.tboxStartsUsed != null ? Number(tt.tboxStartsUsed) : 0;
-    const optM = tt && tt.optMin != null ? tt.optMin : (tAir < -12 ? 14 : (tAir < 2 ? 9 : 4));
+    const optM = tt && tt.optMin != null ? tt.optMin : (tAir < -12 ? 14 : (tAir < 2 ? 10 : 4));
 
-    const tIron = tt && tt.tIronEndC != null ? tt.tIronEndC : Math.round(Math.min(82, tAir + optM * 5.2));
-    const tIem  = tt && tt.tIemEndC != null ? tt.tIemEndC : Math.round(Math.min(88, tAir + optM * 6.4));
-    const tWcac = tt && tt.tWcacEndC != null ? tt.tWcacEndC : Math.round(Math.min(42, tAir + optM * 1.9));
-    const tDct  = tt && tt.tDctEndC != null ? tt.tDctEndC : Math.round(Math.min(55, tAir + optM * 2.4));
+    const tIron = tt && tt.tIronEndC != null ? tt.tIronEndC : Math.round(Math.min(82, tAir + optM * 5.0));
+    const tIem  = tt && tt.tIemEndC != null ? tt.tIemEndC : Math.round(Math.min(88, tAir + optM * 6.2));
+    const tWcac = tt && tt.tWcacEndC != null ? tt.tWcacEndC : Math.round(Math.min(42, tAir + optM * 1.8));
+    const tDct  = tt && tt.tDctEndC != null ? tt.tDctEndC : Math.round(Math.min(55, tAir + optM * 2.2));
     const vD0   = tt && tt.vDctStartCst != null ? tt.vDctStartCst : viscDctJs(tAir);
     const vD1   = tt && tt.vDctEndCst != null ? tt.vDctEndCst : viscDctJs(tDct);
     const rpmLim= tt && tt.safeColdRpm != null ? tt.safeColdRpm : (odo < 1500 ? 2800 : 3500);
 
     const setTxt = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
-    setTxt("titanSyncBadge", tt ? "🟢 Связь с 4× C# DLL активна" : "⚡ Браузерный расчёт TITAN");
+    setTxt("titanSyncBadge", tt ? "🟢 5× C# DLL + Разведка Live" : "⚡ Браузерное ядро TITAN V35");
     setTxt("ttBatSoc", soc.toFixed(1) + "%");
     setTxt("ttBatSub", soc < 55 ? "⚠️ Нужна трасса >25 мин" : "Приём заряда в норме");
     setTxt("ttDilution", dil.toFixed(2) + "%");
-    setTxt("ttDilSub", dil >= 3.0 ? "⚠️ Выпарить поездкой >15 км" : "Масло 5W-30 в норме");
+    setTxt("ttDilSub", dil >= 2.5 ? "⚠️ Выпарить поездкой >20 км" : "Масло 5W-30 стабильно");
     setTxt("ttTboxCnt", tbx + " / 2");
-    setTxt("ttTboxSub", tbx >= 2 ? "🔒 Включите зажигание в авто!" : (tbx === 1 ? "⚠️ Остался 1 пуск без поездки" : "Штатный T-Box свободен"));
+    setTxt("ttTboxSub", tbx >= 2 ? "🔒 Включите зажигание!" : (tbx === 1 ? "⚠️ Остался 1 пуск без поездки" : "T-Box свободен"));
     setTxt("ttTo0Left", daysLeft + " дн.");
     setTxt("ttTo0Sub", "или " + kmLeft + " км (до 30.01.2027)");
 
-    setTxt("ttSimHeader", `🔥 5-узловой прогрев (${optM} мин • AutoTuner: ${tt && tt.calibratedCons ? tt.calibratedCons : 9.9} л/100 км):`);
+    setTxt("ttSimHeader", `🔥 5-узловой прогрев (${optM} мин • ТО-0 через ${daysLeft} дн.):`);
     setTxt("ttNodeIron", `${tIron > 0 ? "+" : ""}${tIron}°C • лимит ≤${rpmLim} об/мин`);
     setTxt("ttNodeIem", `${tIem > 0 ? "+" : ""}${tIem}°C`);
     setTxt("ttNodeWcac", `${tWcac > 0 ? "+" : ""}${tWcac}°C`);
@@ -1905,39 +1976,38 @@ function renderStochasticTwin(mc){
 
     const pct = (v, lo, hi) => Math.max(12, Math.min(100, Math.round(((v - lo) / (hi - lo)) * 100))) + "%";
     const sBar = (id, w) => { const e = document.getElementById(id); if(e) e.style.width = w; };
-    sBar("ttBarIron", pct(tIron, -25, 90));
-    sBar("ttBarIem",  pct(tIem,  -25, 92));
-    sBar("ttBarWcac", pct(tWcac, -25, 55));
-    sBar("ttBarDct",  pct(tDct,  -25, 70));
+    sBar("ttBarIron", pct(tIron, -25, 90)); sBar("ttBarIem", pct(tIem, -25, 92));
+    sBar("ttBarWcac", pct(tWcac, -25, 55)); sBar("ttBarDct", pct(tDct, -25, 70));
 
     const hvacEl = document.getElementById("ttHvacBox");
-    if(hvacEl){
-      hvacEl.innerHTML = "🎛 <b>Ручная печка/кондиционер Active:</b> " + (tt && tt.hvacAdvice ? tt.hvacAdvice :
-        (tAir <= -18 ? "Мороз ≤-18°C: тепло MAX КРАСНАЯ, вентилятор СКОРОСТЬ 1 (беречь тепло блока SQRE4T15C!), обдув Лобовое+Ноги, рециркуляция ВЫКЛ." :
-        (tAir <= 2 ? "Зимняя стоянка: оставьте с вечера тепло MAX КРАСНАЯ, обдув НА ЛОБОВОЕ, вентилятор СКОРОСТЬ 2, рециркуляция СТРОГО ВЫКЛ." :
-        "Мягкая погода: вентилятор скорость 1–2, рециркуляция ВЫКЛ.")));
-    }
+    if(hvacEl) hvacEl.innerHTML = "🎛 <b>Ручная печка Active (без датчика салона):</b> " + (tt && tt.hvacAdvice ? tt.hvacAdvice : "Зимняя стоянка: тепло MAX КРАСНАЯ, обдув НА ЛОБОВОЕ, вентилятор СКОРОСТЬ 2, рециркуляция СТРОГО ВЫКЛ.");
     const tpEl = document.getElementById("ttTpmsAndDrive");
-    if(tpEl){
-      const tpTxt = tt && tt.tpmsVerdict ? tt.tpmsVerdict : "Все 4 датчика 225/60 R18 под контролем закона Шарля (порог T-Box <2.0 бар).";
-      const drTxt = tt && tt.driveAdvice ? tt.driveAdvice : (odo < 1500 ? "Обкатка (<1500 км): режим СТАНДАРТ, плавный газ, в пробках AutoHold ВКЛ." : "Режим СТАНДАРТ (оптимум BSFC).");
-      tpEl.innerHTML = `🛞 <b>TPMS:</b> ${tpTxt}<br>⚙️ <b>6DCT260:</b> ${drTxt}`;
+    if(tpEl) tpEl.innerHTML = `🛞 <b>TPMS:</b> ${tt && tt.tpmsVerdict ? tt.tpmsVerdict : "4 датчика 225/60 R18 в норме."}<br>⚙️ <b>6DCT260:</b> ${tt && tt.driveAdvice ? tt.driveAdvice : "Режим СТАНДАРТ + AutoHold в пробках."}`;
+
+    const insEl = document.getElementById("ttInsiderLive");
+    if(insEl){
+      insEl.innerHTML = "🕵️ <b>Живой инженерный аудит вашего борта:</b><br>" + ((tt && tt.insiderAudit) ? tt.insiderAudit.replace(/\n/g,"<br>") :
+        `• Бак 51л (${fuelPct}%): ${fuelPct < 30 ? "⚠️ Ниже 30% — риск зимнего конденсата, залейте 31 л на АЗС №039 до 1-го щелчка!" : "Уровень защищает от конденсата."}<br>• Вязкость 6DCT260 сейчас ~${vD0} сСт — на холодную избегайте буксования задним ходом R (беречь пакет K2).`);
     }
+
+    const scEl = document.getElementById("ttScoutBox");
+    if(scEl){
+      scEl.innerHTML = tt && tt.scoutSummary
+        ? `📡 <b>Сверка 3 метеомоделей (${tt.scoutCheckedAt || "Live"}):</b><br>${tt.scoutSummary}<br><br>💱 <b>Мониторинг импорта запчастей (ЦБ РФ):</b> ${tt.partsSignal}`
+        : `📡 <b>Автономный модуль разведки:</b> ожидание свежего пакета от ПК-сервера (проверяет ансамбль ECMWF + DWD ICON + NOAA GFS, плотность воздуха кг/м³, курс CNY ЦБ РФ и календарь isdayoff.ru).`;
+    }
+    window.recalcTitanAzs();
   };
 
   setTimeout(function(){
-    if(typeof window.renderUI === "function" && !window.__titanV30Hooked){
+    if(typeof window.renderUI === "function" && !window.__titanV35Hooked){
       const orig = window.renderUI;
-      window.renderUI = function(){
-        const r = orig.apply(this, arguments);
-        try { window.renderTitanV30Studio(); } catch(e){}
-        return r;
-      };
-      window.__titanV30Hooked = true;
+      window.renderUI = function(){ const r = orig.apply(this, arguments); try{window.renderTitanV30Studio();}catch(e){} return r; };
+      window.__titanV35Hooked = true;
     }
-    try { window.renderTitanV30Studio(); } catch(e){}
-  }, 250);
-  setInterval(function(){ try { window.renderTitanV30Studio(); } catch(e){} }, 3000);
+    try{window.renderTitanV30Studio();}catch(e){}
+  }, 200);
+  setInterval(function(){ try{window.renderTitanV30Studio();}catch(e){} }, 3000);
 })();
 /* TITAN_V30_JS_END */
 
