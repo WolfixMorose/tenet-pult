@@ -246,7 +246,7 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
       <section class="hero-stage ord-1">
         <div class="hero-chips">
           <span id="pillOnline" class="pill ok"><span class="dot-live"></span><span>ПК на связи</span></span>
-          <span id="pillTbox" class="pill">Лимит T-Box: 0 / 2</span>
+          <span id="pillTbox" class="pill">Пуски подряд: 0 / 2</span>
           <span id="pillLock" class="pill ok">Заперта</span>
         </div>
         <div class="car-box"><img src="t4l-black.png" alt="TENET T4L Active" class="car-img"></div>
@@ -601,7 +601,7 @@ const DTC_KB = {
 
 let state = {
   pauseAll:false, skipDate:"", manualAction:"", todayShiftDate:"", todayShiftMin:0,
-  activeWarmup:"", lastResult:"Готов к запуску", lastSeenUnix:0, pcStatus:"ПК на связи • QUANTUM V56",
+  activeWarmup:"", lastResult:"Готов к запуску", lastSeenUnix:0, pcStatus:"ПК на связи • QUANTUM V56", lastCommand:null,
   telemetry:{
     fuelPct:75, fuelLiters:38.2, rangeKm:663, odometerKm:402, avgCons:8.9,
     tireFL:2.3, tireFR:2.3, tireRL:2.4, tireRR:2.4,
@@ -615,14 +615,20 @@ let state = {
   timers:[], history:[]
 };
 
-let meteo = null, gistEtag = "", cmdWatch = null, sliderTouched = false, pollTimer = null, patchQueue = Promise.resolve();
+let meteo = null, gistEtag = "", gistErr = "", cmdWatch = null, sliderTouched = false, pollTimer = null, patchQueue = Promise.resolve();
 let fastMode = localStorage.getItem("tenet_fast") === "1";
 let editingId = null, skipOpenId = null, edType = "WEEKLY", edMode = "DEPARTURE", edCyc = 0, edRuCal = true, edDays = new Set([1,2,3,4,5]);
 
 function esc(v){ return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function pad2(n){ return String(n).padStart(2,"0"); }
 function fmtHM(h, m){ return pad2(h) + ":" + pad2(m); }
-function fmtSignT(v, dec = 1){ const n = Number(v); return (n > 0 ? "+" : "") + n.toFixed(dec); }
+function fmtSignT(v, dec = 1){ const n = Number(v); if(!Number.isFinite(n)) return "—"; return (n > 0 ? "+" : "") + n.toFixed(dec); }
+function numOr(raw, def){ const s = String(raw ?? "").trim().replace(",", "."); if(s === "") return def; const n = Number(s); return Number.isFinite(n) ? n : def; }
+function timerDurMin(tm, optM){
+  const ex = Number(tm?.exactMin);
+  if(Number(tm?.cycles) === 3 && tm?.exactMin !== null && tm?.exactMin !== undefined && Number.isFinite(ex)) return Math.max(1, Math.min(20, Math.round(ex)));
+  return Number(tm?.cycles) === 1 ? 10 : (Number(tm?.cycles) === 2 ? 20 : optM);
+}
 function dateToIso(d){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function localDateStr(addDays = 0){ const d = new Date(); if(addDays) d.setDate(d.getDate() + addDays); return dateToIso(d); }
 function isoToShortRu(iso){
@@ -802,13 +808,15 @@ function renderAll(){
   const age = state.lastSeenUnix ? Math.max(0, Date.now()/1000 - state.lastSeenUnix) : 99999;
   const pOn = document.getElementById("pillOnline");
   const cleanStatus = String(state.pcStatus || "ПК на связи").replace(/[🛡️🟢⚡]/gu, "").trim();
-  pOn.className = "pill " + (age < 600 ? "ok" : "warn");
-  pOn.innerHTML = `<span class="dot-live"></span><span>${esc(age < 600 ? `${cleanStatus} • ${formatAge(age)}` : "Ожидание ПК-Сервера")}</span>`;
+  const cloudOk = gistErr === "";
+  pOn.className = "pill " + (cloudOk && age < 600 ? "ok" : "warn");
+  const onTxt = !cloudOk ? `Ошибка Gist: ${gistErr}` : (age < 600 ? `${cleanStatus} • ${formatAge(age)}` : "Ожидание ПК-Сервера");
+  pOn.innerHTML = `<span class="dot-live"></span><span>${esc(onTxt)}</span>`;
 
   const tbx = Number(tt.tboxStartsUsed || 0);
   const pTb = document.getElementById("pillTbox");
   pTb.className = "pill " + (tbx >= 2 ? "warn" : "");
-  pTb.textContent = `Лимит T-Box: ${tbx} / 2`;
+  pTb.textContent = `Пуски подряд: ${tbx} / 2`;
 
   const pLk = document.getElementById("pillLock");
   pLk.className = "pill " + (tel.doorsLocked === false ? "warn" : "ok");
@@ -877,7 +885,9 @@ function renderAll(){
 
   renderWeatherCard(tAir);
   renderMaintAndAzs();
-  renderTimers(optM);
+  const activeEl = document.activeElement;
+  const timersBox = document.getElementById("timersListBox");
+  if(!(activeEl && timersBox && timersBox.contains(activeEl))) renderTimers(optM);
   renderUkfAnd6Dbs(tAir, optM);
 }
 
@@ -887,7 +897,8 @@ function doesTimerMatchDate(tm, candDate, isoStr){
 
   const tType = tm.type || "WEEKLY";
   const useCal = tType === "WEEKLY" ? (tm.useRuCalendar !== false) : Boolean(tm.useRuCalendar);
-  if(useCal && RU_HOLIDAYS.has(isoStr)) return false;
+  // Праздники РФ пропускаются только для еженедельных будильников; SPECIFIC_DATE срабатывает всегда.
+  if(tType === "WEEKLY" && useCal && RU_HOLIDAYS.has(isoStr)) return false;
 
   if(tType === "SPECIFIC_DATE"){
     return Number(tm.year) === candDate.getFullYear() && Number(tm.month) === (candDate.getMonth() + 1) && Number(tm.dayOfMonth) === candDate.getDate();
@@ -911,7 +922,7 @@ function computeNextAlarm(arr, optM){
 
     for(const tm of enabled){
       if(!doesTimerMatchDate(tm, cand, iso)) continue;
-      const durM = tm.cycles === 1 ? 10 : (tm.cycles === 2 ? 20 : optM);
+      const durM = timerDurMin(tm, optM);
       const lead = tm.timeMode === "DEPARTURE" ? (durM + 1) : 0;
       const targetMin = (tm.hour ?? 7) * 60 + (tm.minute ?? 0) + ((tm.type || "WEEKLY") === "WEEKLY" ? shiftM : 0);
       const startDt = new Date(cand.getFullYear(), cand.getMonth(), cand.getDate(), 0, targetMin - lead, 0);
@@ -935,7 +946,7 @@ function computeNextAlarm(arr, optM){
 }
 
 function renderTimers(optM){
-  const arr = Array.isArray(state.timers) ? state.timers : [];
+  const arr = Array.isArray(state.timers) ? state.timers.filter(t => t && typeof t === "object") : [];
   const todayIso = localDateStr(0);
   const enabledCnt = arr.filter(t => t && t.isEnabled).length;
   const pill = document.getElementById("alarmStatusPill");
@@ -967,18 +978,20 @@ function renderTimers(optM){
   const allDays = [[1,"Пн"],[2,"Вт"],[3,"Ср"],[4,"Чт"],[5,"Пт"],[6,"Сб"],[7,"Вс"]];
   box.innerHTML = arr.map(tm => {
     const h = tm.hour ?? 7, m = tm.minute ?? 0;
-    const tStr = fmtHM(h, m);
-    const durM = tm.cycles === 1 ? 10 : (tm.cycles === 2 ? 20 : optM);
+    const isSpec = tm.type === "SPECIFIC_DATE";
+    const todayShiftM = (!isSpec && state.todayShiftDate === todayIso && doesTimerMatchDate(tm, new Date(), todayIso)) ? Number(state.todayShiftMin || 0) : 0;
+    const depTotal = ((Number(h) * 60 + Number(m) + todayShiftM) % 1440 + 1440) % 1440;
+    const tStr = fmtHM(Math.floor(depTotal / 60), depTotal % 60);
+    const durM = timerDurMin(tm, optM);
     const lead = tm.timeMode === "DEPARTURE" ? (durM + 1) : 0;
-    const stTotal = (h * 60 + m - lead + 1440) % 1440;
+    const stTotal = (depTotal - lead + 1440) % 1440;
     const stStr = fmtHM(Math.floor(stTotal/60), stTotal%60);
     const safeId = esc(tm.id);
-    const isSpec = tm.type === "SPECIFIC_DATE";
     const useCal = isSpec ? Boolean(tm.useRuCalendar) : (tm.useRuCalendar !== false);
     const activeSkips = (Array.isArray(tm.skipDates) ? tm.skipDates : []).filter(d => d >= todayIso).sort();
 
     const daysHtml = isSpec
-      ? `<span class="al-d on">Дата: ${pad2(tm.dayOfMonth)}.${pad2(tm.month)}.${tm.year}</span>`
+      ? `<span class="al-d on">Дата: ${esc(pad2(tm.dayOfMonth))}.${esc(pad2(tm.month))}.${esc(tm.year)}</span>`
       : allDays.map(([dNum, dLbl]) => `<span class="al-d ${(tm.daysOfWeek||[]).includes(dNum)?'on':''}">${dLbl}</span>`).join("");
 
     const skipTagsHtml = activeSkips.map(iso =>
@@ -986,8 +999,8 @@ function renderTimers(optM){
     ).join("");
 
     const metaTxt = tm.timeMode === "DEPARTURE"
-      ? `Авто-пуск ДВС в <b>${stStr}</b> (${durM} мин UKF + 1 мин T-Box)`
-      : `Прямой пуск ДВС ровно в <b>${tStr}</b> (прогрев ${durM} мин)`;
+      ? `Авто-пуск ДВС в <b>${esc(stStr)}</b> (${esc(durM)} мин UKF + 1 мин T-Box)`
+      : `Прямой пуск ДВС ровно в <b>${esc(tStr)}</b> (прогрев ${esc(durM)} мин)`;
 
     const drawerOpen = skipOpenId === tm.id;
     const skipDrawerHtml = drawerOpen ? `
@@ -1009,7 +1022,7 @@ function renderTimers(optM){
       <div class="al-row">
         <div class="al-main" data-id="${safeId}" onclick="openTimerEditor(this.dataset.id)" title="Нажмите для редактирования">
           <div class="al-top">
-            <span class="al-time">${tStr}</span>
+            <span class="al-time">${esc(tStr)}</span>
             <span class="al-name">${esc(tm.label || "Выезд")}</span>
             <span class="al-badge">${tm.timeMode === "DEPARTURE" ? "К посадке" : "Пуск ДВС"}</span>
             ${useCal ? `<span class="al-badge hol" title="Автоматически не срабатывает в праздничные выходные дни РФ">Праздники РФ: выкл</span>` : ""}
@@ -1190,9 +1203,9 @@ function renderMaintAndAzs(){
   document.getElementById("lblTo0Bar").textContent = `осталось ${to0Days} дн. или ${to0Km.toLocaleString("ru-RU")} км`;
   document.getElementById("barTo0Prog").style.width = Math.min(100, Math.round((odo / 5000) * 100)) + "%";
 
-  const price = parseFloat(document.getElementById("inpAzsPrice").value) || 75.80;
-  const cb = parseFloat(document.getElementById("inpAzsCb").value) || 5.0;
-  const routeKm = parseFloat(document.getElementById("inpRouteKm").value) || 85;
+  const price = Math.max(0.01, numOr(document.getElementById("inpAzsPrice").value, 75.80));
+  const cb = Math.max(0, Math.min(30, numOr(document.getElementById("inpAzsCb").value, 5.0)));
+  const routeKm = Math.max(1, numOr(document.getElementById("inpRouteKm").value, 85));
   [45,85,210].forEach(k => { const el = document.getElementById("rt" + k); if(el) el.classList.toggle("active", Math.round(routeKm) === k); });
 
   const netLiter = Math.max(30, price - 1.50 - price * (cb / 100));
@@ -1249,6 +1262,42 @@ function renderUkfAnd6Dbs(tAir, optM){
     : "Журнал операций пуст";
 }
 
+function setGistError(msg){
+  if(gistErr === msg) return;
+  gistErr = msg || "";
+  renderAll();
+}
+
+function checkCmdWatch(rem){
+  if(!cmdWatch || cmdWatch.done) return;
+  const lc = rem && rem.lastCommand;
+  if(!lc || typeof lc !== "object") return;
+  if(lc.act !== cmdWatch.act) return;
+  const tsMs = Number(lc.ts || 0) * 1000;
+  if(tsMs < cmdWatch.t0 - 5000) return;
+  const b = document.getElementById("cmdBanner");
+  if(lc.status === "running"){
+    b.classList.remove("err", "done");
+    document.getElementById("cmdBannerTxt").textContent = `Выполняется на ПК-Сервере: «${cmdWatch.act}»...`;
+    return;
+  }
+  const finalMap = {
+    executed:  {cls:"done", label:"ПК-Сервер выполнил команду: "},
+    needs_2fa: {cls:"done", label:"Требуется подтверждение 2FA в Telegram для: "},
+    unknown:   {cls:"err",  label:"ПК-Сервер не знает команду: "},
+    busy:      {cls:"err",  label:"ПК-Сервер занят (эмулятор), команда не выполнена: "},
+    failed:    {cls:"err",  label:"Команда не выполнена на ПК: "},
+    rejected:  {cls:"err",  label:"Команда отклонена (DEFCON-1 на ПК): "}
+  };
+  const f = finalMap[lc.status];
+  if(!f) return;
+  cmdWatch.done = true;
+  b.classList.remove("err", "done");
+  b.classList.add(f.cls);
+  document.getElementById("cmdBannerTxt").textContent = f.label + cmdWatch.act;
+  setTimeout(() => { if(cmdWatch && cmdWatch.done){ cmdWatch = null; b.classList.add("hidden"); } }, 5000);
+}
+
 async function loadCloud(force = false){
   if(!force && document.hidden) return;
   const g = localStorage.getItem("tenet_gist") || "", t = localStorage.getItem("tenet_token") || "";
@@ -1257,22 +1306,21 @@ async function loadCloud(force = false){
     const hdrs = {"Authorization":`Bearer ${t}`, "Accept":"application/vnd.github+json"};
     if(!force && gistEtag) hdrs["If-None-Match"] = gistEtag;
     const r = await fetch(`https://api.github.com/gists/${g}`, {headers:hdrs, cache:"no-store"});
-    if(r.status === 304 || !r.ok) return;
+    if(r.status === 304) return;
+    if(!r.ok){
+      setGistError((r.status === 401 || r.status === 403) ? `токен отклонён (HTTP ${r.status})` : `HTTP ${r.status}`);
+      return;
+    }
+    setGistError("");
     gistEtag = r.headers.get("ETag") || "";
     const files = (await r.json()).files || {};
     if(files["tenet_schedule.json"]){
       const rem = JSON.parse(files["tenet_schedule.json"].content || "{}");
       mergeRemoteState(rem);
-      if(cmdWatch && !cmdWatch.done && (!rem.manualAction || rem.manualAction === "")){
-        cmdWatch.done = true;
-        const b = document.getElementById("cmdBanner");
-        b.classList.remove("err"); b.classList.add("done");
-        document.getElementById("cmdBannerTxt").textContent = "ПК-Сервер выполнил команду: " + cmdWatch.act;
-        setTimeout(() => { cmdWatch = null; b.classList.add("hidden"); }, 3800);
-      }
+      checkCmdWatch(rem);
       renderAll();
     }
-  }catch(_){}
+  }catch(_){ setGistError("нет связи с GitHub"); }
 }
 
 function patchCloud(mutatorFn){
@@ -1283,7 +1331,12 @@ function patchCloud(mutatorFn){
       const getRes = await fetch(`https://api.github.com/gists/${g}`, {
         headers:{"Authorization":`Bearer ${t}`, "Accept":"application/vnd.github+json"}, cache:"no-store"
       });
-      if(!getRes.ok){ toast("Ошибка чтения Gist — запись отменена для защиты данных"); return; }
+      if(!getRes.ok){
+        setGistError((getRes.status === 401 || getRes.status === 403) ? `токен отклонён (HTTP ${getRes.status})` : `HTTP ${getRes.status}`);
+        toast("Ошибка чтения Gist — запись отменена для защиты данных");
+        return;
+      }
+      setGistError("");
       const files = (await getRes.json()).files || {};
       if(files["tenet_schedule.json"]){
         mergeRemoteState(JSON.parse(files["tenet_schedule.json"].content || "{}"));
@@ -1295,9 +1348,13 @@ function patchCloud(mutatorFn){
         headers:{"Authorization":`Bearer ${t}`, "Accept":"application/vnd.github+json", "Content-Type":"application/json"},
         body:JSON.stringify({files:{"tenet_schedule.json":{content:JSON.stringify(state, null, 2)}}})
       });
-      if(putRes.ok) gistEtag = putRes.headers.get("ETag") || "";
-      else toast("GitHub Gist отклонил запись (HTTP " + putRes.status + ")");
-    }catch(_){ toast("Нет связи с GitHub Gist"); }
+      if(putRes.ok){
+        gistEtag = putRes.headers.get("ETag") || "";
+      } else {
+        toast("GitHub Gist отклонил запись (HTTP " + putRes.status + ") — изменение отменено");
+        await loadCloud(true);
+      }
+    }catch(_){ setGistError("нет связи с GitHub"); toast("Нет связи с GitHub Gist"); }
   });
   return patchQueue;
 }
@@ -1387,7 +1444,8 @@ function saveGistCreds(){
 
 function schedulePoll(){
   clearTimeout(pollTimer);
-  const delay = (cmdWatch && !cmdWatch.done) ? 2500 : 8000;
+  const waiting = !!(cmdWatch && !cmdWatch.done && !cmdWatch.timedOut);
+  const delay = waiting ? 2500 : 8000;
   pollTimer = setTimeout(async () => { await loadCloud(false); schedulePoll(); }, delay);
 }
 
@@ -1410,11 +1468,11 @@ setInterval(() => {
   if(cmdWatch && !cmdWatch.done){
     const sec = (Date.now() - cmdWatch.t0) / 1000;
     document.getElementById("cmdBannerSec").textContent = sec.toFixed(1) + "с";
-    if(sec > 90 && !cmdWatch.timedOut){
+    if(sec > 120 && !cmdWatch.timedOut){
       cmdWatch.timedOut = true;
       const b = document.getElementById("cmdBanner");
       b.classList.add("err");
-      document.getElementById("cmdBannerTxt").textContent = `ПК не ответил за 90с на «${cmdWatch.act}» (проверьте связь)`;
+      document.getElementById("cmdBannerTxt").textContent = `ПК не ответил за 120с на «${cmdWatch.act}» (проверьте связь)`;
     }
   }
 }, 300);
