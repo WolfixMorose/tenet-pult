@@ -26,7 +26,10 @@
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:12px 12px calc(92px + env(safe-area-inset-bottom));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--text);max-width:1260px;margin-inline:auto;min-height:100vh;overflow-x:hidden;background:radial-gradient(55% 38% at 15% 0%,var(--aura),transparent 72%),radial-gradient(48% 34% at 85% 2%,var(--aura2),transparent 72%),linear-gradient(180deg,#080b12 0%,#05070b 100%)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input{font-family:inherit}
+button{touch-action:manipulation}
+body{margin:0;padding:calc(12px + env(safe-area-inset-top)) 12px calc(100px + env(safe-area-inset-bottom));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--text);max-width:1260px;margin-inline:auto;min-height:100vh;overflow-x:hidden;background:radial-gradient(55% 38% at 15% 0%,var(--aura),transparent 72%),radial-gradient(48% 34% at 85% 2%,var(--aura2),transparent 72%),linear-gradient(180deg,#080b12 0%,#05070b 100%)}
 body.warming{--aura:rgba(245,158,11,0.22);--aura2:rgba(244,63,94,0.16)}
 .mono{font-family:var(--mono)}
 .hidden{display:none!important}
@@ -62,7 +65,8 @@ svg.ic{width:16px;height:16px;stroke:currentColor;stroke-width:1.85;fill:none;st
 .pane.active{display:block}
 @keyframes fadeP{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .sys-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--amber-dim);border:1px solid rgba(245,158,11,0.4);color:#fde68a;border-radius:16px;padding:10px 15px;margin-bottom:14px;font-size:12.5px;font-weight:600;cursor:pointer}
-.cmd-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(56,189,248,0.16),rgba(214,180,138,0.12));border:1px solid rgba(56,189,248,0.45);border-radius:16px;padding:10px 16px;margin-bottom:14px;font-size:12.8px;font-weight:700}
+.cmd-banner{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:86;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(56,189,248,0.16),rgba(214,180,138,0.12));border:1px solid rgba(56,189,248,0.45);border-radius:16px;padding:10px 16px;margin-bottom:14px;font-size:12.8px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,0.55);backdrop-filter:blur(18px) saturate(150%)}
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .cmd-banner.done{background:var(--green-dim);border-color:rgba(16,185,129,0.45);color:#6ee7b7}
 .cmd-banner.err{background:var(--amber-dim);border-color:rgba(245,158,11,0.45);color:#fcd34d}
 .card{background:var(--surface);backdrop-filter:blur(26px) saturate(150%);border:1px solid var(--brd);box-shadow:var(--spec);border-radius:24px;padding:18px;margin-bottom:14px}
@@ -179,8 +183,102 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
 .mob-dock{position:fixed;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:480px;margin-inline:auto;z-index:90;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(10,14,23,0.92);backdrop-filter:blur(28px) saturate(160%);border:1px solid var(--brd-hi);border-radius:20px;padding:6px;box-shadow:0 18px 42px rgba(0,0,0,0.8)}
 .m-btn{background:none;border:1px solid transparent;border-radius:14px;padding:7px 4px;color:var(--muted);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .m-btn.active{background:var(--gold-dim);color:var(--gold-hi);border-color:var(--brd-gold)}
-#toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(8px);background:rgba(16,23,38,0.96);border:1px solid var(--brd-gold);color:#fff;padding:10px 18px;border-radius:14px;font-size:12.5px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 32px rgba(0,0,0,0.7);white-space:nowrap}
+#toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(8px);background:rgba(16,23,38,0.96);border:1px solid var(--brd-gold);color:#fff;padding:11px 16px;border-radius:14px;font-size:12.5px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 32px rgba(0,0,0,0.7);max-width:calc(100vw - 24px);width:max-content;text-align:center;line-height:1.35}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ==== МОБИЛЬНАЯ ВЕРСИЯ (телефон/планшет до десктопного порога 960px): крупные касания, читаемые карточки, без горизонтального скролла ==== */
+@media(max-width:959px){
+  body{padding:calc(8px + env(safe-area-inset-top)) 10px calc(104px + env(safe-area-inset-bottom))}
+  .top-shell{flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:20px;margin-bottom:12px}
+  .brand{flex:1 1 100%;gap:10px}
+  .crest{font-size:10px;padding:6px 9px;border-radius:10px}
+  .b-title{font-size:15.5px}
+  .b-sub{font-size:9.8px;letter-spacing:.15px}
+  .top-actions{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .icon-btn{justify-content:center;min-height:46px;padding:8px 6px;font-size:12.5px;border-radius:14px;gap:6px}
+  .sys-banner{flex-wrap:wrap;font-size:12px;padding:10px 12px;line-height:1.4}
+  .cmd-banner{flex-wrap:wrap;font-size:12.2px;padding:10px 12px;margin-bottom:12px}
+  .card{padding:14px 13px;border-radius:20px;margin-bottom:12px}
+  .card-hdr{gap:8px;margin-bottom:11px}
+  .card-ttl{font-size:13.5px;line-height:1.3}
+  .hero-stage{padding:12px 12px 14px;border-radius:22px}
+  .hero-chips{gap:6px}
+  #pillOnline{flex:1 1 100%;justify-content:center;white-space:normal;text-align:center}
+  .hero-status-bar{font-size:11.5px;padding:8px 10px}
+  .kpi-grid{gap:8px}
+  .kpi-pod{padding:10px;border-radius:15px;min-width:0}
+  .kpi-lbl{gap:6px;align-items:flex-start}
+  .kpi-lbl span:last-child{white-space:nowrap}
+  .kpi-val{font-size:22px}
+  .kpi-sub{font-size:10.8px;overflow-wrap:anywhere}
+  .warm-active{flex-wrap:wrap}
+  .btn{min-height:52px;padding:13px 10px;font-size:14px;border-radius:16px}
+  .main-btns{grid-template-columns:1.35fr 1fr;gap:8px}
+  .grid-4btn{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .chip{min-height:46px;padding:10px 8px;font-size:13px;border-radius:14px}
+  .chip svg.ic{width:18px;height:18px}
+  .chip:active,.icon-btn:active,.mini-ic-btn:active{transform:scale(.97)}
+  .slider-wrap{flex-wrap:wrap;gap:8px 10px;padding:9px 12px}
+  .slider-wrap input[type="range"]{order:3;flex:1 1 100%;height:38px;background:transparent;margin:0}
+  input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:rgba(255,255,255,0.12)}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:linear-gradient(135deg,#f7e4c8,#c5a073);border:2px solid #06080f;cursor:pointer}
+  input[type="range"]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,0.12)}
+  input[type="range"]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f7e4c8,#c5a073);border:2px solid #06080f;cursor:pointer}
+  .sub-lbl{font-size:11px}
+  .chassis-grid{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:6px}
+  .chassis-grid>svg{width:50px;height:auto}
+  .w-tile{padding:9px;gap:3px;flex-wrap:wrap}
+  .w-bar{font-size:15.5px}
+  .w-temp{font-size:11px;padding:2px 6px}
+  .fc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .fc-day{padding:9px 8px}
+  .fc-cond{white-space:normal;font-size:10.8px}
+  .next-alarm-box{flex-wrap:wrap}
+  .na-val{font-size:13px;line-height:1.35}
+  .al-row{flex-wrap:wrap;gap:8px}
+  .al-main{flex:1 1 100%}
+  .al-time{font-size:25px}
+  .al-name{font-size:14px}
+  .al-ctrl{flex:1 1 100%;justify-content:flex-end;gap:8px;padding-top:9px;border-top:1px dashed var(--brd-hi)}
+  .al-ctrl .mini-ic-btn{width:42px;height:42px;border-radius:12px}
+  .al-ctrl .sw{width:52px;height:30px;margin-left:auto}
+  .al-ctrl .sw::after{width:24px;height:24px}
+  .al-ctrl .sw.on::after{transform:translateX(24px)}
+  .chk-row .sw{width:52px;height:30px}
+  .chk-row .sw::after{width:24px;height:24px}
+  .chk-row .sw.on::after{transform:translateX(24px)}
+  .mini-ic-btn{width:40px;height:40px}
+  .al-d.skp{min-height:32px;display:inline-flex;align-items:center;padding:5px 9px;font-size:11px}
+  .skip-drawer>div{flex-wrap:wrap}
+  .skip-drawer .inp{font-size:16px!important;min-height:46px;padding:10px 12px!important}
+  .inp{font-size:16px;padding:11px 12px;border-radius:13px}
+  .inp::placeholder{font-size:13px}
+  .ed-grid{grid-template-columns:minmax(0,1fr) 116px;gap:7px}
+  .seg button{min-height:42px;font-size:12px;padding:8px 4px}
+  .d-chip{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+  .chk-row{padding:10px 12px;font-size:12.5px}
+  .editor-drawer{padding:13px 11px;scroll-margin-top:70px}
+  .tbl{font-size:12px}
+  .tbl th,.tbl td{padding:8px 6px}
+  .tbl-wrap .tbl{min-width:0}
+  #ukf18Table{min-width:520px}
+  .info-box{font-size:12.2px;line-height:1.6;padding:11px 12px}
+  .loc-tag{margin:-4px 0 10px;line-height:1.45;align-items:flex-start}
+  .mob-dock{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:18px;padding:5px;gap:4px}
+  .m-btn{min-height:54px;padding:8px 2px 6px;font-size:11px;gap:3px;border-radius:14px}
+  .m-btn svg.ic{width:20px;height:20px}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+  .kpi-val{font-size:19px}
+  .kpi-pod{padding:9px 8px}
+  .main-btns{grid-template-columns:1fr}
+  .card{padding:12px 11px}
+  .icon-btn{font-size:11.5px;gap:4px;padding:8px 3px}
+  .icon-btn svg.ic{width:15px;height:15px}
+}
+@media(hover:none){
+  .d-tab:hover,.icon-btn:hover,.chip:hover,.mini-ic-btn:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -220,9 +318,9 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
     <button type="button" class="d-tab" data-p="pBook" onclick="switchPane('pBook')"><svg class="ic"><use href="#i-cog"/></svg>Сервис & Ключи</button>
   </nav>
   <div class="top-actions">
-    <button type="button" class="icon-btn" onclick="sendCmd('REFRESH_SILENT')" title="Считать свежие датчики из TENET без фото в Telegram"><svg class="ic"><use href="#i-sync"/></svg><span>С авто</span></button>
-    <button type="button" class="icon-btn" id="fastModeBtn" onclick="toggleFastMode()" title="Пуск в 1 касание"><svg class="ic"><use href="#i-bolt"/></svg><span>1-Клик</span></button>
-    <button type="button" class="icon-btn" id="syncBtn" onclick="manualSync()" title="Обновить облако и погоду"><svg class="ic"><use href="#i-cloud"/></svg></button>
+    <button type="button" class="icon-btn" id="syncBtn" onclick="manualSync()" title="Обновить облако и погоду" aria-label="Обновить данные"><svg class="ic"><use href="#i-cloud"/></svg><span>Обновить</span></button>
+    <button type="button" class="icon-btn" onclick="sendCmd('REFRESH_SILENT')" title="Считать свежие датчики из TENET без фото в Telegram" aria-label="Считать датчики с автомобиля"><svg class="ic"><use href="#i-sync"/></svg><span>С авто</span></button>
+    <button type="button" class="icon-btn" id="fastModeBtn" onclick="toggleFastMode()" title="Пуск в 1 касание" aria-label="Режим пуска в 1 касание"><svg class="ic"><use href="#i-bolt"/></svg><span>1-Клик</span></button>
   </div>
 </header>
 
@@ -235,7 +333,7 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
   <span id="cmdBannerTxt">Отправка команды на ПК-Сервер...</span>
   <div style="display:flex;align-items:center;gap:8px">
     <span id="cmdBannerSec" class="mono">0.0с</span>
-    <button type="button" class="mini-ic-btn" style="width:26px;height:26px" onclick="cancelCmdWatch()">✕</button>
+    <button type="button" class="mini-ic-btn" onclick="cancelCmdWatch()" aria-label="Скрыть ожидание команды">✕</button>
   </div>
 </div>
 
@@ -296,8 +394,8 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
         <div class="fc-grid" id="wForecastGrid"></div>
       </section>
 
-      <!-- ДИСТАНЦИОННЫЙ ПУСК И КУЗОВ -->
-      <section class="card ord-4">
+      <!-- ДИСТАНЦИОННЫЙ ПУСК И КУЗОВ (на телефоне — сразу после сводки, до будильников) -->
+      <section class="card ord-2">
         <div class="card-hdr">
           <span class="card-ttl"><svg class="ic"><use href="#i-pwr"/></svg>Дистанционный пуск SQRE4T15C и кузов</span>
           <span class="pill" style="font-size:10.5px">PIN6 защищён</span>
@@ -330,7 +428,7 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
 
     <div class="c-col">
       <!-- БУДИЛЬНИКИ НА ГЛАВНОЙ -->
-      <section class="card alarm-card-shell ord-2">
+      <section class="card alarm-card-shell ord-4">
         <div class="card-hdr">
           <span class="card-ttl"><svg class="ic"><use href="#i-alarm"/></svg>Будильники и расписание выездов</span>
           <div style="display:flex;align-items:center;gap:7px">
@@ -350,7 +448,7 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
         <div id="timerEditorBox" class="editor-drawer hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
             <span style="font-weight:800;font-size:13.5px;color:var(--gold-hi)" id="edFormTitle">Новый будильник выезда</span>
-            <button type="button" class="mini-ic-btn" style="width:26px;height:26px" onclick="closeTimerEditor()">✕</button>
+            <button type="button" class="mini-ic-btn" onclick="closeTimerEditor()" aria-label="Закрыть редактор будильника">✕</button>
           </div>
           <div class="ed-grid">
             <input type="text" id="edLabel" class="inp" placeholder="Название (На работу / Поездка)">
@@ -516,7 +614,7 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
     </div>
     <div class="card">
       <div class="card-hdr"><span class="card-ttl"><svg class="ic"><use href="#i-ukf"/></svg>18 Скрытых Переменных Автомобиля [P5..P95]</span></div>
-      <div style="max-height:480px;overflow-y:auto"><table class="tbl" id="ukf18Table"></table></div>
+      <div class="tbl-wrap" style="max-height:480px;overflow-y:auto"><table class="tbl" id="ukf18Table"></table></div>
     </div>
   </div>
 </section>
@@ -526,9 +624,9 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
   <div class="grid-2col">
     <div class="card">
       <div class="card-hdr"><span class="card-ttl"><svg class="ic"><use href="#i-cog"/></svg>Диагностика кодов OBD-II / UDS и заводской каталог TENET T4L</span></div>
-      <input type="text" class="inp" style="margin-bottom:10px" placeholder="Введите код (P073F, P0441, P0172, U0100) или узел (свечи, болты, фильтр)..." oninput="lookupBook(this.value)">
+      <input type="text" class="inp" style="margin-bottom:10px" placeholder="Код OBD-II или узел (свечи, болты, фильтр)…" oninput="lookupBook(this.value)">
       <div class="info-box" id="bookSearchOut" style="margin-bottom:12px">Введите диагностический код ошибки для расшифровки или нажмите на проверенный OEM-артикул ниже для копирования.</div>
-      <table class="tbl">
+      <div class="tbl-wrap"><table class="tbl">
         <tr><th>Узел TENET T4L Active</th><th>Заводской допуск, объём и OEM-артикул (клик = копировать)</th></tr>
         <tr><td>Масло ДВС SQRE4T15C</td><td><b>4.7 ± 0.2 л</b> • 5W-30 (зимой доп. 0W-30) <b>API SP / SN+</b> (ТО дилера 10 тыс. км / 1 год)</td></tr>
         <tr><td>Масляный фильтр + шайба</td><td>Фильтр <span class="sku" onclick="copySku('4801012010')">480-1012010</span> • Упл. кольцо <span class="sku" onclick="copySku('481H1002041')">481H-1002041</span> (<b>25–28 Н·м</b>)</td></tr>
@@ -537,7 +635,7 @@ details.memo[open] summary{color:var(--gold-hi);margin-bottom:8px}
         <tr><td>Иридиевые свечи</td><td>OEM <span class="sku" onclick="copySku('3707AAG')">3707AAG</span> • замена каждые <b>30 000 км</b> (момент <b>20–25 Н·м</b>)</td></tr>
         <tr><td>ОЖ (2 контура) & Тормоза</td><td><b>9.0 л</b> карбоксилатный OAT G12/G12+ (до -40°C) • <b>DOT 4</b> (раз в 2 года / 40к км)</td></tr>
         <tr><td>Колёса и крепёж 225/60 R18</td><td>6.5J–7J×18 ET33 • 5×108 • DIA 60.1 • Болты <b>M12×1.5 (130 ± 10 Н·м!)</b> • Холодн. 2.2–2.3 бар</td></tr>
-      </table>
+      </table></div>
     </div>
     <div>
       <div class="card">
@@ -615,7 +713,9 @@ let state = {
   timers:[], history:[]
 };
 
-let meteo = null, gistEtag = "", gistErr = "", cmdWatch = null, sliderTouched = false, pollTimer = null, patchQueue = Promise.resolve();
+let meteo = null, gistEtag = "", gistErr = "", cmdWatch = null, sliderTouched = false, pollTimer = null, patchQueue = Promise.resolve(true);
+let cloudBusy = false, cloudReqSeq = 0, cloudAppliedSeq = 0, lastCloudOkTs = 0, lastWakeSyncTs = 0, wakeTimer = null;
+const CMD_WAIT_LIMIT_SEC = 120, CMD_WATCH_KEY = "tenet_cmd_watch", STATE_CACHE_KEY = "tenet_state_cache";
 let fastMode = localStorage.getItem("tenet_fast") === "1";
 let editingId = null, skipOpenId = null, edType = "WEEKLY", edMode = "DEPARTURE", edCyc = 0, edRuCal = true, edDays = new Set([1,2,3,4,5]);
 
@@ -649,15 +749,61 @@ function mergeRemoteState(rem){
   }
 }
 
+function fetchWithTimeout(url, opts = {}, ms = 12000){
+  const ctl = new AbortController();
+  const tid = setTimeout(() => ctl.abort(), ms);
+  return fetch(url, Object.assign({}, opts, {signal: ctl.signal})).finally(() => clearTimeout(tid));
+}
+/* Кэш последнего состояния в localStorage: после блокировки экрана/перезапуска вкладки
+   телефон сразу показывает последние известные данные, а не стартовые заглушки. */
+function saveStateCache(){ try{ localStorage.setItem(STATE_CACHE_KEY, JSON.stringify({ts: Date.now(), state})); }catch(_){} }
+function restoreStateCache(){
+  try{
+    const c = JSON.parse(localStorage.getItem(STATE_CACHE_KEY) || "null");
+    if(c && c.state && typeof c.state === "object" && (Date.now() - Number(c.ts || 0)) < 14 * 86400000){
+      mergeRemoteState(c.state);
+      return Number(c.ts || 0);
+    }
+  }catch(_){}
+  return 0;
+}
+/* Ожидание команды переживает блокировку экрана, перезагрузку и возврат в PWA. */
+function persistCmdWatch(){
+  try{
+    if(cmdWatch && !cmdWatch.done) localStorage.setItem(CMD_WATCH_KEY, JSON.stringify({act:cmdWatch.act, t0:cmdWatch.t0, timedOut:!!cmdWatch.timedOut}));
+    else localStorage.removeItem(CMD_WATCH_KEY);
+  }catch(_){}
+}
+function restoreCmdWatch(){
+  try{
+    const w = JSON.parse(localStorage.getItem(CMD_WATCH_KEY) || "null");
+    if(!w || !w.act) return;
+    const age = (Date.now() - Number(w.t0 || 0)) / 1000;
+    if(!Number.isFinite(age) || age > 900){ localStorage.removeItem(CMD_WATCH_KEY); return; }
+    cmdWatch = {act:String(w.act), t0:Number(w.t0) || Date.now(), done:false, timedOut:!!w.timedOut};
+    const b = document.getElementById("cmdBanner");
+    b.classList.remove("hidden", "done", "err");
+    if(cmdWatch.timedOut) b.classList.add("err");
+    document.getElementById("cmdBannerTxt").textContent = cmdWatch.timedOut
+      ? `ПК не ответил на «${cmdWatch.act}» — проверьте связь`
+      : `Ожидание ответа ПК-Сервера: «${cmdWatch.act}»...`;
+    document.getElementById("cmdBannerSec").textContent = Math.max(0, age).toFixed(1) + "с";
+  }catch(_){}
+}
+
 function toast(msg){
   const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
 function copySku(txt){ if(navigator.clipboard) navigator.clipboard.writeText(txt); toast("Артикул скопирован: " + txt); }
-function manualSync(){
+async function manualSync(){
   const b = document.getElementById("syncBtn"); b.classList.add("spinning");
-  setTimeout(() => b.classList.remove("spinning"), 700);
-  loadCloud(true); refreshWeather(); toast("Облако и погода Скандинавских высот обновлены");
+  setTimeout(() => b.classList.remove("spinning"), 900);
+  const hasCreds = !!(localStorage.getItem("tenet_gist") && localStorage.getItem("tenet_token"));
+  const ok = await loadCloud(true);
+  await refreshWeather();
+  if(!hasCreds){ toast("Погода обновлена • ключи Gist не указаны"); return; }
+  toast(ok ? "Данные обновлены" : ("Не удалось обновить: " + (gistErr || "нет связи")));
 }
 function switchPane(id){
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === id));
@@ -680,7 +826,7 @@ function launchSliderMin(){
   const m = Number(document.getElementById("slRange").value || 13);
   askOrSend("START_M_" + m, `Запустить прогрев ровно на ${m} мин с авто-глушением?`);
 }
-function cancelCmdWatch(){ cmdWatch = null; document.getElementById("cmdBanner").classList.add("hidden"); }
+function cancelCmdWatch(){ cmdWatch = null; persistCmdWatch(); document.getElementById("cmdBanner").classList.add("hidden"); }
 function setRoutePreset(km){ document.getElementById("inpRouteKm").value = km; renderMaintAndAzs(); }
 function lookupBook(q){
   const s = (q||"").trim().toUpperCase(), box = document.getElementById("bookSearchOut");
@@ -696,7 +842,7 @@ async function refreshWeather(){
       `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,snowfall,weather_code,surface_pressure,wind_speed_10m,wind_gusts_10m` +
       `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,precipitation_probability_max` +
       `&wind_speed_unit=ms&forecast_days=4&timezone=Europe%2FMoscow`;
-    const r = await fetch(url, {cache:"no-store"});
+    const r = await fetchWithTimeout(url, {cache:"no-store"}, 12000);
     if(r.ok){ meteo = await r.json(); renderAll(); }
   }catch(_){}
 }
@@ -1138,6 +1284,7 @@ function openTimerEditor(id = null){
   }
   renderDaysPicker();
   box.classList.remove("hidden");
+  setTimeout(() => { try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(_){ try{ box.scrollIntoView(); }catch(__){} } }, 60);
 }
 function closeTimerEditor(){
   editingId = null;
@@ -1277,7 +1424,7 @@ function checkCmdWatch(rem){
   if(tsMs < cmdWatch.t0 - 5000) return;
   const b = document.getElementById("cmdBanner");
   if(lc.status === "running"){
-    b.classList.remove("err", "done");
+    b.classList.remove("err", "done", "hidden");
     document.getElementById("cmdBannerTxt").textContent = `Выполняется на ПК-Сервере: «${cmdWatch.act}»...`;
     return;
   }
@@ -1292,81 +1439,123 @@ function checkCmdWatch(rem){
   const f = finalMap[lc.status];
   if(!f) return;
   cmdWatch.done = true;
-  b.classList.remove("err", "done");
+  cmdWatch.timedOut = false;
+  persistCmdWatch();
+  b.classList.remove("err", "done", "hidden");
   b.classList.add(f.cls);
   document.getElementById("cmdBannerTxt").textContent = f.label + cmdWatch.act;
-  setTimeout(() => { if(cmdWatch && cmdWatch.done){ cmdWatch = null; b.classList.add("hidden"); } }, 5000);
+  try{ if(navigator.vibrate) navigator.vibrate(40); }catch(_){}
+  const watchedAct = cmdWatch.act;
+  setTimeout(() => { if(cmdWatch && cmdWatch.done && cmdWatch.act === watchedAct){ cmdWatch = null; b.classList.add("hidden"); } }, 6000);
 }
 
 async function loadCloud(force = false){
-  if(!force && document.hidden) return;
+  if(!force && document.hidden) return false;
   const g = localStorage.getItem("tenet_gist") || "", t = localStorage.getItem("tenet_token") || "";
-  if(!g || !t) return;
+  if(!g || !t) return false;
+  if(cloudBusy && !force) return false;
+  const mySeq = ++cloudReqSeq;
+  cloudBusy = true;
   try{
     const hdrs = {"Authorization":`Bearer ${t}`, "Accept":"application/vnd.github+json"};
     if(!force && gistEtag) hdrs["If-None-Match"] = gistEtag;
-    const r = await fetch(`https://api.github.com/gists/${g}`, {headers:hdrs, cache:"no-store"});
-    if(r.status === 304) return;
-    if(!r.ok){
-      setGistError((r.status === 401 || r.status === 403) ? `токен отклонён (HTTP ${r.status})` : `HTTP ${r.status}`);
-      return;
+    const r = await fetchWithTimeout(`https://api.github.com/gists/${g}`, {headers:hdrs, cache:"no-store"}, 12000);
+    if(r.status === 304){
+      lastCloudOkTs = Date.now();
+      if(gistErr && mySeq >= cloudAppliedSeq) setGistError("");
+      return true;
     }
-    setGistError("");
-    gistEtag = r.headers.get("ETag") || "";
+    if(!r.ok){
+      if(mySeq >= cloudAppliedSeq){
+        const msg = (r.status === 401 || r.status === 403) ? `токен отклонён (HTTP ${r.status})` : (r.status === 429 ? "слишком часто (HTTP 429)" : `HTTP ${r.status}`);
+        setGistError(msg);
+      }
+      return false;
+    }
+    const etagNew = r.headers.get("ETag") || gistEtag;
     const files = (await r.json()).files || {};
+    if(mySeq < cloudAppliedSeq) return false;
+    cloudAppliedSeq = mySeq;
+    gistEtag = etagNew;
+    lastCloudOkTs = Date.now();
+    if(gistErr) setGistError("");
     if(files["tenet_schedule.json"]){
       const rem = JSON.parse(files["tenet_schedule.json"].content || "{}");
       mergeRemoteState(rem);
+      saveStateCache();
       checkCmdWatch(rem);
       renderAll();
     }
-  }catch(_){ setGistError("нет связи с GitHub"); }
+    return true;
+  }catch(e){
+    if(mySeq >= cloudAppliedSeq) setGistError(e && e.name === "AbortError" ? "таймаут связи с GitHub" : "нет связи с GitHub");
+    return false;
+  }finally{
+    if(mySeq >= cloudAppliedSeq) cloudBusy = false;
+  }
 }
 
 function patchCloud(mutatorFn){
   const g = localStorage.getItem("tenet_gist") || "", t = localStorage.getItem("tenet_token") || "";
-  if(!g || !t){ switchPane("pBook"); toast("Укажите Gist ID и Token во вкладке Сервис & Ключи"); return Promise.resolve(); }
-  patchQueue = patchQueue.then(async () => {
+  if(!g || !t){ switchPane("pBook"); toast("Укажите Gist ID и Token во вкладке Сервис & Ключи"); return Promise.resolve(false); }
+  patchQueue = patchQueue.catch(() => false).then(async () => {
     try{
-      const getRes = await fetch(`https://api.github.com/gists/${g}`, {
+      const getRes = await fetchWithTimeout(`https://api.github.com/gists/${g}`, {
         headers:{"Authorization":`Bearer ${t}`, "Accept":"application/vnd.github+json"}, cache:"no-store"
-      });
+      }, 12000);
       if(!getRes.ok){
         setGistError((getRes.status === 401 || getRes.status === 403) ? `токен отклонён (HTTP ${getRes.status})` : `HTTP ${getRes.status}`);
         toast("Ошибка чтения Gist — запись отменена для защиты данных");
-        return;
+        return false;
       }
       setGistError("");
+      gistEtag = getRes.headers.get("ETag") || gistEtag;
       const files = (await getRes.json()).files || {};
       if(files["tenet_schedule.json"]){
-        mergeRemoteState(JSON.parse(files["tenet_schedule.json"].content || "{}"));
+        const rem = JSON.parse(files["tenet_schedule.json"].content || "{}");
+        mergeRemoteState(rem);
+        saveStateCache();
+        checkCmdWatch(rem);
       }
       mutatorFn(state);
       renderAll();
-      const putRes = await fetch(`https://api.github.com/gists/${g}`, {
+      const putRes = await fetchWithTimeout(`https://api.github.com/gists/${g}`, {
         method:"PATCH",
         headers:{"Authorization":`Bearer ${t}`, "Accept":"application/vnd.github+json", "Content-Type":"application/json"},
         body:JSON.stringify({files:{"tenet_schedule.json":{content:JSON.stringify(state, null, 2)}}})
-      });
+      }, 15000);
       if(putRes.ok){
-        gistEtag = putRes.headers.get("ETag") || "";
-      } else {
-        toast("GitHub Gist отклонил запись (HTTP " + putRes.status + ") — изменение отменено");
-        await loadCloud(true);
+        gistEtag = putRes.headers.get("ETag") || gistEtag;
+        lastCloudOkTs = Date.now();
+        saveStateCache();
+        return true;
       }
-    }catch(_){ setGistError("нет связи с GitHub"); toast("Нет связи с GitHub Gist"); }
+      toast("GitHub Gist отклонил запись (HTTP " + putRes.status + ") — изменение отменено");
+      await loadCloud(true);
+      return false;
+    }catch(_){ setGistError("нет связи с GitHub"); toast("Нет связи с GitHub Gist — изменение не сохранено"); return false; }
   });
   return patchQueue;
 }
 
 async function sendCmd(act){
   cmdWatch = {act, t0:Date.now(), done:false, timedOut:false};
+  persistCmdWatch();
   const b = document.getElementById("cmdBanner");
   b.classList.remove("hidden", "done", "err");
   const humanLbl = act === "REFRESH_SILENT" ? "Чтение датчиков TENET (без фото в TG)" : act;
   document.getElementById("cmdBannerTxt").textContent = `Выполнение на ПК-Сервере: «${humanLbl}»...`;
   schedulePoll();
-  await patchCloud(s => { s.manualAction = act; });
+  const ok = await patchCloud(s => { s.manualAction = act; });
+  if(!ok && cmdWatch && cmdWatch.act === act && !cmdWatch.done){
+    cmdWatch.done = true;
+    persistCmdWatch();
+    b.classList.remove("done", "hidden");
+    b.classList.add("err");
+    document.getElementById("cmdBannerTxt").textContent = `Не удалось отправить «${act}» на ПК — проверьте связь и ключи Gist`;
+    const watchedAct = cmdWatch.act;
+    setTimeout(() => { if(cmdWatch && cmdWatch.done && cmdWatch.act === watchedAct){ cmdWatch = null; b.classList.add("hidden"); } }, 7000);
+  }
 }
 
 function saveManualTelemetry(){
@@ -1445,19 +1634,44 @@ function saveGistCreds(){
 function schedulePoll(){
   clearTimeout(pollTimer);
   const waiting = !!(cmdWatch && !cmdWatch.done && !cmdWatch.timedOut);
-  const delay = waiting ? 2500 : 8000;
-  pollTimer = setTimeout(async () => { await loadCloud(false); schedulePoll(); }, delay);
+  const delay = document.hidden ? 20000 : (waiting ? 2500 : 8000);
+  pollTimer = setTimeout(async () => {
+    try{ await loadCloud(false); }catch(_){}
+    schedulePoll();
+  }, delay);
 }
 
-document.addEventListener("visibilitychange", () => {
-  if(!document.hidden){ loadCloud(false); refreshWeather(); renderAll(); }
-});
+/* После блокировки экрана / сворачивания браузер замораживает таймеры и может выгрузить вкладку.
+   При возврате принудительно перечитываем Gist (без ETag), погоду и перезапускаем опрос. */
+function resyncAfterWake(){
+  if(document.hidden) return;
+  const now = Date.now();
+  if(now - lastWakeSyncTs < 1200) return;
+  lastWakeSyncTs = now;
+  clearTimeout(wakeTimer);
+  if(cmdWatch && !cmdWatch.done && !cmdWatch.timedOut) cmdWatch.graceUntil = now + 5000;
+  wakeTimer = setTimeout(async () => {
+    if(document.hidden) return;
+    await loadCloud(true);
+    refreshWeather();
+    renderAll();
+    schedulePoll();
+  }, 120);
+}
+document.addEventListener("visibilitychange", () => { if(!document.hidden) resyncAfterWake(); });
+window.addEventListener("pageshow", () => resyncAfterWake());
+window.addEventListener("focus", () => resyncAfterWake());
+window.addEventListener("online", () => { gistEtag = ""; lastWakeSyncTs = 0; resyncAfterWake(); toast("Связь восстановлена — обновляю данные"); });
+window.addEventListener("offline", () => { setGistError("нет сети на телефоне"); });
+window.addEventListener("pagehide", () => { saveStateCache(); persistCmdWatch(); });
 
 document.getElementById("cfgGistId").value = localStorage.getItem("tenet_gist") || "";
 document.getElementById("cfgGhToken").value = localStorage.getItem("tenet_token") || "";
 document.getElementById("fastModeBtn").classList.toggle("on", fastMode);
 try{ if(window.Telegram && window.Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(_){}
 
+restoreStateCache();
+restoreCmdWatch();
 renderAll();
 refreshWeather();
 loadCloud(true);
@@ -1465,19 +1679,37 @@ schedulePoll();
 setInterval(() => { if(!document.hidden) refreshWeather(); }, 600000);
 
 setInterval(() => {
-  if(cmdWatch && !cmdWatch.done){
-    const sec = (Date.now() - cmdWatch.t0) / 1000;
-    document.getElementById("cmdBannerSec").textContent = sec.toFixed(1) + "с";
-    if(sec > 120 && !cmdWatch.timedOut){
-      cmdWatch.timedOut = true;
-      const b = document.getElementById("cmdBanner");
-      b.classList.add("err");
-      document.getElementById("cmdBannerTxt").textContent = `ПК не ответил за 120с на «${cmdWatch.act}» (проверьте связь)`;
+  if(!(cmdWatch && !cmdWatch.done)) return;
+  const sec = (Date.now() - cmdWatch.t0) / 1000;
+  document.getElementById("cmdBannerSec").textContent = sec.toFixed(1) + "с";
+  if(sec > CMD_WAIT_LIMIT_SEC && !cmdWatch.timedOut){
+    /* После разблокировки экрана даём свежему опросу шанс принести итог команды,
+       и не считаем таймаутом команду, которую ПК уже реально выполняет. */
+    if(cmdWatch.graceUntil && Date.now() < cmdWatch.graceUntil) return;
+    const lc = state.lastCommand;
+    const lcFresh = !!(lc && lc.act === cmdWatch.act && Number(lc.ts || 0) * 1000 >= cmdWatch.t0 - 5000);
+    if(lcFresh && lc.status && lc.status !== "running"){
+      checkCmdWatch({lastCommand: lc});
+      return;
     }
+    if(lcFresh && lc.status === "running" && sec < CMD_WAIT_LIMIT_SEC + 300){
+      document.getElementById("cmdBannerTxt").textContent = `ПК-Сервер всё ещё выполняет «${cmdWatch.act}»...`;
+      return;
+    }
+    cmdWatch.timedOut = true;
+    persistCmdWatch();
+    const b = document.getElementById("cmdBanner");
+    b.classList.remove("done", "hidden");
+    b.classList.add("err");
+    const age = state.lastSeenUnix ? Math.max(0, Date.now()/1000 - state.lastSeenUnix) : 99999;
+    document.getElementById("cmdBannerTxt").textContent = age > 240
+      ? `ПК-Сервер не на связи (${formatAge(age)}). Команда «${cmdWatch.act}» могла не дойти — проверьте ПК.`
+      : `ПК не ответил за ${CMD_WAIT_LIMIT_SEC}с на «${cmdWatch.act}» (проверьте связь)`;
+    loadCloud(true);
   }
 }, 300);
 
-setInterval(() => { if(!document.hidden) renderAll(); }, 15000);
+setInterval(() => { if(!document.hidden){ renderAll(); if(cmdWatch && !cmdWatch.done && !cmdWatch.timedOut && Date.now() - lastCloudOkTs > 8000) loadCloud(false); } }, 15000);
 </script>
 </body>
 </html>
